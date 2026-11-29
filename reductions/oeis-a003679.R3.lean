@@ -2,7 +2,9 @@ import OMAStatements.S_oeis_a003679
 
 /-! The census is @BulletproofXXII's kernel-checked bit mask (PR #114127).
 The new classes use integral orthogonal matrices with scale 25, 33, 41,
-43, 45 and 49. The previously covered multiplier 81 is retained.
+43, 45 and 49, together with a parametric Pythagorean family and
+a binary norm family that also reaches squarefree values of 8n+1.
+The previously covered multiplier 81 is retained.
 -/
 namespace OMA.R_oeis_a003679_R3
 open OMA.S_oeis_a003679
@@ -115,20 +117,52 @@ private theorem last_witness : 33066 ∈ NotSum3 :=
   (exceptional_iff (by decide : 33066 ≤ 33066)).mpr (by decide +kernel)
 
 
+private def q (t : ℕ) : ℕ := 2088*t^2+204*t+5
+
+private def binaryCriterion (n a b : ℕ) : Prop :=
+  (8*n+1 = 969*(a^2+2*b^2) ∧ ¬3 ∣ a^2+2*b^2) ∨
+    (8*n+1 = a^2+2*b^2 ∧ Even b ∧
+      (((a:ℤ)+b)%6 = 5 ∧ 2*b ≤ a ∨ ((a:ℤ)-b)%6 = 5 ∧ b ≤ a))
+
 def H1 : Prop := ∀ d ∈ ([25,33,41,43,45,49,81] : List ℕ), ∀ m : ℕ,
   ∃ a b c : ℕ, 0 < a ∧ 0 < b ∧ 0 < c ∧ d^2*m+(d^2-1)/8 = pent a+pent b+pent c
 
 def H2 : Prop := ∀ n : ℕ, 33066 < n →
   (∀ d ∈ ([25,33,41,43,45,49,81] : List ℕ), n % d^2 ≠ (d^2-1)/8) →
+  (∀ t : ℕ, n % (2088*t^2+204*t+5)^4 ≠ ((2088*t^2+204*t+5)^4-1)/8) →
+  (∀ a b : ℕ, ¬((8*n+1 = 969*(a^2+2*b^2) ∧ ¬3 ∣ a^2+2*b^2) ∨
+    (8*n+1 = a^2+2*b^2 ∧ Even b ∧
+      (((a:ℤ)+b)%6 = 5 ∧ 2*b ≤ a ∨ ((a:ℤ)-b)%6 = 5 ∧ b ≤ a)))) →
   ∃ a b c : ℕ, n = pent a+pent b+pent c
 
-theorem main : H1 → H2 → type_of% @OMA.S_oeis_a003679.main := by
-  intro hclass hl
+def H3 : Prop := ∀ t m : ℕ, ∃ a b c : ℕ, 0 < a ∧ 0 < b ∧ 0 < c ∧
+  (2088*t^2+204*t+5)^4*m+((2088*t^2+204*t+5)^4-1)/8 = pent a+pent b+pent c
+
+def H4 : Prop := ∀ n a b : ℕ, 
+  ((8*n+1 = 969*(a^2+2*b^2) ∧ ¬3 ∣ a^2+2*b^2) ∨
+    (8*n+1 = a^2+2*b^2 ∧ Even b ∧
+      (((a:ℤ)+b)%6 = 5 ∧ 2*b ≤ a ∨ ((a:ℤ)-b)%6 = 5 ∧ b ≤ a))) →
+  ∃ x y : ℕ, 0 < x ∧ 0 < y ∧ n = pent x+pent x+pent y
+
+theorem main : H1 → H2 → H3 → H4 → type_of% @OMA.S_oeis_a003679.main := by
+  intro hclass hl hparam hbinary
   have upper : ∀ n ∈ NotSum3, n ≤ 33066 := by
     intro n hn
     by_contra! hgt
     by_cases hc : ∀ d ∈ ([25,33,41,43,45,49,81] : List ℕ), n % d^2 ≠ (d^2-1)/8
-    · exact hn (hl n hgt hc)
+    · by_cases hp : ∀ t : ℕ, n % (q t)^4 ≠ ((q t)^4-1)/8
+      · by_cases hb : ∀ a b : ℕ, ¬binaryCriterion n a b
+        · exact hn (hl n hgt hc hp hb)
+        · push Not at hb
+          obtain ⟨a,b,hb⟩ := hb
+          obtain ⟨x,y,_,_,hxy⟩ := hbinary n a b hb
+          exact hn ⟨x,x,y,hxy⟩
+      · push Not at hp
+        obtain ⟨t,ht⟩ := hp
+        obtain ⟨a,b,c,_,_,_,hs⟩ := hparam t (n/(q t)^4)
+        have h := Nat.mod_add_div n ((q t)^4)
+        rw [ht, Nat.add_comm] at h
+        exact hn ⟨a,b,c,h.symm.trans hs⟩
     · push Not at hc
       obtain ⟨d,hd,hr⟩ := hc
       obtain ⟨a,b,c,_,_,_,hs⟩ := hclass d hd (n/d^2)
