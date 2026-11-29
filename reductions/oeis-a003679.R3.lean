@@ -4,7 +4,10 @@ import OMAStatements.S_oeis_a003679
 The new classes use integral orthogonal matrices with scale 25, 33, 41,
 43, 45 and 49, together with a parametric Pythagorean family and
 a binary norm family that also reaches squarefree values of 8n+1.
-The previously covered multiplier 81 is retained.
+Here q(t) is the hypotenuse of the Pythagorean triple given by
+u = 42t+2 and v = 18t+1. The H3 matrices have scale q(t)².
+The two binary criteria in H4 each give a representation with two equal
+pentagonal indices. The previously covered multiplier 81 is retained.
 -/
 namespace OMA.R_oeis_a003679_R3
 open OMA.S_oeis_a003679
@@ -138,7 +141,7 @@ def H2 : Prop := ∀ n : ℕ, 33066 < n →
 def H3 : Prop := ∀ t m : ℕ, ∃ a b c : ℕ, 0 < a ∧ 0 < b ∧ 0 < c ∧
   (2088*t^2+204*t+5)^4*m+((2088*t^2+204*t+5)^4-1)/8 = pent a+pent b+pent c
 
-def H4 : Prop := ∀ n a b : ℕ, 
+def H4 : Prop := ∀ n a b : ℕ,
   ((8*n+1 = 969*(a^2+2*b^2) ∧ ¬3 ∣ a^2+2*b^2) ∨
     (8*n+1 = a^2+2*b^2 ∧ Even b ∧
       (((a:ℤ)+b)%6 = 5 ∧ 2*b ≤ a ∨ ((a:ℤ)-b)%6 = 5 ∧ b ≤ a))) →
