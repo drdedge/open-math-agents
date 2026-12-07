@@ -1,0 +1,72 @@
+"""Independently verify root-support branches using integer facet-moment Gram forms."""
+from itertools import combinations_with_replacement
+from functools import reduce
+from math import gcd
+from pathlib import Path
+import gzip
+import json
+import sys
+
+N=8
+pairs=list(combinations_with_replacement(range(N),2))
+dim=len(pairs)
+def ix(i,j):return pairs.index((min(i,j),max(i,j)))
+
+def sum_forms(*summands):
+    out={}
+    for c,row in summands:
+        for k,v in row.items():
+            out[k]=out.get(k,0)+c*v
+    return {k:v for k,v in out.items() if v}
+
+def vector(i):return {i:1}
+def dot(u,v):
+    f={}
+    for i,a in u.items():
+        for j,b in v.items():
+            q=ix(i,j);f[q]=f.get(q,0)+a*b
+    return f
+
+def normal(form):
+    d=reduce(gcd,(abs(v)for v in form.values()),0) or 1
+    return tuple(sorted((k,v//d) for k,v in form.items() if v))
+
+def gram_rows(tree,j,other=()):
+    v=list(map(vector,range(8)))
+    x00=dot(v[0],v[0])
+    depth=[0]
+    for p in tree:depth.append(depth[p]+1)
+    fs=[sum_forms((-1,x00),(-3,dot(v[0],v[j])))]
+    for i,c,k in other:
+        assert type(i)is int and type(k)is int and 0<=i<N and 0<=k<N
+        assert len(c)==N and all(type(x)is int for x in c) and any(c)
+        direction={t:x for t,x in enumerate(c)}
+        fs.append(sum_forms((-1,dot(direction,v[i])),(-3,dot(direction,v[k]))))
+    for i,p in enumerate(tree,1):
+        xi=dot(v[i],v[i])
+        fs.extend((sum_forms((1,dot(v[i],v[p])),(-1,xi)),sum_forms((99,x00),(-100,xi)),sum_forms((12544000000,xi),(-1,x00))))
+        for k,dk in enumerate(depth):
+            if dk<depth[i]-1:
+                fs.append(sum_forms((1,xi),(-1,dot(v[i],v[k]))))
+            if dk==depth[i]-1 and k!=p:
+                fs.append(sum_forms((1,dot(v[i],v[p])),(-1,dot(v[i],v[k]))))
+        for k in range(i):
+            d=sum_forms((1,v[i]),(-1,v[k]))
+            fs.append(sum_forms((784000000,dot(d,d)),(-1,x00)))
+    return set(map(normal,fs))
+
+
+TREES={91:(0,0,1,2,3,5,6),108:(0,0,1,3,4,5,6),114:(0,1,2,3,4,5,6)}
+
+def rows(tree, branches, ordered=False, minimize=False):
+    j=branches[0][-1]
+    forms=gram_rows(tree,j,branches[1:])
+    e=list(map(vector,range(8)))
+    for br in branches:
+        if len(br)==2:i,j=br;c=e[0]
+        else:i,w,j=br;c={k:x for k,x in enumerate(w)}
+        if minimize and len(br)>2:
+            forms.update(normal(dot(c,sum_forms((1,e[k]),(-1,e[j]))))for k in range(8) if k!=j)
+        elif ordered:
+            forms.update(normal(dot(c,sum_forms((1,e[i]),(3,e[k]))))for k in range(j))
+    return [dict(x)for x in sorted(forms)]

@@ -66,7 +66,7 @@ def rank_one_psd(form):
 def tensor(h,f):
     return {dim*i+j:q*v for i,q in h.items()for j,v in f.items()if v*q}
 
-def verify(data,tree,idx,j,other=()):
+def verify(data,tree,idx,j,other=(),gram_extra=()):
     assert data['tree']==idx and data['anchors']==[[0,j],*other]
     labels=list(map(tuple,data['variables']))
     assert len(labels)==len(set(labels)) and labels[0]==('X',)
@@ -120,6 +120,7 @@ def verify(data,tree,idx,j,other=()):
 
     es=set(map(normal,eq))
     gs=gram_rows(tree,j,other)
+    gs.update(map(normal,gram_extra))
     hs={}
     for h in positive:
         hs.setdefault(tuple(sorted(h)),[]).append(h)
