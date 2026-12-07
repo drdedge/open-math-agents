@@ -32,13 +32,17 @@ def main():
     labels=[canonical_shape(t) for t in trees]
     assert len(labels)==len(set(labels))==286 and set(labels)==shapes(9)
     replay('nine-path-complete/verify.py')
+    replay('nine-fork/replay.py')
+    replay('nine-two-arm/verify145.py')
+    assert trees[145]==[0,0,1,2,3,4,5,6]
+    assert trees[284]==[0,1,2,3,4,5,6,6]
     chain=canonical_shape(list(range(8)))
     line=replay('nine-moments/replay.py',capture=True)
     headline='Completely excluded trees '
     assert line.startswith(headline)
     extra=ast.literal_eval(line[len(headline):])
     assert all(type(i) is int and 0<=i<286 for i in extra)
-    covered=gram|{chain}|{labels[i] for i in extra}
+    covered=gram|{chain,labels[145],labels[284]}|{labels[i] for i in extra}
     remaining=[i for i,k in enumerate(labels) if k not in covered]
     print(f'Covered {len(covered)} of 286 nine-face blocker trees.')
     print('Remaining tree indices',remaining)

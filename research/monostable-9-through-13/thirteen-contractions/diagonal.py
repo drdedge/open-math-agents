@@ -39,7 +39,7 @@ def graph(ij,s,t,weight):
 
 @cache
 def robust(ij,s,t,span):
-    gs=[graph(ij,s,t,w) for w in span]
+    gs=[(fast_graph if fast else graph)(ij,s,t,w) for w in span]
     successors=[set().union(*row) for row in zip(*gs)]
     closed=[]
     for i in range(13):
@@ -54,6 +54,28 @@ def robust(ij,s,t,span):
         for b in closed:
             if set(a).isdisjoint(b):return [a,b]
     return []
+@cache
+def known_geometry(edge,s,t):
+    fixed=tuple(p for i,p in enumerate(P) if i not in edge)
+    a,b=merge(edge,s),merge(edge,t)
+    return fixed,a,b,centralbox(poly((*fixed,a)),poly((*fixed,b)),poly((*fixed,a,b)))
+@cache
+def ordered_forms(edge,s,t,i,j):
+    fixed,a,b,box=known_geometry(edge,s,t)
+    if i==12:
+        q=fixed[j]
+        mixed=tuple(tuple(x+y for x,y in zip(r,z))for r,z in zip(matrixrows(a,b,q),matrixrows(b,a,q)))
+        return (matrixrows(a,a,q),matrixrows(b,b,q),mixed)
+    p=fixed[i]
+    qs=(a,b) if j==12 else (fixed[j],)
+    return tuple(matrixrows(p,p,q) for q in qs)
+@cache
+def strictly_excludes(edge,s,t,weight,i,j):
+    lo,hi,scale=known_geometry(edge,s,t)[-1]
+    for forms in ordered_forms(edge,s,t,i,j):
+        v=[weight[0]*x+weight[1]*y+weight[2]*z for x,y,z in zip(*forms[:3])]
+        if v[0]*scale+sum(k*(l if k>=0 else h) for k,l,h in zip(v[1:],lo,hi))<=0:return False
+    return True
 def bisect_tri(tri,i):
     a,b,c=tri[i],tri[(i+1)%3],tri[(i+2)%3]
     sa,sb=sum(a),sum(b)
@@ -67,6 +89,8 @@ def longest(tri):
 if __name__=='__main__':
     path=Path(__file__).with_name('diagonal.json')
     gen='--build' in sys.argv
+    fast='--fast' in sys.argv
+    if fast:from diagonal_fast import fast_graph,table
     data=json.loads(path.read_text()) if path.exists() else {}
     base=((1,0,0),(0,1,0),(0,0,1))
     for e in original_edges():
@@ -79,7 +103,7 @@ if __name__=='__main__':
                 ff=robust(e,s,t,tri)
                 if len(ff)>=2:return ff[:2]
                 assert n<60 and nodes[0]<100000,(e,s,t,tri,n)
-                if all(robust(e,s,t,(p,)) for p in tri):
+                if (n<15 or n%5!=0) and all(robust(e,s,t,(p,)) for p in tri):
                     i=longest(tri);l,r=bisect_tri(tri,i)
                     return [i,cover(s,t,l,n+1),cover(s,t,r,n+1)]
                 m=(s+t)/2
@@ -94,7 +118,11 @@ if __name__=='__main__':
         elif not gen:
             def visit(node,s,t,tri):
                 if len(node)==2:
-                    assert robust(e,s,t,tri)==node
+                    left,right=map(set,node)
+                    assert left and right and left.isdisjoint(right) and max(left|right)<13 and min(left|right)>=0
+                    for q in tri:
+                        for part in (left,right):
+                            assert all(strictly_excludes(e,s,t,q,i,j) for i in part for j in range(13) if j not in part)
                     return 1
                 assert len(node)==3
                 if node[0]=='t':
@@ -104,5 +132,7 @@ if __name__=='__main__':
                 l,r=bisect_tri(tri,i)
                 return visit(node[1],s,t,l)+visit(node[2],s,t,r)
             if k in data:print(k,visit(data[k],F(0),F(1),base),flush=True)
-        poly.cache_clear();triple.cache_clear();matrixrows.cache_clear();robust.cache_clear();graph.cache_clear()
+        poly.cache_clear();triple.cache_clear();matrixrows.cache_clear();robust.cache_clear();graph.cache_clear();strictly_excludes.cache_clear();ordered_forms.cache_clear();known_geometry.cache_clear()
+        if fast:fast_graph.cache_clear();table.cache_clear()
+    assert set(data)=={','.join(map(str,e)) for e in original_edges()}
     print('Certified entire positive diagonal metric cone for',len(data),'of 36 full contraction segments.')

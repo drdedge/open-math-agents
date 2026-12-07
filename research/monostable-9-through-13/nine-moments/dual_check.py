@@ -1,10 +1,11 @@
 """Replay a rational SDP infeasibility certificate exactly, with admissible row provenance."""
 from check import *
 from basis import cleaner
-def verify(data):
+def accumulate(data):
     import moment_base
     assert type(data['tree']) is int and 0<=data['tree']<len(moment_base.TREES)
     moment_base.TREE=data['tree']
+    moment_base.EXTRA=data.get('extra',[])
     j=data['j'];name=data['name']
     keys,eq,ineq,pos=model(j,name)
     ineq=[dict(r) for r in sorted(set(tuple(sorted(r.items())) for r in ineq))]
@@ -51,6 +52,11 @@ def verify(data):
                     r[key]=r.get(key,0)+v[a]*v[b]*(1 if a==b else 2)
             r=cleaner(r)
         for i,z in r.items():accum[i]+=w*z
+    return keys,accum
+
+def verify(data):
+    keys,accum=accumulate(data)
+    name=data['name']
     from residual import upper
     gap=-upper(accum,keys)
     assert gap>0

@@ -113,7 +113,9 @@ def experiment(idx,branches,first=True,full=False,rounds=10,log=True):
     sol=clarabel.DefaultSolver(csc_matrix((nv,nv)),np.zeros(nv),A,b,cones,st).solve()
     print('SDP',idx,branches,name,sol.status,sol.iterations,round(sol.solve_time,4),flush=True)
     if str(sol.status)in ('Solved','AlmostSolved'):
-        np.savez('candidate-%s-%s-%s.npz'%(idx,name,branches[-1][-1]),xs=np.asarray(sol.x).reshape(len(keys),nt))
+        from moment_base import EXTRA
+        prefix='' if not EXTRA else 'cond-'+ '-'.join(str(a[-1])for a in EXTRA)+'-'
+        np.savez(prefix+'candidate-%s-%s-%s.npz'%(idx,name,branches[-1][-1]),xs=np.asarray(sol.x).reshape(len(keys),nt))
         return 'feas'
     # The semidefinite dual blocks supply supporting rank-one cuts. Their
     # validity needs only integer directions, independent of solver status.
@@ -155,8 +157,10 @@ def experiment(idx,branches,first=True,full=False,rounds=10,log=True):
         if upper(resid,keys)<0:
             print('EXACT SDP',idx,branches,len(pr),flush=True)
             import gzip
-            info=dict(tree=idx,j=branches[0][1],name=name,terms=tagged)
-            Path(f'dual-{idx}-{name}-{branches[0][1]}.json.gz').write_bytes(gzip.compress(json.dumps(info).encode(),mtime=0))
+            from moment_base import EXTRA
+            info=dict(tree=idx,extra=EXTRA,j=branches[0][1],name=name,terms=tagged)
+            prefix='dual' if not EXTRA else 'cond-'+ '-'.join(str(a[-1])for a in EXTRA)
+            Path(f'{prefix}-{idx}-{name}-{branches[0][1]}.json.gz').write_bytes(gzip.compress(json.dumps(info).encode(),mtime=0))
             return 'certified'
     print('direct dual components',resid[0]/den,sum(map(abs,resid[1:]))/den,z[len(eq)],max(abs(z)),sol.r_dual,flush=True)
     print('direct dual gap',(-resid[0]-12*sum(map(abs,resid[1:])))/den,flush=True)

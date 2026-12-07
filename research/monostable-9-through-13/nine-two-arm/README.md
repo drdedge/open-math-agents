@@ -1,0 +1,19 @@
+# The nine-face height-four two-arm tree is impossible
+
+A homogeneous monostable polyhedron cannot have the shortest blocker tree (0,0,1,2,3,4,5,6). This is tree 145 in the 286-shape enumeration. Either terminal can minimize the axial projection onto the root normal, so exchanging arms reduces to the single case in the certificates.
+
+Run `python verify145.py` in this directory with ordinary Python 3 and assertions enabled. It independently regenerates all 26 geometric angle-box bounds, then verifies a 23,476-term second-moment contradiction and an independent 86,475-term mixed-moment contradiction. Each covers the entire tree. The shorter proof uses moments only of the root slack. The mixed proof uses slacks 0, 1 and 3. Computation uses integer arithmetic, rational Taylor bounds, and no optimizer. Discovery used Clarabel.
+
+## Geometry
+
+Normalize the centroid to zero, |a₀|=1, and write the solid as aᵢ·x≤1. The factor-three polar inclusion and depth caps force the negative-root ray to hit one of the two terminal faces. The rotated support caps require large contributions from both terminals, and their horizontal projections make an angle greater than 155°. Enclosing the allowed inclinations and azimuths then shows that no face on the other arm at a potentially blocking depth can block a face. Each child has its parent as unique strict blocker, hence those faces are adjacent and their child ray hits the parent. The terminal faces are also adjacent. Additional exposed rays reach both terminals. The details, including the full angle-box argument, are in PHASE.md.
+
+## Facet moments
+
+Put Xᵢⱼ=aᵢ·aⱼ. The normalized cone mass Hₖ is three times the fraction of the volume between the origin and facet k, so ΣHₖ=3 and Hₖ≤3/4. The latter bound follows by applying concavity of the cube root of the volume remaining after cutting off the slab sₖ<t, where sᵢ(x)=1−aᵢ·x. That volume fraction at t=0 equals 1 with right derivative −Hₖ. Its concave cube root lies below 1−Hₖt/3, so the integral of the volume fraction (the mean slack, equal to one) is at most 3/(4Hₖ). Every slack lies in [0,4] by centroid asymmetry.
+
+With Eₖ the area mean over facet k, put Sₖᵢ=HₖEₖ[sᵢ] and Tₖᵢⱼ=HₖEₖ[sᵢsⱼ]. Divergence gives ΣHₖaₖ=0, ΣSₖᵢaₖ=−aᵢ and ΣTₖᵢⱼaₖ=−(aᵢ+aⱼ). Radial integration gives ΣSₖᵢ=3, ΣTₖᵢⱼ=3+5 Cov(aᵢ·x,aⱼ·x). These rows, moment positivity, and 0≤sᵢ≤4 yield the lifted constraints in basis.py. Physical lifted variables are X itself and X times each scalar H,S,T. A nonnegative scalar times X is positive semidefinite. Its entries multiply every valid linear Gram inequality without changing its sign. The joint local block built from each facet's moments and X is positive semidefinite by the same tensor product argument.
+
+If the ray w hits facet p at v=w/(aₚ·w), let d be an affine slack function at v, and write m,t for its mean and second moment on p. Triangulating the polygon from v gives 8t+2dm≥d²+9m². Coning the solid from v gives the volume covariance inequality Var(q·x)≥(q·v)²/15. Applying rational tangents to the two convex squares gives the ray rows in rules.py and mixed_rays.py. For a nonnegative slack attaining zero on p, the affine marginal on its interval is a mixture of triangular densities, giving m≤8/3, t≤3m, and 8t≥9m²; ranges.py implements these for adjacent faces. All moment and Gram factors are homogeneous in X, with X₀₀=1.
+
+dual_check.py reconstructs each equality, nonnegative inequality, and integer squared vector applied to a positive semidefinite block. After adding the terms it obtains a positive lower bound for the negative of the resulting linear form, since every physical lifted coordinate has absolute value at most 12. Yet such a combination must be nonnegative. Both contradictions have independently positive integer residual gaps. Geometry and both certificates are checked by verify145.py.

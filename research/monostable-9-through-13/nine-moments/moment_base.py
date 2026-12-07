@@ -57,6 +57,7 @@ def gram_rows(tree,j,other=()):
 import os
 TREES=json.loads(Path(__file__).with_name('trees.json').read_text())
 TREE=int(os.environ.get('NINE_TREE','261'))
+EXTRA=json.loads(os.environ.get('NINE_EXTRA','[]'))
 def forced(i):
     tr=TREES[TREE]
     paths=[[0]]
@@ -74,10 +75,11 @@ def adjacencies():
             assert p==tr[i-1]
             pairs.extend(((i,p),(p,i)))
     return pairs
-def probes(j):return [(vector(0),0),({0:-1},j),*((vector(i),TREES[TREE][i-1])for i in range(1,9)if forced(i))]
+def probes(j):return [(vector(0),0),({0:-1},j),*((vector(i),TREES[TREE][i-1])for i in range(1,9)if forced(i)),*[(dict((i,-v)for i,v in enumerate(c)if v),k)for _,c,k in EXTRA]]
 
 
 def rows(tree, branches, ordered=False, minimize=False):
+    branches=[*branches,*EXTRA]
     j=branches[0][-1]
     forms=gram_rows(tree,j,branches[1:])
     e=list(map(vector,range(N)))
