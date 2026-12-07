@@ -1,0 +1,14 @@
+## An upper transverse ratio for very elongated height-seven solids
+
+Put \(k=\lambda_2/\lambda_1\), \(\ell=\lambda_3/\lambda_2\), and use the polar scale in which it contains the physical segment \([-e_1,e_1]\). In the three principal directions its points satisfy \(x^2+ky^2+k\ell z^2\le9\). The projected polar contains the ellipse \(x^2+ky^2\le1\) by the primal vertex covariance bound. Take \(\ell\ge115605504000000\). The established projected-order check applies for all \(k<9\). The projected height-seven chain runs along the boundary of a convex octagon and the root and the last face share its closing edge. Choose the sign of the second eigenvector to make the order from root to last face counterclockwise.
+
+In the plane with coordinates \((x,\sqrt k\,y)\), the polygon contains the unit disk and is inside the radius-three disk. Denote its radial lengths by \(R\), with \(1\le R\le3\). Let a parent and its child have angles \(\theta,\varphi\) respectively, with unwrapped increment \(\Delta=\varphi-\theta\in[0,\pi]\). From the three-dimensional blocker inequality, the planar physical dot product of the child with the displacement to the parent is greater than \(-9/(4k\ell)\), since \(z_c(z_p-z_c)\le z_p^2/4\le9/(4k\ell)\). Divide by \(R_c(\cos^2\varphi+\sin^2\varphi/k)\ge1/k\). This gives
+
+\[
+ R_c\le R_p\left[\cos\Delta+
+ \frac{(k-1)\sin\varphi\cos\varphi}{1+(k-1)\cos^2\varphi}\sin\Delta\right]+\frac9{4\ell}.
+\]
+
+The supporting line of each edge separates the unit disk from the exterior. Its unit outward normal is within \(\arccos(1/R)\) of both endpoint directions. Thus \(\Delta\le\arccos(1/R_p)+\arccos(1/R_c)\) for each of the seven chain edges and for the closing edge. The right side increases with each radius, so it is valid to substitute upper bounds for either radius.
+
+The integer checker divides each quadrant into rational unit-circle cells using the parametrization \((1-t^2,2t)/(1+t^2)\), with equally spaced rational \(t\) from zero to one. It starts the root at the upper radius three in each possible starting cell, up to half-turn symmetry. At each child cell it retains the largest upper bound on the radius from all possible parent cells, after the gain bound and edge coverage checks. Its final check requires the last cell to close with the starting cell following exactly one full turn. Its radial error budget of \(1/1000\) per step exceeds \(9/(4\ell)\). The angular calculations use outward-rounded rational products and integer square roots. Six overlapping endpoint-inclusive parameter bands cover \([9/2,25/4]\). None admits a closing edge. Combined with the two-arm transverse bound \(k<25/4\), this proves \(k<9/2\) at this elongation for height seven. With the earlier small-\(k\) exclusion, the remaining transverse ratios at this elongation are \(29/10<k<9/2\).
