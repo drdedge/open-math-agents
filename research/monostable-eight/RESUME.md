@@ -1,6 +1,6 @@
 # Eight-face monostable polyhedron checkpoint
 
-The face-count interval is \([8,14]\). The exact replay excludes 114 of the 115 rooted blocker tree shapes. The only remaining shape is \((0,0,1,3,4,5,6)\), with height six. For its normalized Gram matrix \(X\), choose the first \(j\) with \(X_{00}+3X_{0j}\le0\). Only \(j=5\) and \(j=6\) remain. An exact support certificate also shows that face 0 or 1 must have centroid asymmetry above \(11/4\).
+The complete exact replay certifies \(9\le F_{\min}\le14\). It excludes all 115 eight-label rooted blocker tree shapes. The seven-label proof also excludes smaller solids by padding with repeated copies of the root. The two last height-six branches are closed by exact lifted duals that use moments from seven primal ray points. The result is ready for offline review. The submission archive still needs to fit the site's evidence file limits.
 
 [Proof and formulation notes](monostable/README.md) · [Left to Solve problem](https://lefttosolve.com/physics/p/fewest-faces-homogeneous-monostable-polyhedron)
 
@@ -16,14 +16,17 @@ python -B monostable/asymmetry_check.py
 python -I monostable/lifted_gram_check.py
 python -B monostable/height_six_partial_check.py
 python -B monostable/height_six_support_check.py
+python -B monostable/height_six_ray_check.py
 python -B monostable/slack_moment_check.py
 ```
 
+Run `python -B monostable/verify_bound.py` for the complete lower-bound coverage audit and the exact interval output.
+
 The principal lifted replay uses 2,638 integer terms for height five and 97,699 for height seven. An independent derivation for the critical height-seven alternatives is preserved alongside it. [Independent replay](astra_analytic_h7/README.md)
 
-## Continue the height-six search
+## Reproduce the height-six search
 
-Reuse the mass and slack moment Gram lift. In case \(j=5\), add the opposite root support inequalities for \(k<5\). In case \(j=6\), add them for \(k<6\). Use the support of \(-a_1/3\) in the direction \(w=a_0+a_1+a_3+a_4+a_5+a_6+a_7\). Choose a minimizer \(k\) of \(w\cdot a_k\) among the eight labels. The secondary verifier excludes all choices of \(k\) except 2 in both root cases, so the remaining branches are \((j,k)=(5,2)\) and \((6,2)\). The minimizing-label comparisons belong in each branch. A separate split on the high-asymmetry face uses the tightened variance of slack 0 or 1.
+Reuse the mass and slack moment Gram lift. In case \(j=5\), add the opposite root support inequalities for \(k<5\). In case \(j=6\), add them for \(k<6\). Use the support of \(-a_1/3\) in the direction \(w=a_0+a_1+a_3+a_4+a_5+a_6+a_7\). Choose a minimizer \(k\) of \(w\cdot a_k\) among the eight labels. The secondary verifier excludes all choices of \(k\) except 2 in both root cases. The ray verifier closes \((j,k)=(5,2)\) and \((6,2)\). The minimizing-label comparisons belong in each branch. The saved exploratory search also used separate tightened variances at face 0 or face 1.
 
 The `monostable-frontier` directory contains numerical generators and saved scalar mean-slack search trees. The Python search was tested with NumPy 2.3.5, SciPy 1.17.0 and Clarabel 0.11.1. Use a writable copy of this directory for solver output. The existing mean-slack checkpoints use only the root support branch, so their closed nodes remain valid when the secondary branch constraints are added separately.
 
@@ -47,4 +50,4 @@ ASTRA_ANCESTORS='[[0,6]]' ASTRA_SUPPORT='[1,[1,1,0,1,1,1,1,1]]' \
 
 [Opposite-vertex numerical models](astra_analytic_h6/README.md)
 
-Treat feasibility in the numerical moment relaxation as an open branch. An exact dual and a coverage check are required to close the tree. The research checkpoint belongs on a local branch until the interval improves.
+The saved numerical frontier records the search before the final ray refinement. Use the exact replay to review the final result. The checkpoint is local and includes the full, uncompressed-in-memory certificates needed for offline verification.

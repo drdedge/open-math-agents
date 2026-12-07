@@ -66,7 +66,7 @@ def rank_one_psd(form):
 def tensor(h,f):
     return {dim*i+j:q*v for i,q in h.items()for j,v in f.items()if v*q}
 
-def verify(data,tree,idx,j,other=(),gram_extra=()):
+def verify(data,tree,idx,j,other=(),gram_extra=(),positive_extra=(),direct=()):
     assert data['tree']==idx and data['anchors']==[[0,j],*other]
     labels=list(map(tuple,data['variables']))
     assert len(labels)==len(set(labels)) and labels[0]==('X',)
@@ -121,8 +121,9 @@ def verify(data,tree,idx,j,other=(),gram_extra=()):
     es=set(map(normal,eq))
     gs=gram_rows(tree,j,other)
     gs.update(map(normal,gram_extra))
+    ds=set(map(normal,direct))
     hs={}
-    for h in positive:
+    for h in [*positive,*positive_extra]:
         hs.setdefault(tuple(sorted(h)),[]).append(h)
 
     def allowed(r):
@@ -141,7 +142,8 @@ def verify(data,tree,idx,j,other=(),gram_extra=()):
         assert type(w)is int
         r={int(k):v for k,v in r0.items()}
         assert r and all(0<=k<len(total) and type(v)is int and v!=0 for k,v in r.items())
-        assert normal(r) in es or (w>=0 and allowed(r)),(w,r)
+        normalized=normal(r)
+        assert normalized in es or (w>=0 and (normalized in ds or allowed(r))),(w,r)
         for k,v in r.items():total[k]+=w*v
     assert total==data['residual']
     margin=-total[0]-12*sum(map(abs,total[1:]))

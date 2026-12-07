@@ -1,6 +1,6 @@
 # Eight faces in the homogeneous monostable polyhedron problem
 
-The pending seven-face exclusion gives an interval of \([8,14]\) for the minimum. I independently replayed its 48 rooted-tree certificates and its exact reconstruction of Reshetov’s 14-face solid. For eight faces, the checks exclude 114 of the 115 shortest-path blocker trees. The only remaining tree has height six and parent tuple \((0,0,1,3,4,5,6)\). The interval remains \([8,14]\). [Problem and verification contract](https://lefttosolve.com/physics/p/fewest-faces-homogeneous-monostable-polyhedron) · [Seven-face certificate](https://github.com/lefttosolve2/open-math-agents/pull/222294)
+The exact checks certify \(9\le F_{\min}\le14\). They exclude every shortest-path blocker tree on eight faces, in addition to the 48 weak blocker trees on seven labels. Duplicating the root pads a smaller polyhedron to seven labels without changing its polar hull. The upper bound is Reshetov’s 14-face construction. [Problem and verification contract](https://lefttosolve.com/physics/p/fewest-faces-homogeneous-monostable-polyhedron) · [Seven-face certificate and upper witness](https://github.com/lefttosolve2/open-math-agents/pull/222294)
 
 ## Exact eight-face exclusions
 
@@ -149,9 +149,21 @@ For each root support alternative the certificate combines the equality rows, li
 
 The height-seven proof also uses first and second moments of the slacks at faces 1 and 2. For any slack \(s_i\), the face moment of \((s_i-t)^2\) is nonnegative at \(t\in\{1,2,3\}\), and the total diagonal moment is at least \(10/3\) since the directional variance in direction \(a_i\) is at least \(1/15\). Some root alternatives are split further by testing the support of \(-a_i/3\) in a direction \(\sum_k c_k a_k\) with integer coefficients. The verifier checks all eight support outcomes of each such split. These certificates close the entire height-seven chain with 97,699 integer terms. [Lifted Gram verifier](lifted_gram_check.py)
 
-### Partial closure of the height-six tree
+### Closing the height-six tree
 
-Choose \(j\) as the first index with \(X_{00}+3X_{0j}\le0\). The proof excludes indices 0 through 4 by the mass lift. For \(j=7\) the preceding indices give the necessary inequalities \(X_{00}+3X_{0k}\ge0\) for \(0\le k<7\). The lifted certificate excludes that case with 17,963 integer terms. The first root support indices 5 and 6 remain open. [Height-six partial verifier](height_six_partial_check.py)
+Choose \(j\) as the first index with \(X_{00}+3X_{0j}\le0\). The proof excludes indices 0 through 4 by the mass lift. For \(j=7\) the preceding indices give the necessary inequalities \(X_{00}+3X_{0k}\ge0\) for \(0\le k<7\). The lifted certificate excludes that case with 17,963 integer terms. For \(j=5\) or 6, choose \(k\) minimizing \(w\cdot a_k\), where \(w=a_0+a_1+a_3+a_4+a_5+a_6+a_7\). By centroid inclusion \(w\cdot(a_1+3a_k)\le0\). A second set of lifted certificates excludes every \(k\) except 2. [Root support cases](height_six_partial_check.py) · [Secondary support cases](height_six_support_check.py)
+
+The last two cases share seven primal ray points. A ray with direction \(u\ne0\) reaches the facet \(F_p\) where \(a_p\cdot u\) is maximal, at \(v=u/(a_p\cdot u)\). The root direction \(a_0\) reaches facet 0. For each child \(i=3,4,5,6,7\), the ray \(a_i\) reaches its designated parent. Earlier layers cannot block it, the canonical parent maximizes the dot product in the preceding layer, and the later layers consist of its descendants with smaller norms. The ray \(-w\) reaches facet 2 by the choice of \(k\). If \(w=0\), the corresponding cleared rows vanish.
+
+Triangulate the facet from its ray point. For a slack \(s\) or its complement \(4-s\), let \(d,b,c\in[0,4]\) be its values on the three triangle vertices, with \(d\) at the ray point. Its mean \(m\) and second moment \(t\) obey
+\[
+3m\ge d,\qquad 2t\ge dm,\qquad 2t\le(d+6)m-2d.
+\]
+The differences follow from \(m=(d+b+c)/3\), \(6t=d^2+b^2+c^2+db+dc+bc\), and \(b^2+bc+c^2\le6(b+c)\). Averaging preserves the inequalities across the facet. Multiplying by the positive denominator \(D=a_p\cdot u\) and by the facet mass makes every term a linear form in the existing lifted Gram entries, since \(Dd=D-a_i\cdot u\) for the slack of face \(i\).
+
+For the chain edges \(3\!\!\to\!\!4\!\!\to\!\!5\!\!\to\!\!6\!\!\to\!\!7\) listed from parent to child, the polar child has its parent as the unique strict blocker. A linear objective that improves from a vertex of a polytope improves along an incident edge, so each of these pairs of primal facets meets. On either facet a triangle fan at a shared point gives \(d=0\) for the other facet’s slack. In each triangle \(m\le8/3\), \(t\le3m\), and \(8t-9m^2=(b-c)^2/3\ge0\). Jensen’s inequality preserves the squared-mean bound under averaging. The checker uses \(8t-18q m+9q^2\ge0\) at \(q=1,2,3\) as additional nonnegative scalar factors.
+
+The two exact sums use 52,333 and 52,854 integer terms and rule out both remaining branches. The proof uses the area of each actual facet and applies equally to simple and nonsimple solids. [Ray moment verifier](height_six_ray_check.py) · [Complete bound replay](verify_bound.py)
 
 ### All lifts of a fixed height-six projection
 
