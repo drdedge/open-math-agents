@@ -48,13 +48,14 @@ def solve(d,i,keys):
         else:return w,out
 
 if __name__=='__main__':
-    path=Path('joint_weights.json')
+    path=Path('joint_tall_weights.json' if __import__('sys').argv[1:] else 'joint_weights.json')
     store=json.loads(path.read_text()) if path.exists() else {}
     db=load2()
     for key,x in store.items():
         d,i,w=ast.literal_eval(key)
         db.setdefault(d,{}).setdefault((i,tuple(w)),set()).update(tuple(map(int,b.split(','))) for b in x)
-    for d in [4,5,6]:
+    import sys
+    for d in map(int,sys.argv[1:] or range(4,11)):
         cases=set()
         for t in trees(11):
             pp=list(paths(t))

@@ -117,10 +117,15 @@ def verify_tree(parents, certificate, shortest=False, ratio=(3, 1), tighten=None
         assert type(index) is int and 0 <= index < N
         assert len(functional) == N and all(type(v) is int for v in functional)
         assert len(children) == N
+        omit=node.get("omit",False)
+        assert type(omit) is bool
 
         leaves = 0
         num, den = ratio if tighten is None or index in tighten else (3, 1)
         for j, child in enumerate(children):
+            if omit and j==index:
+                assert child is None
+                continue
             direction = tuple(-den*a - num*b
                               for a, b in zip(BASIS[index], BASIS[j], strict=True))
             form = symmetric_form(functional, direction)

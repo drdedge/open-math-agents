@@ -6,14 +6,18 @@ Run these commands from this directory with ordinary Python 3 and assertions ena
 
 | Faces | Exact replay | What the computation covers |
 |---|---|---|
-| 9 | `python -B nine-grams/verify.py` | Enumerates 286 canonical rooted blocker trees and checks a subset using integer positive definiteness. The unresolved shapes are the complement of the trees in nine.json.gz. |
-| 10 | `python -B ten-face/diagonal.py` | Tests all 1,001 ways to retain ten of Reshetov's support planes. Thirteen are unbounded and the remaining 988 fail under every positive diagonal stretch. |
-| 11 | `python -B eleven-face/verify.py` | Enumerates 1,842 canonical rooted trees and replays local path obstructions. The printed coverage concerns rooted trees. |
+| 9 | `python -B nine-grams/verify.py` | Enumerates 286 canonical rooted blocker trees and excludes 255 using integer positive definiteness. Of the 31 remaining shapes, 23 have explicit rational planar witnesses for the Gram relaxation. Run `python -B nine-grams/verify_witnesses.py` to check them. |
+| 10 | `python -B ten-face/diagonal.py` | Tests all 1,001 ways to retain ten of Reshetov's support planes. Thirteen are unbounded and the remaining 988 fail under every positive diagonal stretch. Independently, `python -B ten-face/padding/replay.py` excludes 560 of 719 rooted ten-label trees. |
+| 11 | `python -I -B eleven-face/run.py` | Replays local path obstructions and verifies the identifiers of 1,203 excluded shapes among 1,842 rooted trees. |
 | 12 | `python -B twelve-face/fast.py` | Examines the 91 ways to delete two support planes from the 14-face example. Under every positive diagonal stretch, all 91 have at least two strictly stable faces. Each family attains two. |
 | 13 | `python -B thirteen-construction/exact.py` | Exact centroid and projection tests on all fourteen single-plane deletions. Three have two stable faces. Includes an additional exactly bistable control from the free-normal search. |
-| Rotation symmetry | `python -I rotational-rings/certify.py` | For proper rotations of order m ≥ 3, at least five nonaxial face orbits are required, so F ≥ 5m+1. The analytic reduction, interval enclosures and moment argument are in the adjacent README. |
-| General affine images | `python -B monostable-affine/certify.py 0 --verify` and likewise for 10 | Exact coefficient checks or strict blocker cycles exclude individual possible stable faces in two 13-plane deletions under **every** invertible affine map. Replay prints the excluded root identifiers, indexed within the retained list. Search uses SciPy. |
+| Rotation symmetry | `python -I rotational-rings/certify.py` | For every proper rotation of order m ≥ 2, at least five nonaxial face orbits are required, so F ≥ 5m+1. The order-two case uses `python -B rotational-rings/strips_driver.py` and a C++17 compiler. The analytic reduction, interval enclosures and moment argument are in the adjacent README. |
+| General affine images | `python -B monostable-affine/all_deletions.py` | All 14 single-plane deletions from Reshetov’s example are excluded under every invertible affine map. The standard-library replay verifies 182 possible stable roots. Search uses SciPy. |
 
 A blocker tree records a choice of the face whose plane projection inequality proves a given face unstable. Covering a collection of trees or a family of affinely related polyhedra leaves other realisations possible. Only complete coverage at the current lower endpoint or an explicit smaller example can narrow the interval.
 
 The 9-face work should prioritize trees outside the exact replay and facet moment constraints that use the homogeneous centroid. The 13-face construction work can change plane normals and offsets independently. The settled 14-face example and eight-face proof can be replayed from [the preceding checkpoint](../monostable-eight/RESUME.md).
+
+## Further nine-face tests
+
+The simple path on nine labels has root-support branches indexed by a facet attaining the smallest dot product with the root normal. The test `python -B nine-ray-path/dual_check.py nine-ray-path/dual-f012-8.json.gz` excludes the terminal-facet branch with three diagonal slacks. Independent rational examples in the two-slack relaxation demonstrate where that earlier method loses information. See [the path proof notes](nine-ray-path/README.md) for assumptions and replay commands.

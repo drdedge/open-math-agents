@@ -66,7 +66,7 @@ def check(d,l,k,i,w,weights,short=False):
 
 def verified_direct():
     blocked={}
-    for file in ['weights.json','short_weights.json','joint_weights.json']:
+    for file in ['weights.json','short_weights.json','joint_weights.json','joint_tall_weights.json']:
         path=Path(__file__).with_name(file)
         if not path.exists():continue
         data=json.loads(path.read_text())

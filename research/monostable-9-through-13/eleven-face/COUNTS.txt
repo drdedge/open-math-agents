@@ -1,0 +1,2 @@
+[(1, 1), (2, 41), (3, 277), (4, 509), (5, 286), (6, 89)]
+Excluded 1203 of 1842 rooted eleven-vertex trees.

@@ -132,13 +132,17 @@ if __name__=='__main__':
     db=load2()
     from collections import Counter
     counts=Counter()
+    excluded=[]
     from verify import verified_direct
     direct=None if generating else verified_direct()
     for ix,t in enumerate(trees(11)):
         h=max(map(len,paths(t)))
-        if (not generating or h<=5) and solve3(db,t,direct):counts[h]+=1
+        if (not generating or h<=5) and solve3(db,t,direct):
+            counts[h]+=1
+            excluded.append(t)
         if generating and ix%80==0:
             f.write_text(json.dumps(leaves,separators=(',',':')))
             print(ix,dict(counts),len(leaves),flush=True)
     if generating:f.write_text(json.dumps(leaves,separators=(',',':')))
-    print(counts,flush=True)
+    print(sorted(counts.items()),flush=True)
+    print("Excluded",sum(counts.values()),"of",len(trees(11)),"rooted eleven-vertex trees.")

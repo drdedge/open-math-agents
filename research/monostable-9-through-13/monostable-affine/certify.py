@@ -4,8 +4,6 @@ import math
 import json
 import argparse
 from pathlib import Path
-import numpy as np
-from scipy.optimize import linprog
 from affine import F, geom, dot, bil, primitive
 
 def rows_for(ids):
@@ -64,12 +62,15 @@ class Search:
         self.cache=[]
         self.witness=None
     def numeric(self,key):
+        import numpy as np
         if key not in self.approx:
             row=self.rows[key]
             scale=max(map(abs,row)) or 1
             self.approx[key]=np.array([x/scale for x in row])
         return self.approx[key]
     def prove(self,used,remaining):
+        import numpy as np
+        from scipy.optimize import linprog
         self.nodes+=1
         if used:
             succ={int(k[1:].split('-')[0]):int(k.split('-')[1]) for k in used}
@@ -122,6 +123,7 @@ class Search:
 
 def verify(data):
     ids=data['ids'];rows,faces,dirs=rows_for(ids)
+    checked=set()
     def rec(root,used,node):
         if isinstance(node,list):
             rr=[]
@@ -131,7 +133,10 @@ def verify(data):
                     rr.append(primitive(bil(d,d)))
                 else:
                     assert ('b'+k[1:]) in used and k[0] in 'bo';rr.append(rows[k])
-            assert impossible(rr)
+            sig=tuple(sorted(node))
+            if sig not in checked:
+                assert impossible(rr)
+                checked.add(sig)
         elif 'cycle' in node:
             cyc=node['cycle']
             assert len(cyc)>=2 and len(set(cyc))==len(cyc)
