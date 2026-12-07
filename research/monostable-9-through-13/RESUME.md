@@ -35,3 +35,14 @@ The exact matrix identity S²+S=4H1ᵀ offers a further test on proposed moment 
 All 24 explicit nine-face Gram realizations also fail under every invertible affine transformation when stability is tested at their true volume centroids. Run `python -B monostable-affine/seed_families.py` to replay all 216 alternatives for the unique stable facet. Other geometric realizations of the surviving tree shapes remain possible.
 
 The cap on one barycentric coefficient is 2/5. It follows from a sharp covariance bound for pairs of nonnegative affine functions. The cap yields a short proof of the two-arm case and excludes tree 205 by tilting the projection nine degrees. [Proof of the cap](nine-weighted/covariance.md) · [Tilted projection](nine-weighted/shape205.md). Across 9 to 13 faces, enumeration of the bounded solids obtained by retaining original Reshetov planes finds at least two stable faces in all 3,378 instances. Run `python -B thirteen-construction/exact_subsets.py` to reproduce the five distributions.
+
+The angular and local path certificates apply to larger trees as well. Run `python -B face_tree_sweep.py` to verify the counts below. These count excluded canonical shortest blocker trees at each face count.
+
+| Faces | Trees excluded | Total trees |
+|---|---:|---:|
+| 10 | 580 | 719 |
+| 11 | 1,261 | 1,842 |
+| 12 | 2,647 | 4,766 |
+| 13 | 5,377 | 12,486 |
+
+Of the twelve-face shapes, 2,639 are excluded directly and eight more by adding a duplicate label before testing the resulting thirteen-label tree. [Weak padding](ten-face/padding/README.md) preserves the path and support inequalities. For the angular proofs, a copy of a normal can be assigned zero weight in each original convex representation, and a new column can copy the original column with the new row zero. The shortened and tilted projections continue to obey the 2/5 weight cap. None of these arguments require strict inequalities after padding.
