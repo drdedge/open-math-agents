@@ -1,0 +1,8 @@
+Verified support 0
+Verified support 1
+Verified support 2
+Verified support 3
+Verified support 4
+Verified support 5 with integer residual gap 5817493
+Verified support 8 with integer residual gap 31799099
+Tree 278: seven unconditional root-support exclusions [0, 1, 2, 3, 4, 5, 8].

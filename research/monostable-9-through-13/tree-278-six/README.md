@@ -1,0 +1,19 @@
+# Tree 278, support 6
+
+The parent list is (0,0,1,3,4,5,6,7). Assume the root normal has length one and that label 6 minimizes its dot product with the nine normals. Run `python -I -B replay.py` in this directory. The program reconstructs the integer cone certificate using four slacks (labels 0, 1, 2, and 4). The ray, adjacency, covariance, and mixed-moment rows of the preceding proofs apply. [Basic mixed-ray argument](../nine-middle-forks/README.md) · [Gram and angular bounds](../nine-capped-bary/README.md)
+
+## Values attained on individual facets
+
+For a direction w known to hit facet k, put D=w·aₖ>0. At x=w/D every linear combination f=Σ cᵢsᵢ has value Σ cᵢ−(w·Σ cᵢaᵢ)/D. The file `ranges-278-6.json.gz` certifies 89 rational lower or upper endpoints for such values. Each endpoint is verified from the tree’s Gram rows, the root minimizer and the ancestor angle bounds. Assuming a violation produces a nonnegative combination of inequalities with a negative-definite matrix. The verifier checks every multiplier is a nonnegative integer.
+
+Write m and t for the first two moments of f on the hit facet. If f ranges in [a,b] throughout the body and x gives a value d∈[l,u], triangulating the facet from x gives 3m≥2a+l and 3m≤2b+u. The inequality 8t≥9m²−2md+d² follows from triangle moments and Jensen's inequality. Its right side is convex in (m,d). For any rational q, take r to be the point of [l,u] closest to q; the tangent at (q,r) gives 8t≥(18q−2r)m+r²−9q². For the bulk, Var(f)≥(f(x)−E f)²/15 follows from the pyramid decomposition about x. The range checker turns these bounds into nonnegative scalar factors multiplying Gram rows and positive semidefinite blocks.
+
+## Facet moment bounds
+
+For a nonnegative affine f with volume mean m, write S(f)=Hₖ Eₖf. The facet estimate gives S(f)≤10m/9. A five-dimensional body below two nonnegative affine graphs gives 8Hₖ Eₖ(fg)≤15 E_P(fg). In the facet log-concave measure, Eₖ(fg)≥(2/3) Eₖ(f) Eₖ(g). In facet dimension two, Berwald's inequality and Cauchy–Schwarz give Eₖ(fg)≤(3/2) Eₖ(f) Eₖ(g). The verifier applies these inequalities to slacks and their complements using nonnegative products. For instance, if 0≤S(f)≤b_f and 0≤S(g)≤b_g then S(f)S(g)≥b_f S(g)+b_g S(f)−b_f b_g. Its other product substitutions follow from 0≤Hₖ≤3/4 and the displayed basic bounds. The joint-variance inequality for two mean-one slacks is 4E_P(fg)≥E_P(f²)+E_P(g²). [Facet cap](../nine-weighted/facet-cap.md) · [Joint variance](../nine-weighted/joint-variance.md) · [Lifted cone](../nine-weighted/WEIGHTED-CONE.md)
+
+The subset inequalities in `identity_rows.py` use S²+S=4H1ᵀ, with 0≤Sₖᵢ≤6/5. For a row set J and each intermediate label k, let y be the sum of Sⱼₖ over j∈J. Its lower and upper limits are L=max(0,3−(6/5)|Jᶜ∖{k}|) and U=min(3,(6/5)|J∖{k}|). For x=Sₖᵢ, both Ux and (6/5)(y−L)+Lx bound xy from above. The verifier sums these bounds over k and uses Sᵢᵢ=0. [Matrix identity](../nine-facet-matrix/README.md)
+
+The cone proof has 56,566 integer terms. The residual uses the uniform bounds on mass, slack moments and Gram entries, with the root Gram entry fixed at one. Its rigorously positive gap excludes this full support case.
+
+The two-graph estimate follows directly from the sharper proved local bound Hₖ Eₖ(fg)≤(31/20) E_P(fg), since both functions are nonnegative. [Product facet estimate](../nine-weighted/second-wall.md). Equivalently, lift P to the convex body with two vertical coordinates ranging independently from zero to the two normalized slacks. Its volume is V E_P(fg). The five-dimensional wall pyramid fraction bounds Hₖ Eₖ(fg) E_P(sₖfg) / (5(E_P(fg))²) by 1/6. Applying the affine-product covariance inequality under the log-concave density f and then under uniform volume gives E_P(sₖfg)≥(4/9)E_P(fg) for mean-one slacks. This yields the factor 15/8, with arbitrary positive means recovered by rescaling. [Affine product inequality](../nine-weighted/covariance.md).

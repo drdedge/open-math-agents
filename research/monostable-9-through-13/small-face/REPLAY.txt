@@ -1,0 +1,8 @@
+verified 114 -1 01 29 positive definite blocks
+verified 46 -1 0 15 positive definite blocks
+verified 47 -1 0 15 positive definite blocks
+4 faces: all 4 rooted shapes excluded.
+5 faces: all 9 rooted shapes excluded.
+6 faces: all 20 rooted shapes excluded.
+7 faces: all 48 rooted shapes excluded.
+8 faces: all 115 rooted shapes excluded.

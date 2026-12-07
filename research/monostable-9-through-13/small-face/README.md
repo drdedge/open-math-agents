@@ -1,0 +1,3 @@
+# All cases with fewer than nine faces
+
+Run `python -I -B replay.py`. The program enumerates every rooted blocker tree on four, five, six, seven and eight labels. The angular and certified local-path tests from the ten-through-thirteen search leave exactly three eight-face shapes. The three data files exclude them by the capped barycentric identities. For each column the root support condition is absent, the column’s own coefficient is zero, and every other barycentric coefficient is at most 10/27. The verifier checks all integer signs and tests positive definiteness by fraction-free elimination. [Proof of the cap](../nine-weighted/facet-cap.md) · [Block equations](../nine-capped-bary/README.md).
