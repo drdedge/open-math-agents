@@ -1,0 +1,2 @@
+checked exclusion 7 m012 35459 terms, residual gap 6828468127684178565908165060463180434844283991131719374733312
+Verified unconditional root-minimum branch 7 of tree 278.

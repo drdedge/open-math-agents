@@ -109,5 +109,17 @@ checked exclusion 7 m01_c 13465 terms, residual gap 8098747434451516162161734070
 checked exclusion 7 m01_c 12500 terms, residual gap 1128612404933065210755418218140951065579215702977344
 Verified 168 of 168 alternatives. Pending []
 Tree 254 verified on all nine root supports.
-Covered 285 of 286 nine-face blocker trees.
-Remaining tree indices [278]
+Verified support 0
+Verified support 1
+Verified support 2
+Verified support 3
+Verified support 4
+Verified support 5 with integer residual gap 5817493
+Verified support 8 with integer residual gap 31799099
+Tree 278: seven unconditional root-support exclusions [0, 1, 2, 3, 4, 5, 8].
+checked exclusion 6 m0124_box 56566 terms, residual gap 13458811571912651689582413657651865026719044155837798
+Tree 278 support 6 excluded.
+checked exclusion 7 m012 35459 terms, residual gap 6828468127684178565908165060463180434844283991131719374733312
+Verified unconditional root-minimum branch 7 of tree 278.
+Covered 286 of 286 nine-face blocker trees.
+Remaining tree indices []

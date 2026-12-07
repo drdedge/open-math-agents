@@ -1,0 +1,3 @@
+# Final support branch of nine-face tree 278
+
+Run `python verify.py` with standard-library Python. This proves root minimum 7 for the rooted tree with parent tuple (0,0,1,3,4,5,6,7). All arithmetic in replay is integer or rational. The 35,459-term certificate uses the affine slacks 0, 1, 2. It tests signed-square facet moment matrix bounds at faces 2, 5, 6, 7, 8. The derivations include SIGNED-WALL.md, which gives the exact localization lemma, its source, and rational polynomial checks. FACET-CAP.md and SECOND-WALL.md give the positive-factor slab estimates. WEIGHTED-CONE.md explains the other row families.

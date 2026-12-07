@@ -72,7 +72,13 @@ def main():
     replay('tree-254/replay254.py')
     assert trees[254]==[0,0,1,2,3,5,6,7]
     covered.add(labels[254])
+    assert trees[278] == [0,0,1,3,4,5,6,7]
+    replay('tree-278-seven/replay.py')
+    replay('tree-278-six/replay.py')
+    replay('tree-278-final/verify.py')
+    covered.add(labels[278])
     remaining=[i for i,k in enumerate(labels) if k not in covered]
+    assert remaining == []
     print(f'Covered {len(covered)} of 286 nine-face blocker trees.')
     print('Remaining tree indices',remaining)
 
