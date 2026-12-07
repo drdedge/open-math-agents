@@ -11,11 +11,11 @@ ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/'nine-grams'))
 from verify import canonical_shape, shapes
 
-def replay(path, *, capture=False):
+def replay(path, *args, capture=False):
     env=dict(os.environ)
     env.pop('PYTHONOPTIMIZE',None)
     env.pop('NINE_TREE',None)
-    result=subprocess.run([sys.executable,'-B',str(ROOT/path)],cwd=ROOT,env=env,
+    result=subprocess.run([sys.executable,'-B',str(ROOT/path),*args],cwd=ROOT,env=env,
                           stdout=subprocess.PIPE if capture else None,text=True,check=True)
     if capture:
         print(result.stdout,end='',flush=True)
@@ -43,6 +43,28 @@ def main():
     extra=ast.literal_eval(line[len(headline):])
     assert all(type(i) is int and 0<=i<286 for i in extra)
     covered=gram|{chain,labels[145],labels[284]}|{labels[i] for i in extra}
+    line=replay('nine-weighted/analytic_caps.py',capture=True)
+    assert line.startswith('Angular exclusions ')
+    angular=ast.literal_eval(line.removeprefix('Angular exclusions '))
+    assert 145 in angular and 205 in angular
+    covered.update(labels[i] for i in angular)
+    line=replay('nine-weighted/replay.py','255','256',capture=True)
+    assert line=='Completely excluded trees [255, 256]'
+    covered.update(labels[i] for i in (255,256))
+    for i in (252,253):
+        line=replay('nine-height6-a/replay.py',str(i),capture=True)
+        assert line==f'Tree {i} exact supported minima {list(range(9))}'
+        covered.add(labels[i])
+    replay('nine-279/replay.py','--require-all')
+    assert trees[279]==json.loads((ROOT/'nine-279/trees.json').read_text())[279]
+    line=replay('nine-near-path/verify.py','283',capture=True)
+    assert line==f'283 checked root support labels {list(range(9))}'
+    assert trees[283]==[0,1,2,3,4,5,5,6]
+    covered.update((labels[279],labels[283]))
+    replay('nine-middle-forks/replay.py')
+    middle=json.loads((ROOT/'nine-middle-forks/trees.json').read_text())
+    assert all(middle[i]==trees[i] for i in (280,281))
+    covered.update(labels[i] for i in (280,281))
     remaining=[i for i,k in enumerate(labels) if k not in covered]
     print(f'Covered {len(covered)} of 286 nine-face blocker trees.')
     print('Remaining tree indices',remaining)

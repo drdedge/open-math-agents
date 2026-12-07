@@ -49,4 +49,7 @@ if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--generate',action='store_true');ap.add_argument('indices',nargs='*',type=int);args=ap.parse_args()
     ms=models();assert len(ms)==24
     for i in args.indices or range(24):
-        print('Model',i,'excluded roots',run(i,ms[i],args.generate),flush=True)
+        count=run(i,ms[i],args.generate)
+        print('Model',i,'excluded roots',count,flush=True)
+        if not args.generate:
+            assert count==9, 'Incomplete affine family certificate'
