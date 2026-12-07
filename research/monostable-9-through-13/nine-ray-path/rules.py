@@ -31,3 +31,20 @@ def ray_rows(labels,j,caps=True):
         row=add(*[(1,product(v(k,1,1),{ix(0,0):1}))for k in range(9)],(-12,{ix(0,0):1}),(-18,{ix(0,j):1}))
         out.append(row)
     return out
+
+
+def apex_rows(labels,j):
+    # Sigma >= vv^T/15 for every apex v of the primal body.
+    # For v=ray/D, 3 D sum(T_l) >= 9 D + e^2/D >= (9-t^2)D + 2te.
+    K={tuple(k):t for t,k in enumerate(labels)}
+    rows=[]
+    for ray,p in [(vector(0),0),({0:-1},j),*((vector(i),i-1) for i in range(1,9))]:
+        d=dot(ray,vector(p))
+        for h in range(9):
+            z={K[k,h+1,h+1]:1 for k in range(9) if (k,h+1,h+1) in K}
+            if not z:continue
+            e=dot(ray,vector(h))
+            td={45*k+i:v for k in z for i,v in d.items()}
+            for t in range(-6,3): # tangent point t/2
+                rows.append(add((12,td),(t*t-36,d),(-4*t,e)))
+    return rows

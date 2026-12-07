@@ -1,4 +1,4 @@
-"""Generate certified cosine enclosures at one quarter degree and replay strip bounds."""
+"""Generate certified cosine enclosures at one sixteenth degree and replay the asymmetric bounds."""
 from fractions import Fraction as F
 from math import factorial
 from functools import cache

@@ -64,6 +64,41 @@ def positive_definite(matrix):
     return True
 
 
+def verify_bary(forms, cert):
+    labels=cert["labels"]
+    omitted=cert["omit"]
+    assert type(omitted) is bool and labels and len(labels)==len(set(labels))
+    assert all(type(i) is int and 0<=i<N for i in labels)
+    keys=[(i,k) for i in labels for k in range(N) if k!=i or not omitted]
+    block={key:t for t,key in enumerate(keys,1)}
+    weights=cert["weights"]
+    assert len(weights)==1+len(keys)
+    matrices=[]
+    for row in weights:
+        assert len(row)==len(forms) and all(type(w)is int and w>=0 for w in row)
+        matrices.append([[-2*sum(w*f[a][b] for w,f in zip(row,forms))
+                          for b in range(N)]for a in range(N)])
+    equal=iter(cert["equal"])
+    def subtract(b,a,c,value):
+        assert type(value)is int
+        matrices[b][a][c]-=value
+        matrices[b][c][a]-=value
+    for i in labels:
+        active=[(k,block[i,k])for k in range(N) if (i,k) in block]
+        for c in range(N):
+            for a in range(c+1):
+                multiplier=next(equal)
+                subtract(0,a,c,-multiplier)
+                for _,b in active:subtract(b,a,c,multiplier)
+        for a in range(N):
+            multiplier=next(equal)
+            subtract(0,a,i,multiplier)
+            for k,b in active:subtract(b,a,k,3*multiplier)
+    assert next(equal,None) is None
+    assert all(positive_definite(m) for m in matrices),"scaled Gram dual failed"
+    return len(matrices)
+
+
 def verify_tree(parents, certificate, shortest=False, ratio=(3, 1), tighten=None,
                 root_gap=None, extra_forms=(), mode="plain"):
     start = []
@@ -100,6 +135,17 @@ def verify_tree(parents, certificate, shortest=False, ratio=(3, 1), tighten=None
     start.extend(extra_forms)
 
     def visit(node, forms, depth=0):
+        if isinstance(node,dict) and "cut" in node:
+            a,b,num,den=node["cut"]
+            assert all(type(v) is int for v in (a,b,num,den))
+            assert 0<=a<N and 0<=b<N and den>0 and len(node["branches"])==2
+            m=symmetric_form(BASIS[a],BASIS[b])
+            root=symmetric_form(BASIS[0],BASIS[0])
+            return sum(visit(child,[*forms,tuple(tuple(sign*(den*m[i][j]-num*root[i][j])
+                       for j in range(N))for i in range(N))],depth+1)
+                       for sign,child in zip((-1,1),node["branches"]))
+        if isinstance(node,dict) and "bary" in node:
+            return verify_bary(forms,node["bary"])
         if isinstance(node, list):
             assert len(node) == len(forms)
             assert all(type(w) is int and w >= 0 for w in node)
@@ -159,6 +205,6 @@ def main():
         covered.add(shape)
     for d in range(1,N):
         print("height",d,sum(height(s)==d for s in covered),"/",sum(height(s)==d for s in all_shapes))
-    print(len(covered),"/",len(all_shapes),"shapes,",leaves,"exact leaves")
+    print(len(covered),"/",len(all_shapes),"shapes,",leaves,"positive definite matrices")
 if __name__ == "__main__":
     main()

@@ -6,7 +6,7 @@ Run these commands from this directory with ordinary Python 3 and assertions ena
 
 | Faces | Exact replay | What the computation covers |
 |---|---|---|
-| 9 | `python -B nine-grams/verify.py` | Enumerates 286 canonical rooted blocker trees and excludes 255 using integer positive definiteness. Of the 31 remaining shapes, 23 have explicit rational planar witnesses for the Gram relaxation. Run `python -B nine-grams/verify_witnesses.py` to check them. |
+| 9 | `python -B nine-grams/verify.py` | Enumerates 286 canonical rooted blocker trees and excludes 262 using integer positive definiteness. All 24 remaining shapes have full-dimensional rational realizations meeting the blocker and asymmetry constraints about a designated origin. The exact volume centroid gives at least four stable faces on each of these particular realizations. Run `python -B nine-grams/verify_full.py` to check them. Additional planar witnesses are in witnesses.json. |
 | 10 | `python -B ten-face/diagonal.py` | Tests all 1,001 ways to retain ten of Reshetov's support planes. Thirteen are unbounded and the remaining 988 fail under every positive diagonal stretch. Independently, `python -B ten-face/padding/replay.py` excludes 560 of 719 rooted ten-label trees. |
 | 11 | `python -I -B eleven-face/run.py` | Replays local path obstructions and verifies the identifiers of 1,203 excluded shapes among 1,842 rooted trees. |
 | 12 | `python -B twelve-face/fast.py` | Examines the 91 ways to delete two support planes from the 14-face example. Under every positive diagonal stretch, all 91 have at least two strictly stable faces. Each family attains two. |
@@ -21,3 +21,5 @@ The 9-face work should prioritize trees outside the exact replay and facet momen
 ## Further nine-face tests
 
 The simple path on nine labels has root-support branches indexed by a facet attaining the smallest dot product with the root normal. The test `python -B nine-ray-path/dual_check.py nine-ray-path/dual-f012-8.json.gz` excludes the terminal-facet branch with three diagonal slacks. Independent rational examples in the two-slack relaxation demonstrate where that earlier method loses information. See [the path proof notes](nine-ray-path/README.md) for assumptions and replay commands.
+
+The path replay also excludes support branches 0–4 and 7; for branch 7 use `python -B nine-ray-path/dual_check.py nine-ray-path/local-dual-f0123-7.json.gz`. Among its nine possible support labels, only 5 and 6 are unresolved in this checkpoint. The height-four angular and cross-sectional constraints can be checked with `python -B rotational-rings/arms_driver.py`. Their geometric hypotheses are given in [the width derivation](rotational-rings/arms.md).

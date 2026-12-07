@@ -3,8 +3,9 @@ from math import lcm
 from check import *
 import numpy as np
 from scipy.linalg import eigvalsh
-def convert(j,name):
-    x=np.load(f'candidate-285-{name}-{j}.npz')['xs'].flatten()
+def convert(j,name,local=False):
+    prefix="local-" if local else ""
+    x=np.load(f'{prefix}candidate-285-{name}-{j}.npz')['xs'].flatten()
     keys,eq,rs,pos=model(j,name)
     def directional(row):return sum(v*x[k] for k,v in row.items())
     print('raw min row',min(map(directional,rs)),'max eq',max(map(abs,map(directional,eq))))
@@ -29,7 +30,7 @@ def convert(j,name):
     q=[F(round(float(t)*10**14),10**14) for t in x]
     for k,r in sorted(piv.items(),reverse=True):
         q[k]=r.get(-1,0)-sum(w*q[i] for i,w in r.items() if i not in (-1,k))
-    den=lcm(*(w.denominator for w in q));data=dict(j=j,name=name,denominator=den,numerators=[int(w*den) for w in q])
+    den=lcm(*(w.denominator for w in q));data=dict(j=j,name=name,local=local,denominator=den,numerators=[int(w*den) for w in q])
     check(data)
-    Path(f'barrier-{name}-{j}.json.gz').write_bytes(gzip.compress(json.dumps(data).encode(),mtime=0))
-if __name__=='__main__':convert(int(sys.argv[1]),sys.argv[2])
+    Path(f'{prefix}barrier-{name}-{j}.json.gz').write_bytes(gzip.compress(json.dumps(data).encode(),mtime=0))
+if __name__=='__main__':convert(int(sys.argv[1]),sys.argv[2],len(sys.argv)>3)

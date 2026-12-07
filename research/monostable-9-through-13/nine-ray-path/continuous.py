@@ -12,7 +12,7 @@ def audit(data):
     ratios=[]
     for ray,p in [(vector(0),0),({0:-1},data['j']),*((vector(i),i-1) for i in range(1,9))]:
         d=dot(ray,vector(p))
-        for h in map(int,data['name'][1:]):
+        for h in map(int,data['name'].split('_')[0][1:]):
             if h==p:continue
             v=dot(ray,vector(h))
             H=value(p,0,0,d);sd=value(p,0,h+1,d);qd=value(p,h+1,h+1,d)

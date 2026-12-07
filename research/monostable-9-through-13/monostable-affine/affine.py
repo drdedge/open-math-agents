@@ -14,9 +14,9 @@ NORMALS = [(19,70,-410),(0,289,-186),(-26,-389,-2),(-6,207,-331),(13,-329,101),
 def dot(x,y): return sum(a*b for a,b in zip(x,y))
 def cross(a,b): return (a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0])
 def det(a,b,c): return dot(a,cross(b,c))
-def geom(ids):
-    ns = [NORMALS[i] for i in ids]
-    bs = [dot(n,n) for n in ns]
+def geom(ids, normals=NORMALS, offsets=None):
+    ns = [normals[i] for i in ids]
+    bs = [dot(n,n) for n in ns] if offsets is None else [offsets[i] for i in ids]
     # An unbounded full-dimensional intersection has an extreme recession ray
     # crossing two independent input planes (the normals span 3-space here).
     assert any(det(*t) for t in itertools.combinations(ns,3))
