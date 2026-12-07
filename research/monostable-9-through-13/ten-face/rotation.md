@@ -1,0 +1,13 @@
+# Every homogeneous ten-face monostable polyhedron has trivial proper rotation group
+
+Normalize the facet inequalities about the volume centroid as a_i·x ≤ 1. Write r for the polar vector of the unique stable face. Each other face admits a blocker a_p satisfying a_i·a_p ≥ ||a_i||². Equality allows a perpendicular foot on the boundary. Since the normals are all distinct, every such edge increases norm strictly. The shortest distance along blocker edges to r is a well-defined depth.
+
+For completeness the required depth lower bound admits a short geometric proof. On a path v_0=r,…,v_h in the reverse direction of the blocker edges, let θ_k be the angle between v_(k−1) and v_k and let α be the angle between the endpoint and r. The inequalities give ||v_k|| ≤ ||v_(k−1)|| cos θ_k, with 0 ≤ θ_k < π/2. Spherical triangle inequality gives α ≤ Σθ_k. For an endpoint having negative projection on r, append θ_(h+1)=π−α to this list, so all the angles are in [0,π/2) and their sum is at least π. Therefore
+
+    −r·v_h / ||r||² ≤ ∏ cos θ_k ≤ cos(π/(h+1))^(h+1).
+
+Here the last inequality is Jensen’s inequality for log cos followed by monotonicity of cos. For h≤3 one can pad the path with zero angles until there are four factors, giving the simpler bound 1/4. Centroid symmetry of a three-dimensional homogeneous body implies −conv{a_i}/3 ⊆ conv{a_i}. Some a_j thus satisfies r·a_j ≤ −||r||²/3. Its depth is at least four.
+
+Any nonidentity proper symmetry of a bounded three-dimensional polytope is rotation about a line through its centroid, of finite order m≥2. The unique stable face is invariant. Every invariant facet has its outward normal parallel to the axis; averaging an interior point of that facet over the rotation group gives the intersection of its plane with the axis in its relative interior. This point is the perpendicular foot of the centroid, so an invariant facet is stable. Thus precisely one facet is invariant. Each other normal is nonaxial and lies in an orbit of size m. With ten facets this gives m | 9, hence m≥3. The blocker relation and the root are preserved by the rotation, so each orbit lies within a single shortest-path layer. There are at most three nonroot orbits, hence no path of shortest depth at least four. This contradiction proves the claim.
+
+More generally the same argument shows that any monostable three-dimensional homogeneous polytope with a proper rotation of order m satisfies F≡1 mod m and F≥1+4m. For ten faces any improper symmetry must square to the identity; central inversion cannot fix the unique stable face. Consequently a ten-face monostable polyhedron could have at most one mirror symmetry, since the product of two distinct reflections is a nontrivial proper rotation.
