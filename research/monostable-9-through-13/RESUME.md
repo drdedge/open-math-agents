@@ -20,7 +20,7 @@ The next nine-face targets are the tree indices printed by `python -B coverage.p
 
 ## Further nine-face tests
 
-Run `python -B coverage.py` to replay the combined classification and print the remaining canonical tree indices. At this checkpoint 284 of 286 nine-face trees are excluded. The 22 exclusions beyond the Gram calculation are 145, 193, 198, 199, 204, 205, 206, 207, 252, 253, 255, 256, 257, 258, 261, 279, 280, 281, 282, 283, 284, and 285. The two remaining indices are 254 and 278. Coverage counts represent a union of canonical shapes, so a tree verified by more than one method is counted once. The path proof verifies every root support minimizer, including branch 6 using mixed second moments of four slacks. [Path proof](nine-path-complete/README.md) · [Other moment certificates](nine-moments/README.md)
+Run `python -B coverage.py` to replay the combined classification and print the remaining canonical tree indices. At this checkpoint 285 of 286 nine-face trees are excluded. The 23 exclusions beyond the Gram calculation are 145, 193, 198, 199, 204, 205, 206, 207, 252, 253, 254, 255, 256, 257, 258, 261, 279, 280, 281, 282, 283, 284, and 285. The only remaining index is 278, with seven of its nine minimum-support cases already excluded. Coverage counts represent a union of canonical shapes, so a tree verified by more than one method is counted once. The path proof verifies every root support minimizer, including branch 6 using mixed second moments of four slacks. [Path proof](nine-path-complete/README.md) · [Other moment certificates](nine-moments/README.md)
 
 Run `python -B nine-constructions/replay.py` for the exact rational controls found by optimizing 7,234 initial lifts toward a physical construction. The best retained controls have two stable faces.
 
@@ -46,3 +46,5 @@ The angular and local path certificates apply to larger trees as well. Run `pyth
 | 13 | 5,377 | 12,486 |
 
 Of the twelve-face shapes, 2,639 are excluded directly and eight more by adding a duplicate label before testing the resulting thirteen-label tree. [Weak padding](ten-face/padding/README.md) preserves the path and support inequalities. For the angular proofs, a copy of a normal can be assigned zero weight in each original convex representation, and a new column can copy the original column with the new row zero. The shortened and tilted projections continue to obey the 2/5 weight cap. None of these arguments require strict inequalities after padding.
+
+Tree 254 is excluded for every minimum-support alternative. For support 7, the checker partitions capped barycentric weights into 168 alternatives, replays 165 integer Gram certificates, and checks three exact lifted facet-moment certificates. [Tree 254 proof](tree-254/CAPPED-254.md).

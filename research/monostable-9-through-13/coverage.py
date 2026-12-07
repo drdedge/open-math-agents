@@ -69,6 +69,9 @@ def main():
         file,=(ROOT/'nine-capped-bary').glob(f'cert-{i}--1-*.json.gz')
         replay('nine-capped-bary/verify.py',str(file))
         covered.add(labels[i])
+    replay('tree-254/replay254.py')
+    assert trees[254]==[0,0,1,2,3,5,6,7]
+    covered.add(labels[254])
     remaining=[i for i,k in enumerate(labels) if k not in covered]
     print(f'Covered {len(covered)} of 286 nine-face blocker trees.')
     print('Remaining tree indices',remaining)

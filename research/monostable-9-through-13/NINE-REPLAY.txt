@@ -101,5 +101,13 @@ verified 252 -1 01 33 positive definite blocks
 verified 280 -1 02 33 positive definite blocks
 verified 281 -1 02 33 positive definite blocks
 verified 282 -1 02 33 positive definite blocks
-Covered 284 of 286 nine-face blocker trees.
-Remaining tree indices [254, 278]
+checked exclusion 6 m01 813 terms, residual gap 7325448148959328860503517455856455069017789937582080
+Tree 254 exact supported minima [0, 1, 2, 3, 4, 5, 6]
+checked exclusion 8 m012 28572 terms, residual gap 430122323260870344983402292654464799025883180662316335104
+checked exclusion 7 m01_c 12540 terms, residual gap 1706842938473399415931647539011608551528114025567064
+checked exclusion 7 m01_c 13465 terms, residual gap 80987474344515161621617340700783844685830467425736
+checked exclusion 7 m01_c 12500 terms, residual gap 1128612404933065210755418218140951065579215702977344
+Verified 168 of 168 alternatives. Pending []
+Tree 254 verified on all nine root supports.
+Covered 285 of 286 nine-face blocker trees.
+Remaining tree indices [278]
