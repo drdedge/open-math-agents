@@ -1,0 +1,18 @@
+10 faces: 580 / 719 rooted shapes excluded directly.
+11 faces: 1261 / 1842 rooted shapes excluded directly.
+12 faces: 2639 / 4766 rooted shapes excluded directly.
+13 faces: 5377 / 12486 rooted shapes excluded directly.
+12 faces: 2647 / 4766 after weak padding.
+11 faces: 1261 / 1842 after weak padding.
+10 faces: 580 / 719 after weak padding.
+verified 102 -1 0 19 positive definite blocks
+verified 103 -1 0 19 positive definite blocks
+verified 108 -1 0 19 positive definite blocks
+verified 110 -1 0 19 positive definite blocks
+verified 140 -1 0 19 positive definite blocks
+verified 141 -1 0 19 positive definite blocks
+verified 46 -1 0 19 positive definite blocks
+verified 47 -1 0 19 positive definite blocks
+verified 85 -1 0 19 positive definite blocks
+verified 86 -1 0 19 positive definite blocks
+10 faces: 590 / 719 after capped centroid certificates.

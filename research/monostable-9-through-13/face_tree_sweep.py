@@ -57,4 +57,23 @@ def main():
             if t not in proved[n] and padding.aug(t)&proved[n+1]:
                 proved[n].add(t)
         print(f'{n} faces: {len(proved[n])} / {len(trees(n))} after weak padding.',flush=True)
+    spec = importlib.util.spec_from_file_location('ten_centroid', ROOT / 'ten-centroid/verify_cap.py')
+    ten_centroid = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ten_centroid)
+    rooted_ten = set(trees(10))
+    for certificate in sorted((ROOT / 'ten-centroid').glob('cert-*.json.gz')):
+        parents = ten_centroid.replay(certificate)
+        children = [[] for _ in range(10)]
+        for child, parent in enumerate(parents, 1):
+            children[parent].append(child)
+
+        def canonical(node):
+            subtrees = [canonical(child) for child in children[node]]
+            return tuple(sorted(subtrees, key=lambda tree: (sum(1 for _ in paths(tree)), tree)))
+
+        tree = canonical(0)
+        assert tree in rooted_ten
+        proved[10].add(tree)
+    print(f'10 faces: {len(proved[10])} / {len(rooted_ten)} after capped centroid certificates.', flush=True)
+
 if __name__=='__main__':main()

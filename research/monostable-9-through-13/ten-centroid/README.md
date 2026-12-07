@@ -1,0 +1,5 @@
+# Ten-face capped centroid certificates
+
+For polar vectors centered at the homogeneous centroid, the facet mass identity writes the negative of each selected vector divided by three as a convex combination of the other polar vectors. Each coefficient is at most 10/27 by the facet bound in `../nine-weighted/facet-cap.md`. If X is the common Gram matrix and W is that coefficient times X, the complementary Gram block V = 10 X − 27 W is positive semidefinite. The replay reconstructs the identities and proves positive definiteness of every block of the integer separating certificate by fraction-free elimination.
+
+Run `python -I -B ../face_tree_sweep.py` to verify the union with the existing angular, local path, and padding exclusions. Trees are matched by their actual canonical shape. The indices in the filenames only identify the search order. To extend the search, run `python -B search.py` from this directory with NumPy, SciPy and Clarabel. The saved targets are the 139 ten-face shapes initially left by the angular and local path tests.
