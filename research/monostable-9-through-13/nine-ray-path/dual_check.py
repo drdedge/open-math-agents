@@ -35,7 +35,7 @@ def verify(data):
                     r[key]=r.get(key,0)+v[a]*v[b]*(1 if a==b else 2)
             r=cleaner(r)
         else:
-            assert name.startswith('m') and kind==4 and w>=0 and len(direction)==1 and index<9
+            assert name.startswith(('m','w')) and kind==4 and w>=0 and len(direction)==1 and index<9
             v=direction[0]
             ds=[0]+[h+1 for h in map(int,name.split('_')[0][1:]) if h!=index]
             n=9*len(ds)
@@ -50,6 +50,6 @@ def verify(data):
         for i,z in r.items():accum[i]+=w*z
     gap=-accum[0]-12*sum(abs(t) for t in accum[1:])
     assert gap>0
-    print('checked exclusion',j,name,len(data['terms']),'terms, residual gap',gap)
+    print('checked exclusion',data['j'],name,len(data['terms']),'terms, residual gap',gap)
 if __name__=='__main__':
     for f in sys.argv[1:]:verify(json.loads(gzip.decompress(Path(f).read_bytes())))

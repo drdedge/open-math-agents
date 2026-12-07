@@ -66,4 +66,5 @@ if __name__=='__main__':
     excluded={canonical_shape(r['parents'])for r in json.loads(gzip.decompress((here/'nine.json.gz').read_bytes()))}
     print('Certified',len(admitted),'full-dimensional strict models. Stable faces at volume centroids:',sorted(ct.items()))
     print('Unclassified',len(shapes(9)-excluded-admitted))
-    assert not excluded&admitted
+    assert not excluded&admitted and admitted|excluded==shapes(9)
+    assert len(admitted)==24 and len(excluded)==262

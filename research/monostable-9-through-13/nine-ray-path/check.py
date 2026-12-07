@@ -35,7 +35,7 @@ def check(data):
                 blocks=[keys.index(key) for key in ((k,0,0),(k,0,h+1),(k,h+1,h+1))]
                 a=[[x[45*blocks[i//9+j//9]+tri.index(tuple(sorted((i%9,j%9))))] for j in range(18)] for i in range(18)]
                 assert definite(a)
-    if data['name'].startswith('m') and data.get('local'):
+    if data['name'].startswith(('m','w')) and data.get('local'):
         for face in range(9):
             ds=[0]+[h+1 for h in map(int,data['name'].split('_')[0][1:]) if h!=face]
             n=9*len(ds)

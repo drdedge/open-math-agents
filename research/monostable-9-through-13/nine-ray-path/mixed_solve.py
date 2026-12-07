@@ -23,11 +23,11 @@ def experiment(idx,branches,first=True,full=False,rounds=10,log=True):
     # X, then Wk=3wkX, then U0i and Uii, optionally Uij .
     keys=[('X',)]+[(k,0,0)for k in range(9)]
     ijs=[(0,i)for i in range(1,10)] if first else []
-    if name.startswith(('f','a','m')):
+    if name.startswith(('f','a','m','w')):
         if name not in ['first','full']:
-            xs=list(map(int,name[1:]))
+            xs=list(map(int,name.split('_')[0][1:]))
             ijs=[(0,i+1)for i in xs]+[(i+1,i+1)for i in xs]
-    if name.startswith('m'):
+    if name.startswith(('m','w')):
         ijs.extend((i+1,j+1) for i in xs for j in xs if i<j)
     if full:ijs+=[(i,j)for i in range(1,10) for j in range(i,10)]
     for i,j in ijs:
@@ -69,6 +69,11 @@ def experiment(idx,branches,first=True,full=False,rounds=10,log=True):
             if k+1==i:continue
             for t in (1,2,3):
                 pos.append(add((1,var(k,i,i)),(-2*t,var(k,0,i)),(t*t,var(k,0,0))))
+    if name.startswith('w'):
+        _,faces,num,den,orientation=name.split('_')
+        positive_side=int(orientation)
+        assert positive_side in (1,-1)
+        pos.append(add(*[(positive_side*int(den),var(int(k),0,0)) for k in faces],(-positive_side*int(num),{0:1})))
     for h in identities:
         eq.extend(dot(h,{t:1}) for t in range(nt))
     for i,j in [(0,0),*ijs]:
@@ -90,7 +95,7 @@ def experiment(idx,branches,first=True,full=False,rounds=10,log=True):
         for a in range(9):new(dot(h,{pairs[a,a]:1}))
     from rules import ray_rows
     for r in ray_rows(keys,branches[0][-1]):new(r)
-    if name.startswith(("a","m")):
+    if name.startswith(("a","m","w")):
         from rules import apex_rows
         for r in apex_rows(keys,branches[0][-1]):new(r)
     def sparse(A):

@@ -37,4 +37,4 @@ if __name__=='__main__':
     covered={canonical_shape(r['parents'])for r in json.loads(gzip.decompress((here/'nine.json.gz').read_bytes()))}
     realized={verify(r)for r in data}
     assert len(realized)==len(data) and not (realized&covered)
-    print(len(realized),'strict planar Gram witnesses;',len(shapes(9)-realized-covered),'Gram cases unclassified')
+    print(len(realized),'strict planar Gram witnesses in the supplementary planar data')

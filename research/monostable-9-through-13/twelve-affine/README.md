@@ -1,0 +1,13 @@
+# Twelve-face Reshetov pair deletions under arbitrary affine maps
+
+**Result.** All 91 choices of two deleted planes are excluded under every nonsingular affine transformation. The 1,092 exact root certificates cover all twelve possible unique stable facets in each family.
+
+For a pair (a,b), retain all planes in Reshetov's Appendix A other than a and b (zero-based indices). The coordinate geometry and the rational volume centroid are recomputed independently for each pair. Proofs in records/AA-BB.xz enumerate possible unique stable roots under all invertible affine maps. Each completed root is replayed with exact integer determinants before its checkpoint is written.
+
+Run `python pairs.py --status` to count verified roots, `python pairs.py` to generate remaining certificates (three workers), and `python pairs.py --replay` to verify a complete set. The generation command resumes from per-pair checkpoints. The independent final replay needs only standard Python and uses no numerical optimizer. The generator uses SciPy to propose rational direction cuts and positive dependences. Its optional fallback calls the local Z3 library.
+
+Write n_i for the plane normals and h_i for the positive centroid-relative offsets. A nonsingular affine deformation induces a positive definite metric M on the original covectors. If face i's centroid foot is strictly outside its facet, some edge-adjacent j blocks it. This is the homogeneous linear inequality h_i n_iᵀ M n_j > h_j n_iᵀ M n_i. By Cauchy–Schwarz in the M inner product, it also implies n_jᵀ M n_j/h_j² > n_iᵀ M n_i/h_i², which excludes directed blocker cycles. A branch exhausts the adjacent blockers for a chosen non-root face. Leaves exhibit a directed cycle or an integer-certified nonnegative dependence among the strict blocker inequalities, their implied order inequalities, and necessary positive-direction tests dᵀ M d > 0. Any certified root is impossible for a nondegenerate body with exactly one stable facet. The conclusion concerns this pair-deletion family.
+
+Some certificates use extra rows rI-R for a proposed unique stable root R. Every other face has a strictly increasing sequence of polar squared lengths ending at R: choose any adjacent blocker while the current face is unstable. Strict ascent prevents repeats, so finiteness and uniqueness force the endpoint R. Each rI-R inequality expresses the resulting strict comparison between I and R. The replay checks that the named root is the one under consideration.
+
+A row sR-J states that the foot on stable root R lies strictly inside the J half-space. This also follows directly from Cauchy–Schwarz and the strict polar norm ordering at the root. The verifier checks the stable root label on each such row.

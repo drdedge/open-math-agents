@@ -19,11 +19,11 @@ def model(j,name):
     # X, then Wk=3wkX, then U0i and Uii, optionally Uij .
     keys=[('X',)]+[(k,0,0)for k in range(9)]
     ijs=[(0,i)for i in range(1,10)] if first else []
-    if name.startswith(('f','a','m','b')):
+    if name.startswith(('f','a','m','b','w')):
         if name not in ['first','full']:
             xs=list(map(int,name.split('_')[0][1:]))
             ijs=[(0,i+1)for i in xs]+[(i+1,i+1)for i in xs]
-    if name.startswith('m'):
+    if name.startswith(('m','w')):
         ijs.extend((i+1,j+1) for i in xs for j in xs if i<j)
     if full:ijs+=[(i,j)for i in range(1,10) for j in range(i,10)]
     for i,j in ijs:
@@ -65,7 +65,7 @@ def model(j,name):
             if k+1==i:continue
             for t in (1,2,3):
                 pos.append(add((1,var(k,i,i)),(-2*t,var(k,0,i)),(t*t,var(k,0,0))))
-    if name.startswith('b'):
+    if name.startswith(('b','w')):
         _,faces,num,den,orientation=name.split('_')
         positive_side=int(orientation)
         assert positive_side in (1,-1)
@@ -91,7 +91,7 @@ def model(j,name):
         for a in range(9):new(dot(h,{pairs[a,a]:1}))
     from rules import ray_rows
     for r in ray_rows(keys,branches[0][-1]):new(r)
-    if name.startswith(("a","m")):
+    if name.startswith(("a","m","w")):
         from rules import apex_rows
         for r in apex_rows(keys,branches[0][-1]):new(r)
     return keys,eq,R,pos
