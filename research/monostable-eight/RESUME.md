@@ -20,7 +20,7 @@ python -B monostable/height_six_ray_check.py
 python -B monostable/slack_moment_check.py
 ```
 
-Run `python -B monostable/verify_bound.py` for the complete lower-bound coverage audit and the exact interval output.
+Run `python -B monostable/verify_bound.py` for the complete lower-bound coverage audit and the exact interval output. The [standalone submission](submission/README.md) also replays all cases with `python -I submission/run.py`. It uses one direct lifted certificate per final tree and fits within the site's file limits.
 
 The principal lifted replay uses 2,638 integer terms for height five and 97,699 for height seven. An independent derivation for the critical height-seven alternatives is preserved alongside it. [Independent replay](astra_analytic_h7/README.md)
 
