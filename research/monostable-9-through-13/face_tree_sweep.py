@@ -112,4 +112,17 @@ def main():
                 proved[n].add(t)
         print(f'{n} faces: {len(proved[n])} / {len(trees(n))} after capped centroid padding.', flush=True)
 
+    rows = subprocess.check_output([sys.executable, '-I', '-B',
+                                   str(ROOT / 'ten-gram-supports/verify_results.py')],
+                                  text=True)
+    line = rows.splitlines()[-1]
+    assert line.startswith('Fully excluded trees ')
+    finished = ast.literal_eval(line.removeprefix('Fully excluded trees '))
+    table = json.loads((ROOT / 'ten-gram-supports/targets.json').read_text())
+    for index in finished:
+        tree = tree_from_parents(table[str(index)])
+        assert tree in trees(10)
+        proved[10].add(tree)
+    print(f'10 faces: {len(proved[10])} / {len(trees(10))} after support-conditioned certificates.', flush=True)
+
 if __name__=='__main__':main()
