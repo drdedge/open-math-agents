@@ -43,9 +43,11 @@ verified 46 -1 0 19 positive definite blocks
 verified 47 -1 0 19 positive definite blocks
 verified 491 -1 0 19 positive definite blocks
 verified 564 -1 0 19 positive definite blocks
+verified 584 -1 0 19 positive definite blocks
+verified 603 -1 0 19 positive definite blocks
 verified 85 -1 0 19 positive definite blocks
 verified 86 -1 0 19 positive definite blocks
-10 faces: 620 / 719 after capped centroid certificates.
+10 faces: 622 / 719 after capped centroid certificates.
 verified 102 -1 0 21 positive definite blocks
 verified 103 -1 0 21 positive definite blocks
 verified 108 -1 0 21 positive definite blocks
@@ -95,9 +97,50 @@ verified 523 -1 0 21 positive definite blocks
 verified 527 -1 0 21 positive definite blocks
 verified 530 -1 0 21 positive definite blocks
 verified 532 -1 0 21 positive definite blocks
+verified 563 -1 0 21 positive definite blocks
+verified 569 -1 0 21 positive definite blocks
+verified 571 -1 0 21 positive definite blocks
+verified 583 -1 0 21 positive definite blocks
+verified 588 -1 0 21 positive definite blocks
+verified 591 -1 0 21 positive definite blocks
+verified 592 -1 0 21 positive definite blocks
+verified 600 -1 0 21 positive definite blocks
+verified 602 -1 0 21 positive definite blocks
+verified 603 -1 0 21 positive definite blocks
+verified 611 -1 0 21 positive definite blocks
+verified 617 -1 0 21 positive definite blocks
+verified 619 -1 0 21 positive definite blocks
+verified 627 -1 0 21 positive definite blocks
+verified 631 -1 0 21 positive definite blocks
+verified 634 -1 0 21 positive definite blocks
+verified 636 -1 0 21 positive definite blocks
+verified 656 -1 0 21 positive definite blocks
+verified 658 -1 0 21 positive definite blocks
+verified 665 -1 0 21 positive definite blocks
+verified 668 -1 0 21 positive definite blocks
+verified 673 -1 0 21 positive definite blocks
+verified 675 -1 0 21 positive definite blocks
+verified 744 -1 0 21 positive definite blocks
+verified 745 -1 0 21 positive definite blocks
+verified 792 -1 0 21 positive definite blocks
+verified 793 -1 0 21 positive definite blocks
+verified 809 -1 0 21 positive definite blocks
+verified 810 -1 0 21 positive definite blocks
+verified 813 -1 0 21 positive definite blocks
+verified 815 -1 0 21 positive definite blocks
+verified 816 -1 0 21 positive definite blocks
+verified 818 -1 0 21 positive definite blocks
+verified 831 -1 0 21 positive definite blocks
+verified 832 -1 0 21 positive definite blocks
+verified 841 -1 0 21 positive definite blocks
+verified 848 -1 0 21 positive definite blocks
+verified 849 -1 0 21 positive definite blocks
 verified 85 -1 0 21 positive definite blocks
+verified 852 -1 0 21 positive definite blocks
+verified 854 -1 0 21 positive definite blocks
+verified 855 -1 0 21 positive definite blocks
 verified 86 -1 0 21 positive definite blocks
-11 faces: 1312 / 1842 after capped centroid certificates.
+11 faces: 1353 / 1842 after capped centroid certificates.
 verified 102 -1 0 23 positive definite blocks
 verified 103 -1 0 23 positive definite blocks
 verified 108 -1 0 23 positive definite blocks
@@ -124,9 +167,35 @@ verified 270 -1 0 23 positive definite blocks
 verified 322 -1 0 23 positive definite blocks
 verified 323 -1 0 23 positive definite blocks
 verified 339 -1 0 23 positive definite blocks
+verified 340 -1 0 23 positive definite blocks
+verified 343 -1 0 23 positive definite blocks
+verified 345 -1 0 23 positive definite blocks
+verified 346 -1 0 23 positive definite blocks
+verified 348 -1 0 23 positive definite blocks
+verified 373 -1 0 23 positive definite blocks
+verified 374 -1 0 23 positive definite blocks
+verified 394 -1 0 23 positive definite blocks
+verified 451 -1 0 23 positive definite blocks
+verified 452 -1 0 23 positive definite blocks
 verified 46 -1 0 23 positive definite blocks
+verified 468 -1 0 23 positive definite blocks
+verified 469 -1 0 23 positive definite blocks
 verified 47 -1 0 23 positive definite blocks
+verified 474 -1 0 23 positive definite blocks
+verified 476 -1 0 23 positive definite blocks
+verified 490 -1 0 23 positive definite blocks
+verified 491 -1 0 23 positive definite blocks
+verified 499 -1 0 23 positive definite blocks
+verified 507 -1 0 23 positive definite blocks
+verified 508 -1 0 23 positive definite blocks
+verified 513 -1 0 23 positive definite blocks
+verified 515 -1 0 23 positive definite blocks
+verified 523 -1 0 23 positive definite blocks
+verified 527 -1 0 23 positive definite blocks
+verified 530 -1 0 23 positive definite blocks
+verified 532 -1 0 23 positive definite blocks
 verified 85 -1 0 23 positive definite blocks
 verified 86 -1 0 23 positive definite blocks
-12 faces: 2677 / 4766 after capped centroid certificates.
-13 faces: 5377 / 12486 after capped centroid certificates.
+12 faces: 2702 / 4766 after capped centroid certificates.
+verified 46 -1 0 25 positive definite blocks
+13 faces: 5378 / 12486 after capped centroid certificates.
