@@ -1,0 +1,2 @@
+2 roof patches; 13 faces; 22 vertices; stable labels [3, 6]
+3 roof patches; 13 faces; 22 vertices; stable labels [5, 9]

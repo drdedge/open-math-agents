@@ -71,6 +71,7 @@ def main():
             return tuple(sorted(subtrees, key=lambda tree: (sum(1 for _ in paths(tree)), tree)))
         return canonical(0)
 
+    single_root_seeds = set()
     for n, folder in folders.items():
         rooted = set(trees(n))
         model = ten_centroid.model_for_face_count(n)
@@ -78,6 +79,37 @@ def main():
             tree = tree_from_parents(model.replay(certificate))
             assert tree in rooted
             proved[n].add(tree)
+            if certificate.name.endswith("--1-0.json.gz"):
+                single_root_seeds.add(tree)
         print(f'{n} faces: {len(proved[n])} / {len(rooted)} after capped centroid certificates.', flush=True)
+
+    sys.path.insert(0, str(ROOT))
+    import root_leaf_reduction
+    import subprocess
+    import gzip
+    nine_parents = json.loads((ROOT / 'nine-moments/trees.json').read_text())
+    for folder, checker, n in [('small-face','small-face/verify_cap.py',8),
+                                ('nine-centroid-single','nine-capped-bary/verify.py',9)]:
+        for certificate in sorted((ROOT / folder).glob('cert-*--1-0.json.gz')):
+            subprocess.run([sys.executable, '-B', str(ROOT / checker), str(certificate)], check=True)
+            index = int(certificate.name.split('-')[1])
+            data = json.loads(gzip.decompress(certificate.read_bytes()))
+            parents = data['parents'] if n == 8 else nine_parents[index]
+            tree = tree_from_parents(parents)
+            assert tree in trees(n)
+            single_root_seeds.add(tree)
+    closed = root_leaf_reduction.close(single_root_seeds, {n: trees(n) for n in range(8,14)})
+    for n in folders:
+        proved[n].update(set(trees(n)) & closed)
+        print(f'{n} faces: {len(proved[n])} / {len(trees(n))} after reduction of repeated leaves.', flush=True)
+
+    # These exclusions only use weak path comparisons and capped first moments.
+    # Copying a normal introduces one new possible coefficient, set to zero.
+    # A copied source inherits the original source's entire representation.
+    for n in (12, 11, 10):
+        for t in trees(n):
+            if t not in proved[n] and padding.aug(t) & proved[n+1]:
+                proved[n].add(t)
+        print(f'{n} faces: {len(proved[n])} / {len(trees(n))} after capped centroid padding.', flush=True)
 
 if __name__=='__main__':main()

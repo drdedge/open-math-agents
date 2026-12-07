@@ -74,7 +74,7 @@ if __name__=='__main__':
     import gzip
     from verify_cap import replay
     ts=json.loads(Path('targets.json').read_text())
-    for labels in ([0],[1],[0,1],[0,2],[0,1,2]):
+    for labels in ([0],[0,1],[0,2],[0,1,2]):
         code=''.join(map(str,labels))
         for key,tree in ts.items():
             if list(Path('.').glob(f'cert-{key}--1-*.json.gz')):continue
