@@ -20,7 +20,7 @@ The next nine-face targets are the tree indices printed by `python -B coverage.p
 
 ## Further nine-face tests
 
-Run `python -B coverage.py` to replay the combined classification and print the remaining canonical tree indices. At this checkpoint 281 of 286 nine-face trees are excluded. The 19 exclusions beyond the Gram calculation are 145, 193, 198, 199, 204, 205, 206, 207, 252, 253, 255, 256, 261, 279, 280, 281, 283, 284, and 285. The five remaining indices are 254, 257, 258, 278, and 282. Coverage counts represent a union of canonical shapes, so a tree verified by more than one method is counted once. The path proof verifies every root support minimizer, including branch 6 using mixed second moments of four slacks. [Path proof](nine-path-complete/README.md) · [Other moment certificates](nine-moments/README.md)
+Run `python -B coverage.py` to replay the combined classification and print the remaining canonical tree indices. At this checkpoint 284 of 286 nine-face trees are excluded. The 22 exclusions beyond the Gram calculation are 145, 193, 198, 199, 204, 205, 206, 207, 252, 253, 255, 256, 257, 258, 261, 279, 280, 281, 282, 283, 284, and 285. The two remaining indices are 254 and 278. Coverage counts represent a union of canonical shapes, so a tree verified by more than one method is counted once. The path proof verifies every root support minimizer, including branch 6 using mixed second moments of four slacks. [Path proof](nine-path-complete/README.md) · [Other moment certificates](nine-moments/README.md)
 
 Run `python -B nine-constructions/replay.py` for the exact rational controls found by optimizing 7,234 initial lifts toward a physical construction. The best retained controls have two stable faces.
 

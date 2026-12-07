@@ -1,0 +1,7 @@
+# Capped barycentric coordinates
+
+The first-moment identity gives −aᵢ/3 as a convex combination of the polar normals. The weight of aᵢ is zero. [The four-dimensional cone argument](../nine-weighted/covariance.md) bounds each weight μ by 2/5. For each selected column i and each k≠i, introduce positive semidefinite 9-by-9 blocks μₖX and (2−5μₖ)X, where X is the Gram matrix. The weights sum to one. Taking inner products with each normal in the barycentric identity gives the final nine equalities per column.
+
+Each block obeys the same homogeneous Gram inequalities as X. They include the path bound for an ancestor p at distance d from i. The negative projection of the normalized descendant on its ancestor is at most cos(π/(d+1))^(d+1). This follows by adding the angle to the opposite ancestor direction to the d angles between consecutive blockers, and using concavity of log cosine. The verifier uses rational upper bounds for these constants.
+
+Run `python -B verify.py cert-*.json.gz` from this directory. The JSON data list integer multipliers. The verifier produces a positive definite matrix for every lifted block using fraction-free integer elimination. Their summed trace pairing must be strictly positive since X is nonzero, while its expression from the weighted constraints is nonpositive. A negative-one root index means no condition has been imposed on the minimum root support. Each such certificate excludes its entire tree.

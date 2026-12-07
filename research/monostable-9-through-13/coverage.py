@@ -48,9 +48,9 @@ def main():
     angular=ast.literal_eval(line.removeprefix('Angular exclusions '))
     assert 145 in angular and 205 in angular
     covered.update(labels[i] for i in angular)
-    line=replay('nine-weighted/replay.py','255','256',capture=True)
-    assert line=='Completely excluded trees [255, 256]'
-    covered.update(labels[i] for i in (255,256))
+    line=replay('nine-weighted/replay.py','255','256','257','258',capture=True)
+    assert line=='Completely excluded trees [255, 256, 257, 258]'
+    covered.update(labels[i] for i in (255,256,257,258))
     for i in (252,253):
         line=replay('nine-height6-a/replay.py',str(i),capture=True)
         assert line==f'Tree {i} exact supported minima {list(range(9))}'
@@ -65,6 +65,10 @@ def main():
     middle=json.loads((ROOT/'nine-middle-forks/trees.json').read_text())
     assert all(middle[i]==trees[i] for i in (280,281))
     covered.update(labels[i] for i in (280,281))
+    for i in (252,280,281,282):
+        file,=(ROOT/'nine-capped-bary').glob(f'cert-{i}--1-*.json.gz')
+        replay('nine-capped-bary/verify.py',str(file))
+        covered.add(labels[i])
     remaining=[i for i,k in enumerate(labels) if k not in covered]
     print(f'Covered {len(covered)} of 286 nine-face blocker trees.')
     print('Remaining tree indices',remaining)
