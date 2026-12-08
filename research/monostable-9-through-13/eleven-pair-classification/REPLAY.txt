@@ -1,0 +1,4 @@
+Canonical trees 1842, geometric targets 581, root-source exclusions 136, additional pair exclusions 149.
+Survivors 296. Common all-source examples 104. Separate pair witnesses 192.
+Checked marked-source orbit witnesses: {'arc': 543, 'block': 233, 'formula': 970}
+All root-free pairs admit the single nonzero root-vector construction.

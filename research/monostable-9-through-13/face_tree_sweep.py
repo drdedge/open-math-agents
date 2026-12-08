@@ -201,9 +201,11 @@ def main():
         tree = tree_from_parents(parents)
         assert tree in trees(10) and tree not in proved[10] and tree not in new_physical
         new_physical.add(tree)
-    assert new_physical
+    assert new_physical == {tree_from_parents(canonical_targets[label]) for label in ('113','324')}
     proved[10].update(new_physical)
     print(f'10 faces: {len(proved[10])} / {len(trees(10))} after additional physical tree certificates.', flush=True)
+
+    assert len(proved[10]) == 673 and len(trees(10)) - len(proved[10]) == 46
 
     if '--save-ten' in sys.argv:
         def parents(tree):

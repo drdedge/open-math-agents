@@ -1,10 +1,11 @@
 113 whole supports ['6', '7', '8'] canonical bottom-four orders 28 to 0 []
 physical extension tree 113: [0, 0, 0, 3, 4, 5, 6, 7, 7]
 114 whole supports ['6', '9'] canonical bottom-four orders 46 to 13 ['7685', '7689', '7698', '7865', '7869', '7896', '7968', '7986', '8765', '8769', '8796', '8967', '8976']
-324 whole supports ['8'] canonical bottom-four orders 24 to 10 ['9781', '9782', '9784', '9786', '9824', '9827', '9871', '9872', '9874', '9876']
+324 whole supports ['8'] canonical bottom-four orders 24 to 0 []
+physical extension tree 324: [0, 1, 0, 3, 3, 5, 6, 7, 8]
 431 whole supports [] canonical bottom-four orders 6 to 6 ['4893', '4897', '8493', '8497', '8943', '8947']
 431 full projection orders remaining 25
-whole-tree survivors after quadratic and mixed tests: 47
+whole-tree survivors after quadratic and mixed tests: 46
 324 ten basis products verified on every facet and coordinate
 341 ten basis products verified on every facet and coordinate
 707 ten basis products verified on every facet and coordinate

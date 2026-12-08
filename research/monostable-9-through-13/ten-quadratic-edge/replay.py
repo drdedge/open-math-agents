@@ -58,6 +58,7 @@ for t in (113,114,324,431):
             if not any(q.startswith(x)for x in db):full.append(q)
     assert len(full)==25
     print('431 full projection orders remaining',len(full),flush=True)
-assert whole==[113]
+assert whole==[113,324]
+assert len(weak)-1-len(whole)==46
 print('whole-tree survivors after quadratic and mixed tests:',len(weak)-1-len(whole),flush=True)
 subprocess.run([sys.executable,'-IB',str(here/'edge_controls.py')],check=True)
