@@ -1,0 +1,4 @@
+Twelve strict controls have section radius 1/150, and twelve have radius 1/200.
+The common tied chart has section radius 1/200. All perpendicular coordinates are free.
+All 24 orders occur strictly within 4/1000000 of this single section center,
+with exact rank three, ten exposed normals and all ten strict capped source tests.

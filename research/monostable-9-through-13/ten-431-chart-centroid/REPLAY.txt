@@ -1,0 +1,4 @@
+All thirty polar coordinates may move by 1/20. Positive-minus-negative
+probe integral exceeds 1.46 and (-5,-2,0) dot the centroid exceeds 3/50.
+24 strict, full-rank, ten-exposed controls verified, one for every canonical order.
+All ten capped source tests hold strictly for every control.
