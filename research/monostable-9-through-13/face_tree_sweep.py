@@ -155,8 +155,8 @@ def main():
         proved[10].add(tree_from_parents(data['parents']))
     print(f'10 faces: {len(proved[10])} / {len(trees(10))} after the all-source classification.', flush=True)
 
-    # A weak strict normal witness for all sources cannot be among our
-    # exclusions. Cross-check identities using parent arrays, not shape indices.
+    # These normal witnesses certify the weaker all-source classification.
+    # Compare them before adding physical facet-moment exclusions.
     for f in (ROOT / 'ten-gram-supports/planar-data').glob('*.json'):
         parents, _ = json.loads(f.read_bytes())
         assert tree_from_parents(parents) not in proved[10], f.name
@@ -166,6 +166,23 @@ def main():
     table = json.loads((ROOT / 'eleven-source-witnesses/targets.json').read_text())
     assert all(tree_from_parents(table[str(i)]) not in proved[11] for i in feasible_eleven)
     print(f'Cross-checked {len(feasible_eleven)} simultaneous eleven-source witnesses.', flush=True)
+
+    # Replay the first-moment root and projection-order covering, followed by
+    # the mixed physical moment exclusions for the eight remaining orders.
+    subprocess.run([sys.executable, '-I', '-B', str(ROOT / 'ten-physical-roots/replay.py')],
+                   check=True)
+    mixed = subprocess.check_output([sys.executable, '-I', '-B',
+                                    str(ROOT / 'ten-mixed-orders/replay.py')], text=True)
+    print(mixed, end='', flush=True)
+    rows = [line for line in mixed.splitlines() if line.startswith('new whole-tree exclusion: ')]
+    assert len(rows) == 1
+    parents_112 = ast.literal_eval(rows[0].removeprefix('new whole-tree exclusion: '))
+    canonical_targets = json.loads((ROOT / 'ten-gram-supports/targets.json').read_text())
+    assert parents_112 == canonical_targets['112']
+    tree_112 = tree_from_parents(parents_112)
+    assert tree_112 in trees(10) and tree_112 not in proved[10]
+    proved[10].add(tree_112)
+    print(f'10 faces: {len(proved[10])} / {len(trees(10))} after physical facet-moment certificates.', flush=True)
 
     if '--save-ten' in sys.argv:
         def parents(tree):

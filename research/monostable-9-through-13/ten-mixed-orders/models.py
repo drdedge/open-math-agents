@@ -4,7 +4,7 @@ from cov import raw,search,certify
 from verify import marked,covered
 from primitives import sym,unit
 def model(p,j,ls,order,mode="base"):
-    assert mode in ("base","cap","apex")
+    assert mode in ("base","cap","apex","augmented")
     from rules import paths
     base=B.shape_rows(p,j)
     # The analytic shape rows have large tilt families. Retain tree, predecessor,
@@ -53,6 +53,8 @@ def model(p,j,ls,order,mode="base"):
             subset=order[:d]
             flux=raw(*[(c,A)for k in subset for c,A in [(1,maps[-1,k][col(0,k)]),(-3,maps.get((h,k),zero)[col(0,k)]),(-1,maps[-1,k][col(0,h)])]])
             R.append(flux);R.append(raw((-1,flux),*[(-8,maps[-1,k][col(0,k)])for k in subset]))
+    if mode=="augmented":
+        ls=[0,3]
     power={}
     # Four times U_k is the integral of squared slack on facet k.
     for h in ls:
@@ -123,7 +125,7 @@ def model(p,j,ls,order,mode="base"):
                         R.append(raw((4*sg,integral[d]),(-sg*(aa+bb)*cc,H[d]),(-sg*(aa+bb)*dd,T[d]),(bb*sg*cc,H[e]),(bb*sg*dd,T[e]),(-sg*(cc+dd)*aa,H[d]),(-sg*(cc+dd)*bb,S[d]),(dd*sg*aa,H[el]),(dd*sg*bb,S[el])))
         for a in range(10):
             E.append(raw((1,XX[col(a,h)]),(1,XX[col(a,l)]),*[(12,A[col(a,k)])for k,A in mixed.items()]))
-        if mode in ("cap","apex"):
+        if mode in ("cap","apex","augmented"):
             for aa,bb in ((0,1),(4,-1)):
                 for cc,dd in ((0,1),(4,-1)):
                     facs=[]
@@ -140,7 +142,7 @@ def model(p,j,ls,order,mode="base"):
                     if len(ranks)>=3:
                         A,B0,C=[col(0,k)for k in ranks[:3]]
                         R.append(raw((-bb*(cc+dd),XX[col(0,h)]),(-dd*(aa+bb),XX[col(0,l)]),(-3,cap[A]),(-3,cap[B0]),(6,cap[C]),(-3,total[C])))
-        if mode=="apex":
+        if mode in ("apex","augmented"):
             # Signed mixed source covariance at every geometrically attained ray.
             dims=[h,l]
             moments={(h,h):[power.get((h,k),zero)for k in range(10)],
