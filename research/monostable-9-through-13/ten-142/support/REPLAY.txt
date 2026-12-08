@@ -1,0 +1,2 @@
+87963 negative a8 ray can meet only facets 0 and 1
+98763 negative a8 ray can meet only facets 0 and 1

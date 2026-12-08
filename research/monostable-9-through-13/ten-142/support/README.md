@@ -1,0 +1,5 @@
+# Facets met by the negative eighth normal ray
+
+For orders 8796 and 9876, the first-order order replay forces fifth label 3. For both resulting prefixes the point hit by the ray in direction −a₈ belongs only to facets 0 or 1, possibly their common edge.
+
+Run `python -IB replay.py`. To test support facet k, impose −a₈·aₖ ≥ −a₈·aᵢ for each i. The ordinary duals exclude seven support labels for 87963 and six for 98763. The remaining excluded labels use the first-order facet moment model on sources 0 and 4. Every positive block in this model is a scalar multiple of the normal Gram, so the support inequalities multiply each block. Since −aᵢ/3 is in the polar hull, support also gives −3a₈·aₖ−a₈·aᵢ ≥ 0. The new point on facet k lies at y=−a₈/(−a₈·aₖ), so the two planar centroid inequalities at y apply exactly as in ten-physical-roots. Combining the two kinds of certificates excludes all labels from 2 through 9. These support restrictions apply within both entire prefixes. The mixed-moment replay separately excludes 8796.

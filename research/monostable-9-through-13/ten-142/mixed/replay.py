@@ -26,3 +26,5 @@ for f in sorted(here.glob('mixed-*.gz')):
 remain=[k for k in unresolved if not any(k.startswith(q)for q in covered)]
 print([(s,sum(k.startswith(s)for k in remain))for s in starts])
 print(len(remain),'of the previous 61 complete root orders remain.')
+assert all(set(k[:5])==set('36789') for k in remain)
+print('The five lowest root projections have labels {3,6,7,8,9}.')

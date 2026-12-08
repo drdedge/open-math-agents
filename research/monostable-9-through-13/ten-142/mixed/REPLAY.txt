@@ -1,5 +1,0 @@
-89731 verified cap142 sources 04
-897613254 verified cap142 sources 04
-98731 verified cap142 sources 04
-[('8796', 4), ('8973', 12), ('8976', 14), ('9873', 12), ('9876', 12)]
-54 of the previous 61 complete root orders remain.

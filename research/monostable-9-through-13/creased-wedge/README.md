@@ -1,0 +1,23 @@
+# Arbitrary shear and height for a creased polygonal roof
+
+Run `python -IB check.py`. The standard-library replay computes true volume centroids, verifies all thirteen facets in each model, and finds the global minimum of the strict stable-face count over every common vertical shear and positive vertical scale. The 20 rational controls include symmetric tents on 9-, 10-, and 11-gons and bodies with one floor and two roof patches on 10-, 11-, and 12-gons. All 20 minima equal two, including metrics whose feet land on edges. These conclusions apply to the given footprints and roof functions.
+
+## Footprints and roofs
+
+The mask selects a cyclic subsequence of the fifteen integer vertices in models.py. Each polygon edge has integral outward normal n and support b. The two roof heights are respectively the edge slacks (b−n·q)/‖n‖₁ and k(b−n·q)/‖n‖₁, plus the listed offsets. Their minimum is h. The symmetric model uses −h(q) ≤ z ≤ h(q). The single-floor model uses 0 ≤ z ≤ h(q). One wall disappears for each zero offset. The checker translates an explicit interior point to the origin and integrates the resulting polyhedron by a tetrahedral subdivision. In particular the single-floor centroid can have nonzero height.
+
+## Metric and exact enumeration
+
+A primal coordinate change z′=s·q+Lz gives the polar metric with planar block I, mixed column −s/L, and bottom-right entry (1+|s|²)/L². Conversely every positive-definite metric with planar block I arises this way. Scaling the metric by a positive constant preserves each face test. Normalize the planar diagonal and the bottom diagonal to sum to one. Write those diagonals as r and 1−r and write the mixed column as (u,v). Positive definiteness is precisely membership in the open unit ball for X=(2r−1,2u,2v).
+
+Let a_i=n_i/h_i be a centered polar vertex, with h_i the support measured from the true centroid. Face j blocks face i weakly exactly when a_iᵀQ(a_j−a_i) ≥ 0. It suffices to test adjacent faces because their halfspaces in the plane of facet i define its polygon. Each weak test is a closed affine halfspace in X. A face counts as strictly stable when every adjacent test is negative.
+
+Choose any admissible X, and for every face that fails strict stability at X choose one weak blocker. Intersect those closed halfspaces and project the origin onto the intersection. The projected point lies in the open ball because it has norm at most |X|. It retains all the selected blockers. The nearest point lies in the relative interior of its minimal face and is perpendicular to that face's tangent space. Hence it is the orthogonal projection onto the intersection of at most three independent bounding planes. If the intersection contains the origin, the origin suffices. This reasoning also covers lower-dimensional feasible intersections.
+
+The replay enumerates the origin and every projection onto one, two or three independent blocker planes, keeps points strictly inside the ball, and evaluates the exact strict stable count. Integer cross products and dot products give rational homogeneous coordinates. A direct count at the minimizing rational point confirms attainment of each reported minimum.
+
+## Flat floor without shear
+
+Any convex body with a full horizontal polygonal floor, vertical walls and finitely many upper graph panels has at least two strictly stable faces when the centroid is the homogeneous volume centroid. This holds for every positive vertical scale and every number of upper panels. The centroid projects into the relative interior of the floor, so the floor is strictly stable. Its downward polar vertex has nonpositive inner product with every other polar vertex, whose vertical component is nonnegative. It therefore cannot weakly block any other face, since weak blocking requires an inner product at least the squared length of the blocked vertex. Start at another face and follow weak blockers while they exist. Each step strictly increases polar length by Cauchy–Schwarz and distinctness of the vertices. The finite path must end at a second strictly stable face.
+
+The same argument gives a test from the face normals alone. Connect two facets when their outward normals have positive Euclidean dot product. Each connected component supplies at least one strictly stable facet for every center in the interior. Indeed, normalize the support inequalities about that center to pᵢ·x≤1 and choose a longest pᵢ in the component. Distinct polar vertices in that component satisfy pⱼ·pᵢ<|pᵢ|² by Cauchy–Schwarz and maximal length. Vertices in another component have nonpositive dot product with pᵢ. Thus the foot pᵢ/|pᵢ|² satisfies every other supporting inequality strictly. The unsheared horizontal floor is a singleton component.
