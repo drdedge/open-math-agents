@@ -2,7 +2,8 @@
 89731 verified cap142 sources 04
 89761 verified cap142 sources 04
 98731 verified cap142 sources 04
+98736 verified cap142 sources 04
 987631254 verified cap142 sources 04
-[('8796', 0), ('8973', 12), ('8976', 12), ('9873', 12), ('9876', 11)]
-47 of the previous 61 complete root orders remain.
+[('8796', 0), ('8973', 12), ('8976', 12), ('9873', 0), ('9876', 11)]
+35 of the previous 61 complete root orders remain.
 The five lowest root projections have labels {3,6,7,8,9}.
