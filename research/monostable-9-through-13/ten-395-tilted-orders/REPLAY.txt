@@ -1,0 +1,11 @@
+Tree 395: a child has tilted support >477/1700; q>12/25, z7<-1/7, norm(a7)<2/3, E.a6>1/12.
+Tree 395: 493/1000<q<4/5, z7<-1/6, 37/100<norm(a7)<13/20, E.a7>3/20, E.a6>3/25.
+Tree 395 excludes weak root-projection prefixes 873 and 973.
+Tree 395 excludes weak root-projection prefixes 8791 and 9781.
+Tree 395 excludes weak root-projection prefixes 8792 and 9782.
+Tree 395 excludes weak root-projection prefixes 8932 and 9832.
+Tree 395 excludes weak root-projection prefixes 8971 and 9871.
+Tree 395 excludes weak root-projection prefixes 8972 and 9872.
+13 baseline orders, 5 remaining: 8793 8796 8937 8973 8976
+Exact Gram comparisons leave 141 full orders under the five prefixes.
+Eight additional tilted moment certificates leave 61 full orders.
