@@ -1,6 +1,6 @@
 # Thirteen faces with half-turn symmetry
 
-Of the 48 quotient blocker trees on six paired face orbits and one axial face, **only the single chain remains**. It has full tree index 7719 and parent array (0,1,2,3,4,5). Its sixth orbit must have strictly the most negative axial polar component. Normalize the stable root to z=1 and write this component as −d. The exact calculations require **0.346<d<0.481**. Existence in that range remains open.
+Of the 48 quotient blocker trees on six paired face orbits and one axial face, **only the single chain remains**. It has full tree index 7719 and parent array (0,1,2,3,4,5). Its sixth orbit must have strictly the most negative axial polar component. Normalize the stable root to z=1 and write this component as −d. The exact calculations require **0.347<d<0.481**. Existence in that range remains open.
 
 | Reduction | Exact reason |
 |---|---|

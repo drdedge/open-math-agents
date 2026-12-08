@@ -6,7 +6,12 @@
 #include <vector>
 #include <cmath>
 using namespace std;
-using I=long long;constexpr I Q=1000000;constexpr int F=720,N=32,T=4;
+using I=long long;constexpr I Q=1000000;constexpr int F=720;
+#ifdef FINE_SLICES
+constexpr int N=64,T=8;
+#else
+constexpr int N=32,T=4;
+#endif
 I lo[F+1],hi[F+1];int maxlevel=25;
 I ceilq(I a,I b){assert(b>0);return a>=0?(a+b-1)/b:a/b;}
 I floorq(I a,I b){return -ceilq(-a,b);}

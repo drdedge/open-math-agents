@@ -7,3 +7,6 @@ depth six
 344000..345000 nodes 3499 leaves 1750 unresolved 0 worst 1000008
 345000..345500 nodes 4257 leaves 2129 unresolved 0 worst 1000008
 345500..346000 nodes 8055 leaves 4028 unresolved 0 worst 1000008
+346000..346500 nodes 22493 leaves 11247 unresolved 0 worst 1000008
+depth six, refined slices
+346500..347000 nodes 10895 leaves 5448 unresolved 0 worst 1000008

@@ -1,6 +1,6 @@
-# An unrestricted eleven-face exclusion using five sources
+# Three sources exclude an eleven-face tree
 
-Canonical eleven-face tree **1232** is excluded. Its parent array is [0,1,1,1,4,5,6,6,8,9]. Two independent integer certificates use sources 0, 1, 2, 4 and 5. The smaller certificate proves the exclusion in the original capped Gram relaxation with 101 positive-definite matrices. The second gives 102 positive-definite matrices in the angularly strengthened model below. Each covers every possible Gram rank and every choice of the root projection minimum. The 1,546-tree checkpoint excluded other shapes, so this certificate brings unrestricted eleven-face coverage to at least 1,547 of 1,842.
+Canonical eleven-face tree **1232** is excluded. Its parent array is [0,1,1,1,4,5,6,6,8,9]. Three sources suffice in the original capped Gram relaxation. The choice 0, 1 and 4 gives 61 positive-definite integer matrices. Every choice of at most two sources has an exact feasible witness on this tree, as verified in [the pair-source classification](../eleven-pair-classification/README.md). Thus three is the exact minimum number of source columns needed to exclude tree 1232 in this relaxation. A five-source certificate in the same model gives 101 positive-definite matrices. The angularly strengthened model below gives an independent 102-block proof. Each proof covers every possible Gram rank and every choice of the root projection minimum. The 1,546-tree checkpoint excluded other shapes, so this certificate brings unrestricted eleven-face coverage to at least 1,547 of 1,842.
 
 Tree **517** remains open. Two additional certificates exclude labels 7 and 10 as minimizers of the root projection. Only 8 and 9 remain possible. Each conditional certificate uses sources 0 and 2 and gives 42 positive-definite matrices.
 
@@ -8,6 +8,13 @@ Run `python -IBS replay.py` from this directory. The standard-library checker re
 
     sha256sum -c ORIGINAL.sha256
     python -IBS ../eleven-source-witnesses/verify_cap.py cert-1232--1-0_1_2_4_5.json.gz
+
+For the minimal three-source proof use the same checker with its separate archive and digest.
+
+    sha256sum -c THREE-SOURCE.sha256
+    python -IBS ../eleven-source-witnesses/verify_cap.py cert-1232--1-0_1_4.json.gz
+
+The three-source certificate was found by grouping the five-source dual by source column. Each group contributes a linear form on the common Gram matrix while its own weighted and complementary blocks remain positive definite. Keeping three groups, rescaling them by positive integers, and choosing new nonnegative multipliers on the original Gram rows gives the smaller contradiction. The verifier checks the resulting integer weights directly.
 
 The angular replay's one output line beginning with `whole-tree exclusion` identifies the sole new unrestricted exclusion in this package.
 

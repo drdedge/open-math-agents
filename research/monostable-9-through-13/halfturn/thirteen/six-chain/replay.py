@@ -10,14 +10,15 @@ if not __debug__:
     raise RuntimeError('Enable assertions.')
 table = ''.join(f'{a} {b}\n' for a,b in map(bounds,range(721)))
 cases = [
-    ('depth five', here.parent/'unequal-fork'/'verify.cpp', [(22,333333,395000,5),(32,395000,421875,5)]),
-    ('depth six', here/'verify.cpp', [(27,333333,342000),(32,342000,344000),(32,344000,345000),
-        (38,345000,345500),(43,345500,346000)]),
+    ('depth five', [], here.parent/'unequal-fork'/'verify.cpp', [(22,333333,395000,5),(32,395000,421875,5)]),
+    ('depth six', [], here/'verify.cpp', [(27,333333,342000),(32,342000,344000),(32,344000,345000),
+        (38,345000,345500),(43,345500,346000),(40,346000,346500)]),
+    ('depth six, refined slices', ['-DFINE_SLICES'], here/'verify.cpp', [(43,346500,347000)]),
 ]
 with TemporaryDirectory() as work:
     exe = Path(work)/'cover'
-    for name,source,ranges in cases:
-        subprocess.run(['c++','-O3','-std=c++17','-ftrapv',str(source),'-o',str(exe)],check=True)
+    for name,flags,source,ranges in cases:
+        subprocess.run(['c++','-O3','-std=c++17','-ftrapv',*flags,str(source),'-o',str(exe)],check=True)
         print(name,flush=True)
         for args in ranges:
             subprocess.run([exe,*map(str,args)],input=table,text=True,check=True)
