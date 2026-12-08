@@ -3,6 +3,9 @@ from pathlib import Path
 import sys,itertools,math,json
 from math import prod
 from fractions import Fraction as F
+if not __debug__:
+    raise RuntimeError('Run with Python assertions enabled (omit -O).')
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'thirteen-construction'))
 from exact import N,dot,cross,det
 def sub(a,b):return tuple(x-y for x,y in zip(a,b))
@@ -119,7 +122,8 @@ def unequal(ns,bs,pts,w,m,p,nbr,direct):
     return prove([zero]*3,[one]*3,9 if direct else 3)
 
 def main():
-    hist={};unresolved=[]
+    from cut_bernstein import make,verify
+    hist={};refinements=[]
     for ij in itertools.combinations(range(14),2):
         ns=[n for i,n in enumerate(N) if i not in ij];bs=[dot(n,n) for n in ns]
         pts,w,m=geom(ns,bs);assert len(pts)==20
@@ -130,7 +134,9 @@ def main():
             n=synchronized(*args);assert n>=2
             hist[n]=hist.get(n,0)+1
             if not (unequal(*args,False) or unequal(*args,True)):
-                unresolved.append([list(ij),sorted(faces)])
-    assert sum(hist.values())==1820 and len(unresolved)==12
-    print(json.dumps(dict(synchronized=hist,unrestricted_certified=1820-len(unresolved),unresolved=unresolved),indent=2))
+                ok,stats=verify(make(ns,bs,w,m,p,nbr),36)
+                assert ok
+                refinements.append([list(ij),sorted(faces),stats[0]])
+    assert sum(hist.values())==1820 and len(refinements)==12
+    print(json.dumps(dict(synchronized=hist,unrestricted_certified=1820,bernstein_refinements=refinements),indent=2))
 if __name__=='__main__':main()
