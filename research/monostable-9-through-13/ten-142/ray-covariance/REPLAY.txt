@@ -1,0 +1,2 @@
+89736 20 exact ratio certificates; [((0, 1), 30), ((1, -2), 12), ((1, -1), 6), ((1, 0), 75), ((1, 1), 119), ((2, -1), 85)] in units of 1/32; mixed dual verified
+23 complete orders remain, 12 under 8976 and 11 under 9876.

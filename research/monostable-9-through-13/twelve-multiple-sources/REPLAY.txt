@@ -1,0 +1,18 @@
+verified 213 -1 0_4 45 positive definite blocks
+whole-tree exclusion 213 [0, 0, 0, 0, 4, 4, 6, 7, 7, 9, 10]
+verified 252 -1 0_4 45 positive definite blocks
+whole-tree exclusion 252 [0, 0, 0, 0, 4, 5, 5, 7, 7, 9, 10]
+verified 3139 -1 0_1_4 67 positive definite blocks
+whole-tree exclusion 3139 [0, 1, 1, 1, 4, 4, 6, 7, 8, 8, 8]
+verified 3195 -1 0_1_4 67 positive definite blocks
+whole-tree exclusion 3195 [0, 1, 1, 1, 4, 5, 6, 6, 8, 8, 8]
+verified 3440 -1 0_3 45 positive definite blocks
+whole-tree exclusion 3440 [0, 1, 1, 3, 3, 5, 5, 7, 8, 8, 8]
+verified 3457 -1 0_1_3 67 positive definite blocks
+whole-tree exclusion 3457 [0, 1, 1, 3, 3, 5, 6, 6, 8, 8, 8]
+exact feasible pair 3139 [0, 1]
+exact feasible pair 3139 [0, 4]
+exact feasible pair 3139 [1, 4]
+exact feasible pair 3195 [0, 1]
+exact feasible pair 3195 [0, 4]
+exact feasible pair 3195 [1, 4]

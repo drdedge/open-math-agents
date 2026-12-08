@@ -1,0 +1,9 @@
+# Supported-point covariance excludes the four-prefix 8973 on tree 142
+
+Run `python -IB replay.py /path/to/monostable-9-through-13`. The frozen first-order and mixed replays in ten-142 leave 12 complete root orders below 8973. All 12 start with 89736. The receipt here excludes that five-label prefix. Combined with the frozen results, 23 complete orders remain on tree 142.
+
+Use the root ray, its opposite, and every positive normal ray whose parent is provably the support facet by the depth criterion of ten-physical-roots. At a supported point y=a_w/(a_w·a_k), each ordinary Gram dual proves a signed lower bound on (A a₀+B a₄)·y. The exact verifier reconstructs the integer row including its content before rescaling by 1/32. The analytic root path bounds already verified in primitives.forms give −a₀·aₖ/‖a₀‖²≤27/64 at depth five and ≤49/100 at depth six. Thus the opposite ray gives absolute root projection at least 75/32 or 65/32 respectively.
+
+Write v=A a₀+B a₄. The centered covariance inequality Var_K(v·x)≥(v·y)²/15 is proved in tree-278-final/WEIGHTED-CONE.md. For a degree-two homogeneous polynomial, integrating the radial coordinate in each facet cone shows that the cone-fraction-weighted facet second moment is 5/3 times the volume second moment. The body has volume centroid zero, so the latter equals its variance. A certified point with |v·y|≥q/32 therefore gives a lower bound q²/(9·32²) on the cone-fraction-weighted facet expectation of (v·x)².
+
+For the two sources h=0 and l=4, write Uₕₖ=HₖEₖ(sₕ²)/4 and Mₖ=HₖEₖ(s₀s₄)/4 as in ten-mixed-orders. The lower bound is imposed on 4Σₖ(A²U₀ₖ+2ABMₖ+B²U₄ₖ)−(A+B)². This uses ΣH=1 and ΣH Eₖ(sᵢ)=1. Multiplying the resulting nonnegative scalar by the physical normal Gram gives a PSD block and multiplying it by each shape inequality gives a valid scalar row. The verifier appends these blocks and rows to the checked-in capped moment model. All the certificate arithmetic uses integers and rationals.
