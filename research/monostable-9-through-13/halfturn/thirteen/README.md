@@ -14,4 +14,6 @@ Among the other six trees, 1122, 7642 and 7699 each consist of a path of length 
 
 For the six-link path, direct integration over the allowed support planes also proves d<48191/100000 for the magnitude d of its most negative axial component. [Endpoint exclusion](endpoint/README.md)
 
+For all three candidates a dynamic program applied to the ancestors' strip widths proves d>417/1250. For the two trees of maximum depth five it gives d>169/500. If the single six-orbit chain attains its minimum at depth five, it gives d>167/500. On the fork with two depth-five tips, an additional comparison excludes two intervals near the ends of the possible depth range. [Lower bounds on d](lower/README.md) · [Two-tip fork](fork-five/README.md)
+
 From this directory run `python -IB depth_four.py` and `python -IB ../upper-band/replay.py`. The three remaining shapes are necessary candidates. Feasibility at the physical volume centroid remains open.

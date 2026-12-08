@@ -1,0 +1,2 @@
+Deletion 8: all 13 affine root labels excluded, minimum two attained at [0, 12].
+Deletion 9: all 13 affine root labels excluded, minimum two attained at [0, 12].
