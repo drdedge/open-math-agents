@@ -15,11 +15,11 @@ from interval_bounds import sandwich,four_replay,dot,moments
 sys.path.insert(0,str(research/'thirteen-four-cone-cuts'))
 from cone import cells
 
-def prep(ij,grid):
+def prep(ij,grid,removed_count=5):
     ns=[n for i,n in enumerate(sandwich.base.N) if i not in ij];bs=[dot(n,n) for n in ns]
     pts,W,M=sandwich.base.geom(ns,bs);vs=list(pts);faces=list(pts.values())
     adj={i:[j for j in range(20) if i!=j and len(faces[i]&faces[j])==2] for i in range(20)}
-    raw=four_replay.plane_rays(vs,removed_count=5)
+    raw=four_replay.plane_rays(vs,removed_count=removed_count)
     s=lcm(*(x.denominator for v in vs for x in v));iv=[tuple(int(x*s) for x in v)+(s,) for v in vs]
     return ns,faces,adj,moments(ns,bs,pts,W,M,grid),raw,iv,s*grid
 

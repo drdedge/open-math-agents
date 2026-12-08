@@ -1,0 +1,53 @@
+from fractions import Fraction
+from functools import cache
+from itertools import combinations
+from math import gcd
+from five_cone import build,cells,dot
+
+def certify(control,mask,depth,budget,use_blockers=False):
+    ns,faces,adj,data,raw,iv,scale=control
+    group=tuple(i for i in range(20) if 1<<i&mask)
+    check,edges=build(ns,faces,adj,group,data,use_blockers)
+    gaps=[tuple(dot(ray,v) for v in iv)+tuple(ray[:3])+(-ray[3]*scale,) for ray,(pos,neg) in sorted(raw.items()) if pos&~mask==0 and neg&mask==0]
+    initial=cells(gaps)
+    grid=data[-1]
+    @cache
+    def tipbounds(g):
+        return tuple((x*grid//d,-(-x*grid//d)) if d else None for i,j in edges for x,d in [(g[i],g[i]-g[j])])
+    @cache
+    def norm(g):return sum(abs(x) for x in g[:20])
+    @cache
+    def midpoint(u,v):
+        nu,nv=norm(u),norm(v)
+        vals=[a*nv+b*nu for a,b in zip(u,v)]
+        d=gcd(*vals);return tuple(z//d for z in vals)
+    @cache
+    def distance(u,v):
+        nu,nv=norm(u),norm(v)
+        return Fraction(sum(abs(a*nv-b*nu) for a,b in zip(u[:20],v[:20])),nu*nv)
+    boxes=0
+
+    def visit(rays,level):
+        nonlocal boxes
+        boxes+=1
+        t=list(zip(*(tipbounds(g) for g in rays)))
+        if any(all(z is None for z in zs) for zs in t):return True
+        lo=tuple(min(z[0] for z in zs if z is not None) for zs in t)
+        hi=tuple(max(z[1] for z in zs if z is not None) for zs in t)
+        def independent(lo,hi,remaining):
+            if check(lo,hi,rays):return True
+            if not remaining:return False
+            k=max(range(len(lo)),key=lambda i:hi[i]-lo[i])
+            if hi[k]-lo[k]<=1:return False
+            mid=(lo[k]+hi[k])//2
+            return independent(lo,hi[:k]+(mid,)+hi[k+1:],remaining-1) and independent(lo[:k]+(mid,)+lo[k+1:],hi,remaining-1)
+        if independent(lo,hi,6 if level>=6 else 0):return True
+        if level==depth or boxes>=budget:return False
+        i,j=max(combinations(range(4),2),key=lambda pair:distance(rays[pair[0]],rays[pair[1]]))
+        mid=midpoint(rays[i],rays[j])
+        for k in (i,j):
+            c=rays[:];c[k]=mid
+            if not visit(c,level+1):return False
+        return True
+    ok=all(visit([gaps[i] for i in c],0) for c in initial)
+    return int(ok),boxes,len(initial)

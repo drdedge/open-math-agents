@@ -2,7 +2,7 @@ from interval_bounds import *
 def piece(faces,adj,group):
     edges=[(p,q) for p in group for q in sorted(adj[p]) if q not in group]
     n=len(group)
-    assert n==5 and len(edges) in (3,5,7)
+    assert n in (5,6) and 3 <= len(edges) <= n+2
     assert len(edges)==3*n-2*sum(q in group for i,p in enumerate(group) for q in group[i+1:] if q in adj[p])
     local=[faces[p] for p in group]+[(faces[p]&faces[q])|{12} for p,q in edges]
     # A fixed removed vertex strictly faces the cap polygons not containing it.

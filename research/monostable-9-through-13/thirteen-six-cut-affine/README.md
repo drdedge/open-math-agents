@@ -15,3 +15,9 @@ The first moment of P/(1+t) about zero vanishes. The centroid C of Q is therefor
     |(aᵢ+eᵢ)·C| ≤ s = (3+t)/(1−t) · (((1+t)/(1−t))³−1).
 
 The new centroid-relative vector is (aᵢ+eᵢ)/(1−(aᵢ+eᵢ)·C). Its distance from aᵢ is at most R(t+s)/(1−s), which the verifier checks is below R/28. Thus the same two disjoint sets force distinct stable faces throughout this neighborhood whenever all thirteen facets survive.
+
+## Varying the cutting plane
+
+For the same starting solid with planes 9 and 10 deleted, every single cut removing exactly six vertices and retaining all thirteen facets has at least two strictly stable faces. There are 110 distinct realizable masks. Run `python -IB cuts.py` to regenerate their full list, construct a strict witness for each mask, and verify every plane in its sign chamber. The six-vertex cap consists of its six removed vertices and all crossing-edge tips. The replay triangulates it from one removed vertex using the same facet incidence calculation and polarized projection bounds as in the [five-vertex pilot](../thirteen-five-polarized-pilot/README.md). A connected set of six vertices in the simple starting polyhedron has at most eight crossing edges, since each vertex has degree three. The exact cone ray calculation uses six as the removal count.
+
+All 110 masks pass at the first proof stage. The near-bistable sample's chamber is covered by a single initial simplex. The earlier retained-hull census certifies 29 of these 110, so this adds 81 distinct exclusions. [Cut replay](CUT-REPLAY.txt)

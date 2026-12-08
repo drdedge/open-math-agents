@@ -1,0 +1,2 @@
+Deletion (9,10), six removed vertices: {1: 110}
+Near-bistable sample chamber certified on its complete initial simplex.

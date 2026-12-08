@@ -1,0 +1,3 @@
+Verified tree 395 support bounds and the strict -2/35 azimuth bound.
+Verified tree 349 tilted support and the total and individual leaf mass bounds.
+Sibling concentration and pair separation verified on [111, 215, 277, 349, 477, 539, 699, 819, 881, 942, 1167, 1229, 1389, 1794]

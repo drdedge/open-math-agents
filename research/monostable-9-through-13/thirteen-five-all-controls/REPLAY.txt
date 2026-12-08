@@ -1,0 +1,1 @@
+{"pairs": 91, "masks": 8867, "hull": 5197, "cone_shallow": 3660, "cone_deep": 8, "nested": 2, "open": 0, "certified": 8867}
