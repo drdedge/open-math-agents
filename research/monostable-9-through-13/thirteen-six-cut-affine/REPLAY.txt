@@ -1,0 +1,3 @@
+All 13 unique-root metric branches excluded. The Euclidean control has two stable faces.
+Distinct stable faces forced under centered Euclidean polar perturbations of radius R/28.
+Raw perturbations up to 1/560 at all original vertices allow the centroid to move.

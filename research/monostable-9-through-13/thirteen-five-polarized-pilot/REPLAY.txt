@@ -1,0 +1,1 @@
+{"deleted": [7, 13], "masks": 114, "crossing_edges": {"7": 114}, "hull": 46, "cones": 114, "both": 46, "combined": 114}
