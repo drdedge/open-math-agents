@@ -29,7 +29,7 @@ def extend(proved, trees, augment, model_for_face_count):
     seeds = {10: set(), 11: set(), 12: set()}
     for n, directory, required in [
         (11, 'eleven-multiple-sources', {1234, 1375, 1385, 1392, 1398, 1792}),
-        (12, 'twelve-multiple-sources', {213, 252, 3035, 3139, 3195, 3440, 3457}),
+        (12, 'twelve-multiple-sources', {213, 252, 3026, 3027, 3032, 3033, 3034, 3035, 3139, 3195, 3440, 3457}),
     ]:
         model = model_for_face_count(n)
         proofs = sorted((ROOT / directory).glob('cert-*.json.gz'))
@@ -62,7 +62,7 @@ def extend(proved, trees, augment, model_for_face_count):
         proved[n].update(seeds[n])
         print(f'{n} faces: {len(proved[n])} / {len(trees(n))} after additional source certificates and transfers.', flush=True)
 
-    assert {n: len(proved[n]) for n in baseline} == {10: 673, 11: 1554, 12: 3154, 13: 5735}
+    assert {n: len(proved[n]) for n in baseline} == {10: 673, 11: 1554, 12: 3159, 13: 5735}
 
 
 if __name__ == '__main__':

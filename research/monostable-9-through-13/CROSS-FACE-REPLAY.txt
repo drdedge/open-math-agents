@@ -1149,13 +1149,18 @@ verified 1792 -1 0_1_2 61 positive definite blocks
 11 faces: additional direct original-model exclusions [1234, 1375, 1385, 1392, 1398, 1792]
 verified 213 -1 0_4 45 positive definite blocks
 verified 252 -1 0_4 45 positive definite blocks
+verified 3026 -1 0_1_5 67 positive definite blocks
+verified 3027 -1 0_1_5 67 positive definite blocks
+verified 3032 -1 0_1_5 67 positive definite blocks
+verified 3033 -1 0_1_5 67 positive definite blocks
+verified 3034 -1 0_1_5 67 positive definite blocks
 verified 3035 -1 0_1_5 67 positive definite blocks
 verified 3139 -1 0_1_4 67 positive definite blocks
 verified 3195 -1 0_1_4 67 positive definite blocks
 verified 3440 -1 0_3 45 positive definite blocks
 verified 3457 -1 0_1_3 67 positive definite blocks
-12 faces: additional direct original-model exclusions [213, 252, 3035, 3139, 3195, 3440, 3457]
-12 faces: 3154 / 4766 after additional source certificates and transfers.
+12 faces: additional direct original-model exclusions [213, 252, 3026, 3027, 3032, 3033, 3034, 3035, 3139, 3195, 3440, 3457]
+12 faces: 3159 / 4766 after additional source certificates and transfers.
 11 faces: additional exclusions by deletion or sibling padding []
 11 faces: 1554 / 1842 after additional source certificates and transfers.
 10 faces: additional exclusions by deletion or sibling padding []

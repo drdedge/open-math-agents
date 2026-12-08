@@ -1,0 +1,9 @@
+Angle-independent partitions: 46; further path exclusions: 37.
+cosine at most 800000/1000000: groups 2 28 33 349000..481000 nodes 33 leaves 17 unresolved 0 worst 1003567
+cosine at most 800000/1000000: groups 2 29 32 349000..481000 nodes 33 leaves 17 unresolved 0 worst 1003567
+cosine at most 800000/1000000: groups 3 28 32 349000..481000 nodes 159 leaves 80 unresolved 0 worst 1000728
+cosine at most 800000/1000000: groups 7 24 32 349000..481000 nodes 465 leaves 233 unresolved 0 worst 1001247
+cosine at most 800000/1000000: groups 14 16 33 349000..481000 nodes 2573 leaves 1287 unresolved 0 worst 1000016
+cosine at most 800000/1000000: groups 14 17 32 349000..481000 nodes 3575 leaves 1788 unresolved 0 worst 1000016
+cosine at most 750000/1000000: groups 15 16 32 349000..481000 nodes 11769 leaves 5885 unresolved 0 worst 1000022
+All 90 partitions covered at cosine limit 3/4; 89 also covered at 4/5.

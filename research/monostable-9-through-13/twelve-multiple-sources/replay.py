@@ -35,6 +35,42 @@ def check_primal(tree, labels, data):
             block([10*x - 27*y for x,y in zip(X,w)])
 
 
+def check_prefix(shapes, result):
+    supplement = HERE / 'prefix'
+    examined = {i for i,t in enumerate(shapes) if parents(t)[:8] == [0,1,1,1,1,5,6,7]}
+    closed = {3018, *range(3028,3036)}
+    feasible = {3036,3037,3038}
+    assert examined == closed | feasible
+    for i in sorted(closed):
+        directory = HERE if i in result else supplement
+        path = directory / f'cert-{i}--1-0_1_5.json.gz'
+        data = record(path)
+        assert data['parents'] == parents(shapes[i]) and data['labels'] == [0,1,5]
+        if i not in result:
+            check_dual(path)
+    def primal(i, labels):
+        code = '_'.join(map(str, labels))
+        path = supplement / f'primal-{i}-{code}.gz'
+        check_primal(parents(shapes[i]), labels, record(path))
+        print('exact feasible sources', i, labels)
+
+    for i in sorted(feasible):
+        primal(i, [0,1,5])
+    print('canonical prefix family', sorted(examined), 'excluded', sorted(closed), 'feasible', sorted(feasible))
+    for i in (3033,3035):
+        for labels in combinations((0,1,5), 2):
+            primal(i, list(labels))
+        print('inclusion-minimal infeasible triple', i, [0,1,5])
+    for i, labels in [(3026,[0,1]),(3026,[0,5]),(3032,[0,1]),(3032,[0,5]),(3034,[0,1]),(3034,[0,5]),(3457,[0,3])]:
+        code = '_'.join(map(str, labels))
+        path = supplement / f'cert-{i}--1-{code}.json.gz'
+        assert record(path)['parents'] == parents(shapes[i])
+        check_dual(path)
+    for i in (3026,3032,3034):
+        primal(i, [1,5])
+    primal(3458, [0,3])
+
+
 def main():
     if not __debug__:
         raise RuntimeError('Enable assertions for certificate replay.')
@@ -49,7 +85,7 @@ def main():
         check_dual(path)
         result[k] = tree
         print('whole-tree exclusion', k, tree)
-    assert set(result) == {213, 252, 3035, 3139, 3195, 3440, 3457}
+    assert set(result) == {213, 252, 3026, 3027, 3032, 3033, 3034, 3035, 3139, 3195, 3440, 3457}
     observed = {}
     for path in sorted(HERE.glob('primal-*.gz')):
         _, index, code = path.stem.split('-')
@@ -60,6 +96,7 @@ def main():
         print('exact feasible pair',index,labels)
     for k in (3139,3195):
         assert observed[k] == set(combinations((0,1,4),2))
+    check_prefix(shapes, result)
     return result
 
 

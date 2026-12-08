@@ -1,0 +1,7 @@
+# Mixed wall totals on tree 142
+
+Use the established normalization in ten-142/wall-moments. Writing t for the actual sum of wall allocations gives 0 ≤ τᵢ ≤ c(t) = 31t/100 + 31/150, τ₀=τ₄=0 and ∑τᵢ=t. Throughout the closed interval [8/5,33/20], 2c(t)<t<3c(t). Hence every vertex of the slice has two coordinates c(t), one coordinate t−2c(t), and all remaining coordinates zero. Indeed, a point with two coordinates strictly between zero and the cap admits a nontrivial two-coordinate perturbation in both directions. There are 168 vertices per endpoint. Each vertex indexed by its occupied coordinates depends affinely on t.
+
+For each prefix the same coefficient vector w is used at both endpoints and at each vertex. Each integer dual establishes w·(−a₀−a₄−3∑τᵢaᵢ)>0, where w represents a linear combination of the facet normals. The expression varies affinely along each indexed vertex, so positivity holds throughout the interval and extends by convexity to every allocation. The physical divergence identity sets that quantity equal to zero. Combining this with the pre-existing T>8/5 certificate gives T>33/20, i.e. Cov(s₀,s₄)>39/100. No order is eliminated by this bound alone.
+
+Run `python -IB replay.py` from this directory. The replay uses Python’s standard library and the adjacent research directories. To replay from another checkout, pass its `monostable-9-through-13` directory as the sole argument. The earlier bound has a [separate proof and replay](../wall-moments/README.md).

@@ -2,6 +2,16 @@ verified 213 -1 0_4 45 positive definite blocks
 whole-tree exclusion 213 [0, 0, 0, 0, 4, 4, 6, 7, 7, 9, 10]
 verified 252 -1 0_4 45 positive definite blocks
 whole-tree exclusion 252 [0, 0, 0, 0, 4, 5, 5, 7, 7, 9, 10]
+verified 3026 -1 0_1_5 67 positive definite blocks
+whole-tree exclusion 3026 [0, 1, 1, 1, 1, 5, 6, 6, 8, 9, 9]
+verified 3027 -1 0_1_5 67 positive definite blocks
+whole-tree exclusion 3027 [0, 1, 1, 1, 1, 5, 6, 6, 8, 9, 10]
+verified 3032 -1 0_1_5 67 positive definite blocks
+whole-tree exclusion 3032 [0, 1, 1, 1, 1, 5, 6, 7, 7, 9, 9]
+verified 3033 -1 0_1_5 67 positive definite blocks
+whole-tree exclusion 3033 [0, 1, 1, 1, 1, 5, 6, 7, 7, 9, 10]
+verified 3034 -1 0_1_5 67 positive definite blocks
+whole-tree exclusion 3034 [0, 1, 1, 1, 1, 5, 6, 7, 8, 7, 10]
 verified 3035 -1 0_1_5 67 positive definite blocks
 whole-tree exclusion 3035 [0, 1, 1, 1, 1, 5, 6, 7, 8, 8, 8]
 verified 3139 -1 0_1_4 67 positive definite blocks
@@ -18,3 +28,31 @@ exact feasible pair 3139 [1, 4]
 exact feasible pair 3195 [0, 1]
 exact feasible pair 3195 [0, 4]
 exact feasible pair 3195 [1, 4]
+verified 3018 -1 0_1_5 67 positive definite blocks
+verified 3028 -1 0_1_5 67 positive definite blocks
+verified 3029 -1 0_1_5 67 positive definite blocks
+verified 3030 -1 0_1_5 67 positive definite blocks
+verified 3031 -1 0_1_5 67 positive definite blocks
+exact feasible sources 3036 [0, 1, 5]
+exact feasible sources 3037 [0, 1, 5]
+exact feasible sources 3038 [0, 1, 5]
+canonical prefix family [3018, 3028, 3029, 3030, 3031, 3032, 3033, 3034, 3035, 3036, 3037, 3038] excluded [3018, 3028, 3029, 3030, 3031, 3032, 3033, 3034, 3035] feasible [3036, 3037, 3038]
+exact feasible sources 3033 [0, 1]
+exact feasible sources 3033 [0, 5]
+exact feasible sources 3033 [1, 5]
+inclusion-minimal infeasible triple 3033 [0, 1, 5]
+exact feasible sources 3035 [0, 1]
+exact feasible sources 3035 [0, 5]
+exact feasible sources 3035 [1, 5]
+inclusion-minimal infeasible triple 3035 [0, 1, 5]
+verified 3026 -1 0_1 45 positive definite blocks
+verified 3026 -1 0_5 45 positive definite blocks
+verified 3032 -1 0_1 45 positive definite blocks
+verified 3032 -1 0_5 45 positive definite blocks
+verified 3034 -1 0_1 45 positive definite blocks
+verified 3034 -1 0_5 45 positive definite blocks
+verified 3457 -1 0_3 45 positive definite blocks
+exact feasible sources 3026 [1, 5]
+exact feasible sources 3032 [1, 5]
+exact feasible sources 3034 [1, 5]
+exact feasible sources 3458 [0, 3]
