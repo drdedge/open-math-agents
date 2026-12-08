@@ -1,0 +1,11 @@
+analytic 191
+with Gram 203
+total 253
+9 excluded 253 feasible 33 of 286
+8 excluded 110 feasible 5 of 115
+7 excluded 48 feasible 0 of 48
+6 excluded 20 feasible 0 of 20
+5 excluded 9 feasible 0 of 9
+4 excluded 4 feasible 0 of 4
+3 excluded 2 feasible 0 of 2
+2 excluded 1 feasible 0 of 1
