@@ -1,0 +1,16 @@
+inputs-324: nine images with two stable faces; endpoint labels [0, 8].
+inputs-341: nine images with two stable faces; endpoint labels [0, 8].
+inputs-707: nine images with two stable faces; endpoint labels [0, 5].
+inputs-712: nine images with two stable faces; endpoint labels [1, 7].
+inputs-713: nine images with two stable faces; endpoint labels [0, 3].
+inputs-715: nine images with two stable faces; endpoint labels [0, 8].
+inputs-716: nine images with two stable faces; endpoint labels [0, 4].
+inputs-717: nine images with two stable faces; endpoint labels [2, 8].
+inputs-718: nine images with two stable faces; endpoint labels [1, 7].
+seven-rank3-545: nine images with two stable faces; endpoint labels [1, 7].
+seven-rank3-546: nine images with two stable faces; endpoint labels [2, 9].
+seven-rank3-547: nine images with two stable faces; endpoint labels [2, 9].
+stricter-rank3-545: nine images with two stable faces; endpoint labels [1, 7].
+stricter-rank3-546: nine images with two stable faces; endpoint labels [1, 9].
+stricter-rank3-547: nine images with two stable faces; endpoint labels [2, 9].
+135 rational images across 15 coordinate sets, including 120 nonzero translations.
