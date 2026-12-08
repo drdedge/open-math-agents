@@ -1,0 +1,3 @@
+Minimum certified 2-source coordinate radius = 52698206792318923/16295189395543200000000
+Minimum certified 3-source coordinate radius = 28557901049405729/9022286962584000000000
+Simultaneous exact row witnesses on 35 controls; both tests exclude neighborhoods of 15 controls.
