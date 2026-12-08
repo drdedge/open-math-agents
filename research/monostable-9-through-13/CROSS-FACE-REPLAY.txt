@@ -904,3 +904,52 @@ Explicit positive definite block primals: 14 [142, 256, 276, 281, 282, 396, 431,
 Feasible: 49 excluded: 5 unclassified: 0 []
 10 faces: 670 / 719 after the all-source classification.
 Cross-checked 104 simultaneous eleven-source witnesses.
+112: physical exclusions [6, 9]; whole tree False; in 49 True
+142: physical exclusions [7]; whole tree False; in 49 True
+216: physical exclusions [6, 9]; whole tree False; in 49 True
+480: physical exclusions [6, 7, 8, 9]; whole tree True; in 49 False
+216: independent earlier lifts verified for both 6 and 9
+112: prior ranked leaves 70 by first label {6: 10, 7: 18, 8: 24, 9: 18}
+112: physical certificates cover 28 of 70 previously open ranked leaves; 42 remain
+142: prior ranked leaves 5 by first label {8: 3, 9: 2}
+431: exact feasible physical Gram relaxation at support 4, sources 0,1,2
+28 fixed normal controls excluded ({'affine': 11, 'foot': 17}); no extra tree exclusions
+Verified tree 112 prefix 76
+Verified tree 112 prefix 79
+Verified tree 112 prefix 7861
+Verified tree 112 prefix 7862
+Verified tree 112 prefix 7865
+Verified tree 112 prefix 7891
+Verified tree 112 prefix 7892
+Verified tree 112 prefix 7895
+Verified tree 112 prefix 8671
+Verified tree 112 prefix 8672
+Verified tree 112 prefix 8675
+Verified tree 112 prefix 8691
+Verified tree 112 prefix 8692
+Verified tree 112 prefix 8695
+Verified tree 112 prefix 8761
+Verified tree 112 prefix 8762
+Verified tree 112 prefix 8765
+Verified tree 112 prefix 8791
+Verified tree 112 prefix 8792
+Verified tree 112 prefix 8795
+Verified tree 112 prefix 8961
+Verified tree 112 prefix 8962
+Verified tree 112 prefix 8965
+Verified tree 112 prefix 8971
+Verified tree 112 prefix 8972
+Verified tree 112 prefix 8975
+Prior 42, now covered 34 remaining 8 ['7869', '7896', '8679', '8697', '8769', '8796', '8967', '8976']
+112 7869 excluded through fifth-position cases [1, 3, 4, 5], with 1 and 2 interchangeable
+112 7896 excluded through fifth-position cases [1, 3, 4, 5], with 1 and 2 interchangeable
+112 8679 excluded by mixed facet and volume ray covariance
+112 8697 excluded through fifth-position cases [1, 4, 5], with 1 and 2 interchangeable
+112 8769 excluded by mixed second moments for sources 0 and 3
+112 8796 excluded by mixed second moments for sources 0 and 3
+112 8967 excluded by mixed second moments for sources 0 and 3
+112 8976 excluded by mixed second moments for sources 0 and 3
+all eight previously surviving bottom-four orders on tree 112 excluded
+new whole-tree exclusion: [0, 0, 0, 3, 4, 5, 6, 6, 8]
+whole-tree survivors: 48
+10 faces: 671 / 719 after physical facet-moment certificates.
