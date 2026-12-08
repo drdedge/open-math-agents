@@ -10,6 +10,8 @@ To resume the rotational exclusion, use the six-link path with a unique axial mi
 
 An unsheared polyhedron with a full horizontal floor, vertical walls and an upper roof has at least two strictly stable faces. For twenty explicit thirteen-face bodies with a creased roof, the exact minimum under every common shear and positive height scale is two. [Roof proof and controls](creased-wedge/README.md)
 
+For the Reshetov construction, replacing one polar edge by a point on that edge while independently moving a third normal along another edge gives a two-parameter family. Every member with thirteen facets has at least two strictly stable faces. [Full parameter-square proof](thirteen-disjoint-pivots/README.md)
+
 For a truncated oblique double cone, a rational Bernstein-polynomial check excludes a continuous family of thirteen-face solids across every affine metric. [Seven-vertex apex region](truncated-double-cones/README.md)
 
 For two nonparallel caps over a common polygonal base, the research includes monostable examples with 16 and 17 facets and exact exclusions for several classes of bases. [Affine thickness and examples](wedge-family/README.md) · [Regular bases and common shears](two-cap-wedge/README.md)
