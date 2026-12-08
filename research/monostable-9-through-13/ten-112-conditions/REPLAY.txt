@@ -1,0 +1,16 @@
+7869 exact feasible relaxation with all ten physical sources
+7869 negative a5 support candidates [0, 1, 2]
+7896 negative a5 support candidates [0, 1, 2]
+8679 norm 8 strictly greater than norm 7
+8679 fifth root projection uniquely attained by facet 5
+8679 negative a5 support candidates [0, 1, 2]
+8697 norm 8 strictly greater than norm 7
+8697 fifth root projection uniquely attained by facet 5
+8697 negative a5 support candidates [0, 1, 2]
+8769 negative a5 support candidates [0, 1, 2]
+8796 negative a5 support candidates [0, 1, 2]
+8967 norm 8 strictly greater than norm 7
+8967 negative a5 support candidates [0, 1, 2]
+8976 norm 8 strictly greater than norm 7
+8976 negative a5 support candidates [0, 1, 2]
+7869 dependence of normals 0,3,4,6 excludes coefficient 0 as maximum absolute pivot

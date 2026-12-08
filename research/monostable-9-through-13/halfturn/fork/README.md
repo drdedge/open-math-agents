@@ -1,0 +1,31 @@
+# Half-turn exclusion for two height-four forked arms
+
+Suppose the normal of the unique stable face of a homogeneous convex polyhedron is the upward unit vertical vector. Suppose rotation by π pairs every other face. In the half-turn quotient of a blocker tree, let the root have one child, that child have one child, that child have one child, and that third-level orbit have one or more terminal children, with no other orbits. This shape cannot occur at the volume centroid. With two terminal orbits this excludes the full eleven-face canonical rooted tree 1120 under the given half-turn symmetry.
+
+At the volume centroid the polar normals obey centroid asymmetry, so the minimum vertical normal component is at most −1/3. Each successive blocker implies |pᵢ|² ≤ pᵢ·pᵢ₋₁ (representatives may be rotated at each step), with the upwards root as p₀. If θᵢ is the inclination, the product bound for a chain of depth d gives −bᵢ ≤ cos(π/(d+1))^(d+1) when its axial component bᵢ is negative. This follows by applying concavity of log cos to the d inclination differences and the last angle from the terminal direction to the downward axis. Depth at most three permits at most 1/4, so a depth-four terminal has b₄ ≤ −1/3. Choose this terminal as the fourth normal. Any other terminal orbit has a representative q blocked by the same p₃, after applying the half-turn if necessary.
+
+## A common bound for all terminal siblings
+
+The blocker inequality |q|² ≤ q·p₃ places q in the ball centered at p₃/2 with radius |p₃|/2. Write n=|p₃|, c=cos θ₃, and t≥0. For any horizontal unit e and r≥0,
+
+    q·(re,−t) ≤ [n r − n c t + n sqrt(r²+t²)]/2.
+
+The same bound holds for the opposite horizontal direction, hence simultaneously for the half-turned sibling. If B=2/n+c t > t, each such sibling therefore contains both tested horizontal offsets at every r ≤ (B²−t²)/(2B). This bound depends only on p₃ and works for arbitrarily many sibling orbits.
+
+The other strip estimates are those of the exact four-orbit half-turn checker in rotational-rings. The horizontal section at height z has strip radii rᵢ(z)=(1/nᵢ−z cos θᵢ)/sin θᵢ. Align the horizontal x-axis with the first normal, and write Y₀ for the positive y-axis intercept of the section at zero. Every orbit has vertical component ≥−7/20 by the depth-four product bound. For t≥0 this bounds the upper intercept at t by (1+7t/20)Y₀, and bounds the lower intercept at −t from below by (1−7t/20)Y₀ whenever this is positive. Strip convexity and their fixed orientations give these bounds by scaling each original zero-height intercept. At height t the x-width is at most 2r₁(t), and each chord parallel to y has length at most twice the intercept bound. At height −t the diamond joining (±r,0) and (0,±(1−7t/20)Y₀) is contained in the section when r is a positive common lower bound for all strip radii. Thus the positive area is at most 4r₁(t)(1+7t/20)Y₀ and the negative area at least 2r(1−7t/20)Y₀. Zero lower radius gives the trivial zero lower area bound.
+
+## Integer replay
+
+Run `python -IB replay.py` with Python 3 and a C++17 compiler. Angle intervals use quarter degrees, heights use intervals of width 1/40, and trig enclosures come from rational Taylor bounds. The code subtracts the upper positive first moment between zero and one from the lower absolute negative first moment between zero and three. Below −3 any material strengthens the contradiction. Above the root plane z=1 there is none.
+
+The only additional per-box calculation is at i=2, the common parent p₃. In the integer convention Q=10⁶ and N=40, u/Q bounds 1/n below and c/Q bounds cos θ₃ below. On the entire slab t∈[j/N,(j+1)/N], the variable B/(NQ) bounds 2/n+t cos θ₃ below and (j+1)/N bounds t above. The radius formula increases with B and decreases with t. The integer quotient (B²−((j+1)Q)²)/(2NB), rounded down, gives a lower radius in units of 1/Q. When B≤(j+1)Q the code uses zero. On nonpruned boxes the prefix cosine product exceeds 1/3 after rounding outward to at least its true box maximum, since the full product test succeeded and all remaining factors are ≤1. Even a one-integer-unit rounding discrepancy at each step keeps u below 4Q. Thus |B| ≤ (2·4+3)NQ < 4.5×10⁸ and both squares fit signed 64-bit arithmetic. The other integer bounds are unchanged from rotational-rings.
+
+The cover has 2,090,693 nodes, with 924,773 strict moment leaves and 120,574 cosine-product leaves. Their sum is 1,045,347, exactly the number of leaves of this complete binary subdivision. Each non-product leaf has strict excess negative moment, contradicting zero axial volume centroid.
+
+## A restricted height-five chain
+
+For tree 1122 the five paired orbits are a single chain. If the minimum axial component is attained at depth four, choose that normal p₄ as the qualifying depth-four endpoint. A fifth normal q belongs to its blocker diameter ball and has q_z ≥ b₄. The same height-four vertical comparison by 7/20 applies because the fourth normal is a global minimizer.
+
+Write n=|p₄|, c=cos θ₄ and s=sin θ₄. The horizontal projection of the diameter ball gives |q_xy| ≤ n(1+s)/2. Thus the fifth strip at −t has radius at least 2(1/n+ct)/(1+s) whenever the numerator is positive. A final strengthening comes from the cap q_z ≥ nc on that ball, with c<0. To maximize q·(re,−t) in the ball, the unconstrained maximizer has axial coordinate nc/2−nt/(2 sqrt(r²+t²)). If r ≤ ts/(−c), this coordinate is at most nc, so the maximum over the capped ball occurs on its boundary q_z=nc. On this boundary q's horizontal component has length at most ns: the center of the horizontal disk has length ns/2, and the disk radius is ns/2. It follows that every r bounded both by ts/(−c) and by the fourth normal's strip radius is allowed. This remains true for any choice of the horizontal direction e. The checker takes the greatest of these two new lower bounds and the unrestricted diameter-ball bound.
+
+Run `python -IB replay.py` for this branch. The quarter-degree cover takes 400,437 nodes, 169,150 moment leaves and 31,069 cosine-product leaves. Therefore any remaining height-five chain must have its strict minimum axial component at depth five. This result covers the tie between depths four and five.

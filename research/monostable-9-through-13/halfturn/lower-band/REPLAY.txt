@@ -1,0 +1,1 @@
+nodes 639235 moments 316224 products 3394 sums 0

@@ -1,0 +1,2 @@
+upper nodes 3110 certified 1498 unresolved 0 worst 1000023
+full nodes 3061 certified 1489 unresolved 0 worst 1000035

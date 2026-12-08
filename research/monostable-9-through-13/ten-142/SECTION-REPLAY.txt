@@ -1,0 +1,51 @@
+112 (4,1) area fraction 0.2114073118484074 normalized radius 1/256
+113 (4,1) area fraction 0.21739337044225893 normalized radius 1/256
+114 (4,1) area fraction 0.22650153026113842 normalized radius 1/256
+142 (4,1) area fraction 0.2368865092194438 normalized radius 1/512
+216 (4,1) area fraction 0.21698004285226807 normalized radius 1/256
+217 (4,1) area fraction 0.2161512556179453 normalized radius 1/256
+218 (4,1) area fraction 0.226179048890479 normalized radius 1/256
+255 (4,1) area fraction 0.21697311621050086 normalized radius 1/256
+256 (4,1) area fraction 0.21656722492147076 normalized radius 1/256
+257 (4,1) area fraction 0.22649195173631417 normalized radius 1/256
+272 (4,1) area fraction 0.21729997116649188 normalized radius 1/256
+273 (4,1) area fraction 0.21655104338223163 normalized radius 1/256
+274 (4,1) area fraction 0.22650151227111084 normalized radius 1/256
+276 (4,1) area fraction 0.21855610367604217 normalized radius 1/256
+278 (4,1) area fraction 0.21827100185071108 normalized radius 1/256
+279 (4,1) area fraction 0.21597045666008893 normalized radius 1/256
+280 (4,1) area fraction 0.22650166146351877 normalized radius 1/256
+281 (4,1) area fraction 0.21807634271840082 normalized radius 1/256
+282 (4,1) area fraction 0.214979798366771 normalized radius 1/256
+283 (4,1) area fraction 0.22593566980732427 normalized radius 1/256
+284 (4,1) area fraction 0.22804948020642432 normalized radius 1/256
+285 (4,1) area fraction 0.231886821616168 normalized radius 1/512
+324 (4,1) area fraction 0.23677974156096532 normalized radius 1/512
+341 (4,1) area fraction 0.23688697223347294 normalized radius 1/512
+347 (4,1) area fraction 0.23562404319601565 normalized radius 1/512
+349 (4,1) area fraction 0.2289618408158394 normalized radius 1/256
+350 (4,1) area fraction 0.2276709743449964 normalized radius 1/256
+351 (4,1) area fraction 0.23724414924294845 normalized radius 1/512
+352 (4,1) area fraction 0.24022174198266377 normalized radius 1/512
+375 (4,1) area fraction 0.249502151945212 normalized radius 1/16384
+395 (4,1) area fraction 0.24788595356336748 normalized radius 1/2048
+396 (4,1) area fraction 0.2493663669796689 normalized radius 1/8192
+706 (4,1) area fraction 0.18636692720683004 normalized radius 1/128
+707 (4,1) area fraction 0.19749356213511235 normalized radius 1/128
+712 (4,1) area fraction 0.1825344388922388 normalized radius 1/128
+713 (4,1) area fraction 0.20211833311560778 normalized radius 1/128
+715 (4,1) area fraction 0.19991299439363708 normalized radius 1/128
+716 (4,1) area fraction 0.20417034327386394 normalized radius 1/128
+717 (4,1) area fraction 0.20014592798324102 normalized radius 1/128
+718 (4,1) area fraction 0.20370119482097931 normalized radius 1/128
+Historical central sections excluded: 40 ; exceptions [431, 432]
+142 8796 exposed 3D control; (4,1) area fraction 0.22558253750052515 normalized radius 1/256
+142 8973 exposed 3D control; (4,1) area fraction 0.23717660009436733 normalized radius 1/512
+142 8976 exposed 3D control; (4,1) area fraction 0.2368864902976063 normalized radius 1/512
+142 9873 exposed 3D control; (4,1) area fraction 0.24145537605826545 normalized radius 1/1024
+142 9876 exposed 3D control; (4,1) area fraction 0.24100994563427988 normalized radius 1/512
+Minimum dyadic exclusion radius across all 45 configurations: 1/16384
+Alternate 142 8973 least half-area fraction 0.2521990928606477
+Alternate 142 8976 least half-area fraction 0.2531356254806595
+Alternate 142 9873 least half-area fraction 0.2528429778817573
+Alternate 142 9876 least half-area fraction 0.25381038306230075

@@ -1,0 +1,6 @@
+strips_fast.cpp
+nodes 2090693 moments 924773 products 120574 sums 0
+branch-five.cpp
+nodes 400437 moments 169150 products 31069 sums 0
+shallow-five.cpp
+nodes 2652243 moments 1079512 products 246610 sums 0

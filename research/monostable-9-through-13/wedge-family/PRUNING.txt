@@ -1,0 +1,8 @@
+19-face control 8 selected vertices; 24310 all-density exclusions
+19-face control 9 selected vertices; 24310 all-density exclusions
+19-face control 10 selected vertices; 19448 all-density exclusions
+19-face control 11 selected vertices; 12376 all-density exclusions
+17-face control 8 selected vertices; 6435 all-density exclusions
+17-face control 9 selected vertices; 5005 all-density exclusions
+17-face control 10 selected vertices; 3003 all-density exclusions
+17-face control 11 selected vertices; 1365 all-density exclusions

@@ -1,0 +1,2 @@
+24 verified rational vertices, 14 exposed facets. Unique stable face 0.
+All absolute normalized blocker gaps exceed 0.0010973.

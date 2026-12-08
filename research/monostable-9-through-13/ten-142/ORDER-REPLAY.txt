@@ -1,0 +1,6 @@
+8796 candidate complete orders 55 after physical checks 4 possible fifth labels ['3']
+8973 candidate complete orders 20 after physical checks 15 possible fifth labels ['1', '6']
+8976 candidate complete orders 55 after physical checks 15 possible fifth labels ['1', '3']
+9873 candidate complete orders 20 after physical checks 15 possible fifth labels ['1', '6']
+9876 candidate complete orders 55 after physical checks 12 possible fifth labels ['3']
+102 ordinary Gram duals, 20 physical duals. Complete orders remaining: 61 of 600.

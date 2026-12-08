@@ -1,0 +1,10 @@
+First increment in [0/4,45/4] degrees
+156449 nodes 63986 moment leaves 14239 empty leaves
+First increment in [45/4,95/4] degrees
+1396165 nodes 672444 moment leaves 25639 empty leaves
+First increment in [95/4,140/4] degrees
+5737373 nodes 2815956 moment leaves 52731 empty leaves
+First increment in [140/4,185/4] degrees
+6925553 nodes 3266837 moment leaves 195940 empty leaves
+First increment in [185/4,260/4] degrees
+879163 nodes 342643 moment leaves 96939 empty leaves
