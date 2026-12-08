@@ -1,0 +1,6 @@
+11 edges, cap-area threshold between 10734674419/2500000000 and 42938697677/10000000000
+10 edges, cap-area threshold between 10242508199/2000000000 and 12803135249/2500000000
+8 edges, cap-area threshold between 22230988309/2500000000 and 88923953237/10000000000
+7 edges, cap-area threshold between 36254142839/2500000000 and 145016571357/10000000000
+Intersecting equiangular caps and semicircle counts: {(5, 7): 7, (11, 11): 6}
+Half-turn comparisons for five and six links verified.
