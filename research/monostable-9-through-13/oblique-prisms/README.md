@@ -17,3 +17,5 @@ for every such i. With k<m/|d|² both cap lengths are below the unique lateral m
 ## Testing all directions
 
 Use d=(1,t) or (t,1), −1≤t≤1, up to sign and positive scale. Split at each change of support vertex, sign of d·p_i, and choice of the support attaining m. On each interval the requirements are quadratic inequalities in t. Test rational interior samples between their real roots, or discard an interval when an exact quadratic maximum proves a strict inequality impossible. Quadratic irrational roots are identified by primitive irreducible polynomial and root sign and isolated by rational intervals. Strict feasibility is open, so no chart boundary or polynomial root can be an isolated feasible direction.
+
+The larger replay `python -IB silhouettes.py --bound 3` checks 195 directions per source solid, giving 585 projected prism families. The [counts by number of facets](REPLAY-195.txt) include each source and direction once.
