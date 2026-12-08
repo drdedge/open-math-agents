@@ -2,4 +2,4 @@
 
 The supported-ray covariance replay leaves 23 complete orders. Run `python -IB replay.py` in this directory to reconstruct that set and evaluate the additional integer duals against the full capped moment model of ten-mixed-orders.
 
-The certificates for 897632 and 987632 each exclude all three ways of completing their prefix. Nine complete orders remain under 8976 and eight under 9876.
+The replay currently excludes 8976312, 897632, 987632. Of the previous 23 complete orders, 8 remain under 8976 and 8 under 9876.

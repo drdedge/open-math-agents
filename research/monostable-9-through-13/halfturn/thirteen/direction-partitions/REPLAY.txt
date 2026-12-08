@@ -1,0 +1,32 @@
+groups 1 2 4 56 349000..481000 nodes 1851 leaves 926 unresolved 0 worst 1000136
+groups 1 4 8 50 349000..481000 nodes 399 leaves 200 unresolved 0 worst 1000031
+groups 1 4 18 40 349000..481000 nodes 1287 leaves 644 unresolved 0 worst 1000037
+groups 1 8 18 36 349000..481000 nodes 1907 leaves 954 unresolved 0 worst 1000085
+groups 1 10 52 349000..481000 nodes 365 leaves 183 unresolved 0 worst 1002467
+groups 1 14 48 349000..481000 nodes 1319 leaves 660 unresolved 0 worst 1000007
+groups 1 16 46 349000..481000 nodes 2019 leaves 1010 unresolved 0 worst 1000072
+groups 1 20 42 349000..481000 nodes 513 leaves 257 unresolved 0 worst 1000623
+groups 1 24 38 349000..481000 nodes 523 leaves 262 unresolved 0 worst 1000217
+groups 1 28 34 349000..481000 nodes 283 leaves 142 unresolved 0 worst 1001466
+groups 1 30 32 349000..481000 nodes 13619 leaves 6810 unresolved 0 worst 1000004
+groups 2 8 53 349000..481000 nodes 2157 leaves 1079 unresolved 0 worst 1000202
+groups 2 9 52 349000..481000 nodes 2237 leaves 1119 unresolved 0 worst 1000175
+groups 2 20 41 349000..481000 nodes 4121 leaves 2061 unresolved 0 worst 1000113
+groups 2 21 40 349000..481000 nodes 4295 leaves 2148 unresolved 0 worst 1000059
+groups 2 24 37 349000..481000 nodes 2083 leaves 1042 unresolved 0 worst 1000031
+groups 2 25 36 349000..481000 nodes 1777 leaves 889 unresolved 0 worst 1000031
+groups 4 10 49 349000..481000 nodes 561 leaves 281 unresolved 0 worst 1000740
+groups 4 17 42 349000..481000 nodes 923 leaves 462 unresolved 0 worst 1000112
+groups 4 24 35 349000..481000 nodes 2865 leaves 1433 unresolved 0 worst 1000033
+groups 4 25 34 349000..481000 nodes 553 leaves 277 unresolved 0 worst 1000209
+groups 4 26 33 349000..481000 nodes 2399 leaves 1200 unresolved 0 worst 1000137
+groups 5 10 48 349000..481000 nodes 1451 leaves 726 unresolved 0 worst 1000301
+groups 5 16 42 349000..481000 nodes 2333 leaves 1167 unresolved 0 worst 1000094
+groups 5 24 34 349000..481000 nodes 761 leaves 381 unresolved 0 worst 1000209
+groups 5 26 32 349000..481000 nodes 17721 leaves 8861 unresolved 0 worst 1000005
+groups 8 21 34 349000..481000 nodes 2443 leaves 1222 unresolved 0 worst 1000051
+groups 9 20 34 349000..481000 nodes 2557 leaves 1279 unresolved 0 worst 1000051
+groups 10 16 37 349000..481000 nodes 6505 leaves 3253 unresolved 0 worst 1000048
+groups 10 17 36 349000..481000 nodes 3803 leaves 1902 unresolved 0 worst 1000063
+3 distinct directions: 46 of 90 partitions excluded.
+4 distinct directions: 4 of 65 partitions excluded.

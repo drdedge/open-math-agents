@@ -1,4 +1,5 @@
+8976312 verified with sources 04
 897632 verified with sources 04
 987632 verified with sources 04
-[('8796', 0), ('8973', 0), ('8976', 9), ('9873', 0), ('9876', 8)]
-17 complete tree-142 orders remain.
+[('8796', 0), ('8973', 0), ('8976', 8), ('9873', 0), ('9876', 8)]
+16 complete tree-142 orders remain.

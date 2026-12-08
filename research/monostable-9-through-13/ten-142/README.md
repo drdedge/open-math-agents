@@ -34,4 +34,6 @@ The mixed second-moment replay in [mixed](mixed/README.md) leaves 35 of the 61 c
 
 The subsequent [supported-ray covariance replay](ray-covariance/README.md) excludes all 12 remaining orders under prefix 8973. Tree 142 has 23 unresolved complete orders, 12 under 8976 and 11 under 9876. Across the original 600, 577 are excluded.
 
-The supplementary [remaining-order replay](remaining-orders/README.md) leaves 17 complete root orders, nine under 8976 and eight under 9876.
+The supplementary [remaining-order replay](remaining-orders/README.md) leaves 16 complete root orders, 8 under 8976 and 8 under 9876.
+
+The [mixed-moment wall bound](wall-moments/README.md) further requires Cov(s₀,s₄)>9/25 on both surviving five-prefixes.

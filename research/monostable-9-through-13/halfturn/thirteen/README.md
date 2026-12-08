@@ -2,7 +2,7 @@
 
 Of the 48 quotient blocker trees on six paired face orbits and one axial face, **only the single chain remains**. It has full tree index 7719 and parent array (0,1,2,3,4,5). Its sixth orbit must have strictly the most negative axial polar component. Normalize the stable root to z=1 and write this component as −d. The exact calculations require **0.349<d<0.481**. Existence in that range remains open.
 
-The bottom edge can meet only orbits four and five at its endpoints. At least three distinct unoriented horizontal normals and an open interval of sections with at least six sides are necessary. [Bottom-edge condition](bottom-edge/README.md) · [Two-direction exclusion](two-directions/README.md)
+The bottom edge can meet only orbits four and five at its endpoints. At least three distinct unoriented horizontal normals and an open interval of sections with at least six sides are necessary. The horizontal normals of orbits 4, 5 and 6 cannot all be parallel. Nor can those of orbits 2, 5 and 6. [Direction partitions](direction-partitions/README.md) [Bottom-edge condition](bottom-edge/README.md) · [Two-direction exclusion](two-directions/README.md)
 
 | Reduction | Exact reason |
 |---|---|

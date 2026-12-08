@@ -5,7 +5,7 @@
 #include <iostream>
 using namespace std;
 using I=long long;constexpr I Q=1000000;constexpr int F=720;
-I lo[F+1],hi[F+1];constexpr int maxlevel=24;
+I lo[F+1],hi[F+1];int maxlevel=24; I required_ratio=1050000;
 I ceilq(I a,I b){assert(b>0);return a>=0?(a+b-1)/b:a/b;}
 I floorq(I a,I b){return -ceilq(-a,b);}
 I mh(I a,I b){return ceilq(a*b,Q);}
@@ -15,7 +15,7 @@ I dl(I a,I b){return floorq(a*Q,b);}
 struct Box{array<int,7> l{},h{720,720,720,720,720,720,720};I d=347000,D=481000;};
 I cp[8][721];
 #include "../unequal-fork/tangent.inc"
-constexpr int S=32;int mask=1;
+constexpr int S=32; int group_count=2; array<int,6> masks{};
 I test(Box &B,int mesh){
  int preL[8]={},preH[8]={};for(int j=1;j<=5;j++){preL[j]=B.l[j];preH[j]=B.h[j];}preL[6]=B.l[6];preH[6]=B.h[6];preL[7]=preH[7]=720;
  I global=tangent(preL,preH,0,7);if(global<B.d)return 9*Q;B.D=min(B.D,global);
@@ -58,9 +58,9 @@ I test(Box &B,int mesh){
  }
 
  // Compare every negative-side slab with every positive-side slab.
- I Gupper[2][S];
- for(int g=0;g<2;g++)for(int t=0;t<S;t++){
-    int M=g?63^mask:mask;I w=20000*Q;
+ I Gupper[6][S];
+ for(int g=0;g<group_count;g++)for(int t=0;t<S;t++){
+    int M=masks[g];I w=20000*Q;
     for(int i=1;i<=6;i++)if((M>>(i-1))&1)w=min(w,rp[i][t]);
     Gupper[g][t]=w;
  }
@@ -68,9 +68,9 @@ I test(Box &B,int mesh){
  for(int s=0;s<S;s++){
      __int128 den=0;bool skip=false;
      for(int t=0;t<S;t++){
-          I num=Q;
-          for(int g=0;g<2;g++){
-               int M=g?63^mask:mask;I lb=1000*Q;
+          I smallest=1001*Q, second_smallest=1001*Q;
+          for(int g=0;g<group_count;g++){
+               int M=masks[g];I lb=1000*Q;
                for(int i=1;i<=6;i++)if((M>>(i-1))&1){
                     I b=bmin[i];I sl=b>=0?Q*s/S:Q*(s+1)/S,tl=b>=0?Q*t/S:Q*(t+1)/S;
                     I z=ml(b,sl),v=max(0LL,Q+dl(z,z<0?B.d:B.D));I w=Q-ml(b,tl);
@@ -80,8 +80,10 @@ I test(Box &B,int mesh){
                     if(Gupper[g][t]<200*Q)r=max(r,dl(min(200*Q,rn[i][s]),Gupper[g][t]));
                     lb=min(lb,r);
                }
-               num=ml(num,lb);
+               if(lb<smallest){second_smallest=smallest;smallest=lb;}
+               else second_smallest=min(second_smallest,lb);
           }
+          I num=ml(smallest,second_smallest);
           if(num<=0){skip=true;break;}
           den+=((__int128)(2*t+1)*Q*Q+num-1)/num;
      }
@@ -94,7 +96,7 @@ void visit(Box B,int level){
  if(fail)return;
  ++nodes;int mesh=level<12?4:level<21?2:1;
  I c=test(B,mesh);
- if(c>1050000){leaves++;worst=min(worst,c);return;}
+ if(c>required_ratio){leaves++;worst=min(worst,c);return;}
  if(level>=maxlevel){++fail;if(fail<8){cout<<"fail "<<c<<" "<<B.d<<" "<<B.D;for(int i=1;i<=4;i++)cout<<" "<<B.l[i]<<":"<<B.h[i];cout<<endl;}return;}
  // Relative scales select a split only. Both closed child intervals are visited.
  double scales[]={0,.08,.32,.17,.55,.65,.6};int split=0;double score=(B.D-B.d)/320.;
@@ -111,6 +113,25 @@ int main(int argc,char**argv){
  if(a>=360){cp[len][dx]=0;continue;}
  for(int j=0;j<len;j++)v=mh(v,hi[a]);
  cp[len][dx]=v;}
- assert(argc==2);mask=atoi(argv[1]);assert(1<=mask && mask<=31);
- Box B;visit(B,0);cout<<"mask "<<mask<<" "<<B.d<<".."<<B.D<<" nodes "<<nodes<<" leaves "<<leaves<<" unresolved "<<fail<<" worst "<<worst<<endl;return fail?1:0;
+ Box B;
+ if(argc==2){
+    masks[0]=atoi(argv[1]);assert(1<=masks[0]&&masks[0]<=31);
+    masks[1]=63^masks[0];
+ }else{
+    assert(argc>=6 && argc<=9 && string(argv[1])=="--groups");
+    maxlevel=atoi(argv[2]);assert(maxlevel>0 && maxlevel<=48);
+    group_count=argc-3;int used=0;
+    for(int group=0;group<group_count;group++){
+       masks[group]=atoi(argv[3+group]);
+       assert(masks[group]>0 && masks[group]<=63 && !(used&masks[group]));
+       used|=masks[group];
+    }
+    assert(used==63);B.d=349000;required_ratio=1000000;
+ }
+ visit(B,0);
+ if(argc==2)cout<<"mask "<<masks[0];
+ else{cout<<"groups";for(int i=0;i<group_count;i++)cout<<" "<<masks[i];}
+ cout<<" "<<B.d<<".."<<B.D<<" nodes "<<nodes<<" leaves "<<leaves
+     <<" unresolved "<<fail<<" worst "<<worst<<endl;
+ return fail?1:0;
 }
