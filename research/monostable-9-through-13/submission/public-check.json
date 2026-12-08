@@ -1,0 +1,19 @@
+{
+  "checked_utc": "2026-12-08T06:32:03Z",
+  "pull_request": 224970,
+  "base": "lefttosolve2:main",
+  "head": "f9402a227733f0f43d81e3e8338ff24342bb8a4f",
+  "state": "open",
+  "changed_files": 3,
+  "actions_runs_for_head": 0,
+  "branch_physics_check_runs": [
+    {
+      "run": 47925756123,
+      "head": "3d54e48623d2f0e6400a210b1121b1a156454c6f",
+      "conclusion": "skipped",
+      "job": "check",
+      "steps_run": 0
+    }
+  ],
+  "metadata_edit": "GitHub API 403: Resource not accessible by integration"
+}
