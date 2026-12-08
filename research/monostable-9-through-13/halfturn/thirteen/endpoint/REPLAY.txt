@@ -1,6 +1,6 @@
-Depth at least 48191/100000 enclosure in units of 1/1024: [[199, 202, 828, 834], [324, 326, 514, 523], [364, 366, 162, 171], [327, 330, -153, -147], [236, 240, -381, -377], [117, 120, -494, -493]]
+Depth at least 4819/10000 enclosure in units of 1/1024: [[197, 203, 825, 837], [323, 326, 510, 527], [363, 367, 158, 175], [326, 332, -157, -144], [234, 241, -382, -376], [116, 122, -494, -493]]
 anchor 1 nodes 1 leaves 1
-anchor 2 nodes 16 leaves 9
-anchor 3 nodes 187 leaves 95
-anchor 4 nodes 1840 leaves 922
-anchor 5 nodes 4447 leaves 2226
+anchor 2 nodes 28 leaves 15
+anchor 3 nodes 265 leaves 134
+anchor 4 nodes 3506 leaves 1755
+anchor 5 nodes 11079 leaves 5542

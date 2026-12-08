@@ -5,7 +5,7 @@ HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 from geometry import coefficients,F
 if not __debug__:raise RuntimeError('Enable assertions for exact replay.')
-D=F(48191,100000)
+D=F(4819,10000)
 rows=coefficients(D)
 print('Depth at least',D,'enclosure in units of 1/1024:',rows,flush=True)
 with tempfile.TemporaryDirectory() as tmp:

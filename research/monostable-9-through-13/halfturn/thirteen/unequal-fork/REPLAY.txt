@@ -1,0 +1,1 @@
+333333..421875 nodes 6741 leaves 3371 unresolved 0 worst 1000006

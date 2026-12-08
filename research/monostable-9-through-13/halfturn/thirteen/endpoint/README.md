@@ -1,12 +1,12 @@
 # An upper endpoint for six paired side orbits
 
-Let d be the largest downward axial component of the polar side normals, with the vertical polar root normalized to unit length. A thirteen-face homogeneous monostable polyhedron with half-turn symmetry must have d<48191/100000. This excludes an interval below the unconstrained product upper bound cos(π/7)⁷≈0.481912834. The independent replay allows arbitrary relative azimuths of the side pairs.
+Let d be the largest downward axial component of the polar side normals, with the vertical polar root normalized to unit length. A thirteen-face homogeneous monostable polyhedron with half-turn symmetry must have d<4819/10000. This excludes an interval below the unconstrained product upper bound cos(π/7)⁷≈0.481912834. The independent replay allows arbitrary relative azimuths of the side pairs.
 
-Suppose d≥48191/100000. The depth-five angular bound 27/64 forces the minimizing orbit to have depth six. With six nonroot orbits the quotient tree must be a single path. Write nᵢ for the length of its ith polar normal, αᵢ for its inclination from the upward axis, θ₁,…,θ₆ for the actual spherical distances between successive directions, and θ₇ for the distance from the last direction to the downward axis. Then nᵢ≤nᵢ₋₁ cos θᵢ and d=n₆ cos θ₇. Jensen's inequality for log cos gives d≤M=cos(π/7)⁷. On each prefix and suffix it gives
+Suppose d≥4819/10000. The depth-five angular bound 27/64 forces the minimizing orbit to have depth six. With six nonroot orbits the quotient tree must be a single path. Write nᵢ for the length of its ith polar normal, αᵢ for its inclination from the upward axis, θ₁,…,θ₆ for the actual spherical distances between successive directions, and θ₇ for the distance from the last direction to the downward axis. Then nᵢ≤nᵢ₋₁ cos θᵢ and d=n₆ cos θ₇. Jensen's inequality for log cos gives d≤M=cos(π/7)⁷. On each prefix and suffix it gives
 
     nᵢ ≤ cos(αᵢ/i)ⁱ,    d ≤ nᵢ cos((π−αᵢ)/(7−i))^(7−i).
 
-Put θ*=π/7, E=Σθⱼ−π≥0, and δ=M/D−1, with D=48191/100000. Since the second derivative of log cos is at most −1, its tangent inequality with quadratic remainder gives
+Put θ*=π/7, E=Σθⱼ−π≥0, and δ=M/D−1, with D=4819/10000. Since the second derivative of log cos is at most −1, its tangent inequality with quadratic remainder gives
 
     (tan θ*)E + ½ Σ(θⱼ−θ*)² ≤ log(M/D) ≤ δ.
 
@@ -27,4 +27,4 @@ By half-turn symmetry integrate over x≥0 and both signs of y. Use nonnegative 
 
 The program enumerates exact homogeneous intersections of triples of the bounding planes, retaining precisely the feasible intersections. On each supporting plane it projects away a nonzero normal coordinate, forms the exact convex hull of the projected vertices, and triangulates the face. Identical oriented planes are deduplicated. Joining each boundary triangle to the origin gives its absolute first moment as |det(a,b,c)|(a_z+b_z+c_z)/24 in nonnegative height coordinates. The coordinate-plane faces contribute zero. Each rational vertex coordinate is enclosed in consecutive multiples of 10⁻⁶, and every signed determinant term and height sum is bounded outwards with integer arithmetic. A strict comparison between the outer positive and inner negative moments excludes a transverse parameter box. Otherwise the widest free transverse coordinate is bisected.
 
-Run `python -IBS replay.py` using a C++17 compiler. The output covers five anchor choices with 4,447 branch nodes and 2,226 strict moment leaves.
+Run `python -IBS replay.py` using a C++17 compiler. The output covers five anchor choices with 11,079 branch nodes and 5,542 strict moment leaves.
