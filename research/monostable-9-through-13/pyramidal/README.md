@@ -26,4 +26,4 @@ For completeness, the planar count follows directly from the centroid integral. 
 
 General shears can move the apex projections away from the base centroid. The four affine computations above apply to all shears of their particular inputs. The analytic argument covers all right bipyramids with their apices over the base centroid. The existing eight-face analysis also shows that a pyramid's base cannot be its unique stable face, independently of the polygon and of shear. Whether some different, oblique member of either family realizes one stable face remains open here.
 
-The [central-symmetry theorem](CENTRAL.md) covers all shears and heights over centrally symmetric bases with at most sixteen sides. The [eccentricity criterion](ECCENTRIC.md) covers any number of sides when the lateral polar polygon meets its strip bound.
+The [central-symmetry theorem](CENTRAL.md) covers all shears and heights over centrally symmetric bases with at most eighteen sides. The [eccentricity criterion](ECCENTRIC.md) covers any number of sides when the lateral polar polygon meets its strip bound.

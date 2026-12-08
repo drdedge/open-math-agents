@@ -1,6 +1,6 @@
-# Every pyramid over a centrally symmetric polygon with at most sixteen sides has two stable facets
+# Every pyramid over a centrally symmetric polygon with at most eighteen sides has two stable facets
 
-Let the base have 2m sides, with m≤8. The base may have any eccentricity. The apex can lie anywhere outside its plane. The conclusion holds after every invertible affine transformation, which preserves the defining class. A facet here is stable only if its foot from the uniform-volume centroid lies in its relative interior. Feet on facet boundaries are allowed in the hypotheses.
+Let the base have 2m sides. The elementary angular bound below covers m≤8. The final disk bound covers m≤9. The base may have any eccentricity. The apex can lie anywhere outside its plane. The conclusion holds after every invertible affine transformation, which preserves the defining class. A facet here is stable only if its foot from the uniform-volume centroid lies in its relative interior. Feet on facet boundaries are allowed in the hypotheses.
 
 Use the lateral polar coordinates derived in [the eccentricity argument](ECCENTRIC.md). The base normal is a₀=−3(s,h), the lateral normals are (s+u_i,h), and h>0. The polygon K with cyclically ordered vertices u_i is a linear image of the polar of the base about its area centroid. For a centrally symmetric base this gives u_(i+m)=−u_i, with indices modulo 2m. Write S=|s|. The planar shift s can have any direction or magnitude.
 
@@ -31,3 +31,16 @@ Starting at w', the base inequality stays strict because every subsequent planar
 Pad the m+1 angles with zeros to obtain nine angles. The function log cos is concave and decreasing on [0,π/2). Jensen's inequality bounds the product by cos(π/9)⁹. This is strictly less than 3/5. Indeed, x=cos(π/9)>1/2 satisfies 4x³−3x=1/2, the cubic is strictly increasing above 1/2, and 4(47/50)³−3(47/50)>1/2. Finally 5·47⁹<3·50⁹. The strict upper bound contradicts the lower bound −w'·d>3R/5. Hence a second strictly stable facet exists.
 
 This proves the claim for up to 16 base sides, equivalently up to 17 facets of the solid. In the 10–13-facet range it applies to all centrally symmetric decagonal and dodecagonal bases, yielding 11- and 13-facet pyramids respectively.
+
+## A disk bound extends the result to eighteen base sides
+
+For m≤9, scale the maximal radius to one and put q=w'/R. Its distance to −d is 2S/R<2/5. Put ρ=|q|, let θ be its angle from d, and write y=cos θ. The disk lies in the negative d half-plane, so y<0. The distance from −d to the line through q and 0 is |sin θ|<2/5. Thus −y>√(21/25)>9/10 and θ>π/2.
+
+Pad the at most nine lateral edge angles with zeros. Their sum is at least θ, so log-cosine concavity gives ρ≤x⁹ for x=cos(θ/9). In fact x⁹<9/10. Indeed, log cos t≤−t²/2 follows by integration from tan t≥t. Using θ>π/2 and π>3 gives x⁹<exp(−1/8)<8/9<9/10. The squared distance 1+ρ²+2ρy therefore decreases on the whole interval 0≤ρ≤x⁹, because x⁹<−y.
+
+The Chebyshev identity y=T₉(x) now implies
+
+    25|q+d|²−4 ≥ 25(1+x¹⁸+2x⁹T₉(x))−4
+                 = 21+450x¹⁰−6000x¹²+21600x¹⁴−28800x¹⁶+12825x¹⁸.
+
+The last polynomial is strictly positive on [0,1]. Run `python -B central_nine.py` for the exact certificate. It converts the power coefficients to degree-eighteen Bernstein coefficients and bisects from [0,1] using de Casteljau averages. All six terminal intervals have strictly positive coefficient lists, at maximum depth five. This contradicts |q+d|<2/5 and proves that no homogeneous pyramid on a centrally symmetric polygon of up to eighteen sides can be monostable, including after arbitrary affine maps.
