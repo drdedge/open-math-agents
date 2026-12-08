@@ -1,0 +1,5 @@
+strict rational lifted primal 1 (0, 1, -1, 2)
+strict rational lifted primal 4 (0, -1, 1, 2)
+strict rational lifted primal 7 (1, 0, -1, 2)
+order 7 excluded for all physical root minimizers; orders 1 and 4 remain
+twenty-four orders: six elementary exclusions, fifteen integer duals, three lifted primals

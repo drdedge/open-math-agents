@@ -1,0 +1,8 @@
+Exterior 0 tilted upper 7/25 PD blocks 55
+Exterior 1 tilted upper 7/25 PD blocks 19
+Exterior 2 tilted upper 7/25 PD blocks 55
+Exterior 3 tilted upper 3/5 PD blocks 55
+Clipped mean upper 18883967484865673356960477738436466708537978565531/56970650858940910080000000000000000000000000000000 < 1/3
+Source coefficient mu[4,3] > 1/180 and physical facet mass H[3] > 1/720.
+Root projection minimizer 6 excluded: 55 integer PD blocks.
+Remaining root minimizers on tree 575: 7, 8, 9.
