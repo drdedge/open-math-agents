@@ -1,0 +1,35 @@
+structural whole-tree totals {10: 210, 11: 444, 12: 931, 13: 1919}
+conditional projection 1165 pivot 2 PD blocks 23
+conditional projection 1204 pivot 2 PD blocks 23
+conditional projection 1214 pivot 2 PD blocks 23
+conditional projection 1221 pivot 2 PD blocks 23
+conditional projection 1260 pivot 2 PD blocks 23
+conditional projection 1283 pivot 2 PD blocks 23
+conditional projection 1308 pivot 2 PD blocks 23
+conditional projection 1318 pivot 2 PD blocks 23
+conditional projection 1325 pivot 2 PD blocks 23
+conditional projection 1347 pivot 2 PD blocks 23
+conditional projection 1356 pivot 2 PD blocks 23
+conditional projection 1364 pivot 2 PD blocks 23
+conditional projection 1442 pivot 2 PD blocks 23
+conditional projection 1452 pivot 2 PD blocks 23
+conditional projection 1459 pivot 2 PD blocks 23
+conditional projection 1493 pivot 2 PD blocks 23
+conditional projection 1508 pivot 2 PD blocks 23
+conditional projection 1514 pivot 2 PD blocks 23
+conditional projection 1537 pivot 2 PD blocks 23
+conditional projection 1546 pivot 2 PD blocks 23
+conditional projection 475 pivot 3 PD blocks 23
+conditional projection 514 pivot 3 PD blocks 23
+conditional projection 524 pivot 3 PD blocks 23
+conditional projection 570 pivot 3 PD blocks 23
+conditional projection 593 pivot 3 PD blocks 23
+conditional projection 618 pivot 3 PD blocks 23
+conditional projection 628 pivot 3 PD blocks 23
+conditional projection 657 pivot 3 PD blocks 23
+conditional projection 666 pivot 3 PD blocks 23
+new direct exclusions relative to 8ba99c6 {'10': 0, '11': 0, '12': 84, '13': 322}
+10 whole-tree exclusions 210
+11 whole-tree exclusions 444
+12 whole-tree exclusions 960
+13 whole-tree exclusions 1919

@@ -1200,3 +1200,16 @@ whole-tree exclusion 593: [0, 0, 2, 3, 4, 2, 6, 7, 8, 9]
 1716: outside label 1 excluded as a tilted support by 21 integer PD blocks.
 whole-tree exclusion 1716: [0, 1, 2, 3, 4, 2, 6, 7, 8, 9]
 11 faces: 1556 / 1842 after tilted tail exclusions; all ten-face reductions already excluded.
+10 faces: pivot-tail families certify 210 trees, including 0 new exclusions.
+11 faces: pivot-tail families certify 444 trees, including 0 new exclusions.
+12 faces: pivot-tail families certify 960 trees, including 84 new exclusions.
+13 faces: pivot-tail families certify 1919 trees, including 322 new exclusions.
+1657 exterior 0 strict upper bound 8/25 PD blocks 61
+1657 exterior 1 strict upper bound 8/25 PD blocks 61
+1657 exterior 3 strict upper bound 8/25 PD blocks 21
+1657 opposite projection at pivot 4 <= 33/100 < 1/3
+whole-tree exclusion 1657: [0, 1, 2, 2, 4, 5, 5, 7, 7, 9]
+10 faces: 673 / 719 excluded after subtree projections and reductions.
+11 faces: 1557 / 1842 excluded after subtree projections and reductions.
+12 faces: 3270 / 4766 excluded after subtree projections and reductions.
+13 faces: 6057 / 12486 excluded after subtree projections and reductions.

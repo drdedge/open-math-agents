@@ -1,0 +1,5 @@
+1657 exterior 0 strict upper bound 8/25 PD blocks 61
+1657 exterior 1 strict upper bound 8/25 PD blocks 61
+1657 exterior 3 strict upper bound 8/25 PD blocks 21
+1657 opposite projection at pivot 4 <= 33/100 < 1/3
+whole-tree exclusion 1657: [0, 1, 2, 2, 4, 5, 5, 7, 7, 9]

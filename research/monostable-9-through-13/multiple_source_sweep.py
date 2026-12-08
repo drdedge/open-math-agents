@@ -1,5 +1,6 @@
 """Verify additional unconditioned source certificates and their downward consequences."""
 import ast
+import json
 from pathlib import Path
 import re
 import subprocess
@@ -91,6 +92,38 @@ def extend(proved, trees, augment, model_for_face_count):
     assert smaller <= proved[10]
     print('11 faces: 1556 / 1842 after tilted tail exclusions; all ten-face reductions already excluded.', flush=True)
 
+    family_dir = ROOT / 'pivot-tail-families'
+    program = ("import json,sys;sys.path.insert(0,sys.argv[1]);import replay;"
+               "print(json.dumps({n:sorted(v) for n,v in replay.verify_all().items()}))")
+    output = subprocess.check_output([sys.executable, '-IBS', '-c', program, str(family_dir)], text=True)
+    index_sets = json.loads(output.splitlines()[-1])
+    recorded = json.loads((family_dir / 'new-since-8ba99c6.json').read_text())
+    certified = {}
+    for n in range(10,14):
+        indices = index_sets[str(n)]
+        assert indices == sorted(set(indices))
+        assert all(type(i) is int and 0 <= i < len(trees(n)) for i in indices)
+        certified[n] = {trees(n)[i] for i in indices}
+        new_indices = [i for i in indices if trees(n)[i] not in proved[n]]
+        assert new_indices == recorded[str(n)]
+        print(f'{n} faces: pivot-tail families certify {len(indices)} trees, including {len(new_indices)} new exclusions.')
+        proved[n].update(certified[n])
+
+    output = subprocess.check_output([sys.executable, '-IBS', str(ROOT / 'eleven-subtree-projection/replay.py')], text=True)
+    tree = trees(11)[1657]
+    assert tree not in proved[11]
+    assert output.splitlines()[-1] == f'whole-tree exclusion 1657: {parent_array(tree)}'
+    print(output, end='')
+    certified[11].add(tree)
+    proved[11].add(tree)
+    for n in (12,11,10):
+        inherited = {s for t in certified[n+1] for s in leaf_deletions(t)}
+        inherited.update(t for t in trees(n) if augment(t) & certified[n+1])
+        assert inherited <= proved[n]
+        certified[n].update(inherited)
+    for n in range(10,14):
+        print(f'{n} faces: {len(proved[n])} / {len(trees(n))} excluded after subtree projections and reductions.', flush=True)
+
 
 
 if __name__ == '__main__':
@@ -113,3 +146,7 @@ if __name__ == '__main__':
         assert all(type(i) is int and 0 <= i < len(trees(n)) for i in remaining)
         proved[n] = set(trees(n)) - {trees(n)[i] for i in remaining}
     extend(proved, trees, padding.aug, model_for_face_count)
+
+    if '--open-indices' in sys.argv:
+        print(json.dumps({n:[i for i,t in enumerate(trees(n)) if t not in proved[n]]
+                          for n in sorted(proved)}, separators=(',', ':')))

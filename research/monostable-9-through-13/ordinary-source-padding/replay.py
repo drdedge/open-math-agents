@@ -63,20 +63,10 @@ def main():
     spec = importlib.util.spec_from_file_location("padding", ROOT / "ten-face/padding/replay.py")
     padding = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(padding)
-    archive = json.loads((ROOT / "pre-multiple-source-frontier.json").read_text())
-    direct = {n:set() for n in (10,11,12,13)}
-    for n, folder in [(11,"eleven-multiple-sources"),(12,"twelve-multiple-sources"),
-                      (12,"twelve-branch-sources")]:
-        for path in (ROOT / folder).glob("cert-*.json.gz"):
-            direct[n].add(trees(n)[int(path.name.split("-")[1])])
-    for n in (12,11,10):
-        upper = direct[n+1]
-        direct[n].update(x for t in upper for x in leaf_deletions(t))
-        direct[n].update(t for t in trees(n) if padding.aug(t) & upper)
-    current = {n:{trees(n)[i] for i in archive[str(n)]} - direct[n] for n in direct}
-    # The pivot-tail replay in the joint sweep certifies these two exclusions.
-    for index in (593, 1716):
-        current[11].remove(trees(11)[index])
+    sweep = subprocess.check_output([sys.executable, "-IB", str(ROOT / "multiple_source_sweep.py"),
+                                     "--open-indices"], text=True)
+    remaining = json.loads(sweep.splitlines()[-1])
+    current = {n:{trees(n)[i] for i in remaining[str(n)]} for n in range(10,14)}
     feasible = ten
     totals = []
     for n in (10,11,12,13):
@@ -99,7 +89,7 @@ def main():
               "among open shapes", len(intersection), "of", len(current[n]))
         if n == 11:
             outside = [i for i,t in enumerate(trees(n)) if t in current[n]-feasible]
-            assert len(current[n]) == 286 and len(outside) == 17 and not {593,1716}.intersection(outside)
+            assert len(current[n]) == 285 and len(outside) == 16 and not {593,1657,1716}.intersection(outside)
             print("open eleven-face indices outside this witness census", outside)
         if n == 10:
             assert current[n] <= feasible
