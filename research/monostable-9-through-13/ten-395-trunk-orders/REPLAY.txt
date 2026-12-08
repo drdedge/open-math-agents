@@ -1,0 +1,28 @@
+Prefix 8937 forces -z3-11(E.a3)/20 > 3611/10000 and E.a3 < -1/5.
+Every tree-395 realization forces E.a6 > 33/100.
+Prefix 8937 forces q < 571/1000, |a7| > 518/1000, E.a7 > 453/1000 and E.a6 > 413/1000.
+Prefix 8793 forces q > 3/5.
+Prefix 8796 forces q > 13/20.
+Prefix 8976 forces q > 11/20.
+Prefix 8793 forces -z7 > 3/10.
+Prefix 8796 forces -z7 > 159/500.
+Every tree-395 realization forces E.a6 > 1/3.
+Verified 879321
+Verified 87932654
+Verified 879361
+Verified 8793651
+Verified 8793654
+Verified 879631
+Verified 8796321
+Verified 8796351
+Verified 8796354
+Verified 893721
+Verified 893765
+Verified 897321
+Verified 897361
+Verified 8973651
+Verified 8973654
+Verified 897631
+Verified 8976351
+Verified 8976354
+31 excluded; 30 of 61 weak orders survive.
