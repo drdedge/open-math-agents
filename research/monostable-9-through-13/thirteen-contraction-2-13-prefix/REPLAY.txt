@@ -1,0 +1,3 @@
+[0,1/32] 13 roots, 4973 distinct circuit supports
+[1/32,1/16] 13 roots, 5516 distinct circuit supports
+Edge (2, 13), span ['0', '1/16'], 26 interval/root cases, 10489 interval-specific circuit supports.

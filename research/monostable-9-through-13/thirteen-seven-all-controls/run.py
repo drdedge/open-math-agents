@@ -166,7 +166,7 @@ def main():
     if not args.resume_dir:
         manifest = json.loads((HERE/'manifest.json').read_text())
         pairs = [tuple(p) for p in manifest['pairs']]
-        assert len(pairs)==45 and pairs==sorted(set(pairs))
+        assert pairs==sorted(set(pairs)) and len(pairs)<=len(PAIRS)
         with ProcessPoolExecutor(max_workers=args.workers) as pool:
             jobs = {pool.submit(classify,p,7,True):p for p in pairs}
             for job in as_completed(jobs):

@@ -72,6 +72,11 @@ def main():
     manifest = json.loads((fixed/'manifest.json').read_text())
     pairs = [tuple(pair) for pair in manifest['pairs']]
     assert len(pairs) == len(set(pairs)) and (9,10) in pairs
+    seven_stages = Counter()
+    pilot_masks = {row[0] for row in load_rows(ROOT/'thirteen-large-cuts-09-10/size-7.json', 7)}
+    prior_pairs = {tuple(pair) for pair in manifest['prior_pairs']}
+    assert len(prior_pairs)==45 and prior_pairs <= set(pairs)
+    added_since_prior = 0
     for i,j in pairs:
         rec = json.loads((fixed/'ledgers/size-7'/f'{i:02}-{j:02}.json').read_text())
         rows = rec['rows']
@@ -83,14 +88,23 @@ def main():
         prefix = f'({i}, {j}) '
         hits, all_masks = split_counts(next(line[len(prefix):] for line in lines if line.startswith(prefix)))
         assert (counts[1],len(rows)) == (hits.get(7,0),all_masks[7])
-        if (i,j) != (9,10):
+        seven_stages.update(counts)
+        if (i,j) == (9,10):
+            assert set(masks) == pilot_masks
+        else:
             covered[7] += len(rows)-counts[1]
+        if (i,j) not in prior_pairs:
+            added_since_prior += len(rows)-counts[1]
+    assert [seven_stages[k] for k in range(5)] == manifest['stages']
+    assert sum(seven_stages.values()) == manifest['masks']
+    assert added_since_prior == manifest['additional_to_prior']
+    assert manifest['masks']-added_since_prior == manifest['overlap_with_prior']
     cuts = load_rows(ROOT/'thirteen-ten-cut-00-02/ledger.json',10)
     hits, all_masks = split_counts(next(line[7:] for line in lines if line.startswith('(0, 2) ')))
     stages = Counter(r[2] for r in cuts)
     assert len(cuts)==all_masks[10]==24 and stages=={1:1,2:23} and hits[10]==1
     covered[10] += stages[2]
-    assert sum(covered.values()) == manifest['total']
+    assert sum(covered.values()) == manifest['total'] == manifest['prior_fixed_total']+added_since_prior
 
     print('Deletion (9,10):',sum(pair_total.values())-open_on_pair,'of',sum(pair_total.values()))
     print('By removal size:', [(k,covered[k],total[k]) for k in sorted(total)])
