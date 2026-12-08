@@ -1,0 +1,22 @@
+Triangular facets across all 91 controls: 181
+Realizable sets of three strictly removed vertices: 4917
+Stable faces 2 boundary equilibrium False controls 38
+Stable faces 3 boundary equilibrium False controls 320
+Stable faces 4 boundary equilibrium False controls 554
+Stable faces 5 boundary equilibrium False controls 562
+Stable faces 6 boundary equilibrium False controls 635
+Stable faces 7 boundary equilibrium False controls 765
+Stable faces 8 boundary equilibrium False controls 991
+Stable faces 9 boundary equilibrium False controls 642
+Stable faces 10 boundary equilibrium False controls 289
+Stable faces 11 boundary equilibrium False controls 119
+Stable faces 12 boundary equilibrium False controls 2
+Bistable primary controls as (deleted planes, path): [((0, 4), (4, 7, 11)), ((4, 5), (11, 8, 15)), ((4, 6), (7, 8, 11)), ((4, 6), (11, 8, 15)), ((5, 6), (7, 8, 11)), ((5, 7), (8, 7, 15)), ((9, 10), (4, 1, 5)), ((9, 10), (6, 8, 9)), ((9, 10), (6, 8, 18)), ((9, 10), (9, 8, 18)), ((9, 10), (8, 9, 12)), ((9, 10), (8, 9, 16)), ((9, 10), (2, 13, 5)), ((9, 10), (2, 13, 10)), ((9, 10), (5, 13, 10)), ((9, 10), (14, 15, 16)), ((9, 10), (16, 15, 18)), ((9, 10), (9, 16, 15)), ((9, 10), (9, 16, 17)), ((9, 10), (15, 16, 17)), ((9, 10), (7, 17, 19)), ((9, 10), (16, 17, 19)), ((9, 10), (8, 18, 14)), ((9, 10), (8, 18, 15)), ((9, 10), (4, 19, 17)), ((9, 13), (1, 6, 13)), ((9, 13), (7, 9, 17)), ((9, 13), (2, 13, 6)), ((9, 13), (14, 15, 16)), ((9, 13), (8, 16, 15)), ((9, 13), (9, 17, 15)), ((10, 11), (7, 9, 10)), ((10, 11), (7, 9, 18)), ((10, 11), (10, 9, 18)), ((10, 11), (9, 10, 13)), ((10, 11), (9, 10, 16)), ((10, 11), (13, 10, 16)), ((10, 13), (9, 17, 15))]
+Exact additional tilts for the bistable primary controls:
+Stable faces 2 boundary equilibrium False controls 155
+Stable faces 3 boundary equilibrium False controls 19
+Stable faces 4 boundary equilibrium False controls 6
+Stable faces 5 boundary equilibrium False controls 3
+Stable faces 6 boundary equilibrium False controls 4
+Stable faces 7 boundary equilibrium False controls 2
+Stable faces 8 boundary equilibrium False controls 1
