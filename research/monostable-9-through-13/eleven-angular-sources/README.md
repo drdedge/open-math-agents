@@ -43,3 +43,7 @@ If every label on the level of i or deeper belongs to its subtree, then P is the
 These are exactly the rows in geometry.py. The integer certificate combines all block inequalities with nonnegative multipliers and the equalities with arbitrary signed multipliers. The resulting negative pairing with the nonzero physical Gram blocks contradicts positive semidefiniteness, as checked by strictly positive fraction-free pivots on each negated dual matrix.
 
 For the conditional results only, the checker adjoins b_k≥b_j for every k and b_j≤−1/3 for the proposed minimizer j. The latter follows by averaging against λ. At depths at most three the angular bound gives b_k≥−1/4 for nonroot labels. The depth calculation for 517 leaves labels 7, 8, 9 and 10 before the two certified conditional exclusions.
+
+## Tree 1336
+
+A second unconditional angular certificate excludes tree 1336, with canonical parent array [0,1,1,3,3,5,6,6,8,9]. It uses the identical angular weight and projection lemmas with sources 0, 1, 2, 3 and 5. All 102 integer dual blocks are positive definite. Run `python -IBS replay_1336.py` for the separate canonical-label and certificate replay. Adding 1232 and 1336 to the 1,546-tree checkpoint gives at least 1,548 of 1,842 eleven-face trees excluded.

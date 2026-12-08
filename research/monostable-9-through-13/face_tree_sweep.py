@@ -29,23 +29,25 @@ def angular(tree,tilt):
 def verify_eleven_extension(excluded):
     import subprocess
 
-    receipt = subprocess.check_output([sys.executable, '-I', '-B',
-        str(ROOT / 'eleven-angular-sources/replay.py')], text=True)
-    rows = [line for line in receipt.splitlines() if line.startswith('whole-tree exclusion ')]
-    assert len(rows) == 1
-    index, labels = rows[0].removeprefix('whole-tree exclusion ').split(': ', 1)
-    canonical = trees(11)[int(index)]
-    parents = []
-    def visit(node, parent):
-        for child in node:
-            parents.append(parent)
-            visit(child, len(parents))
-    visit(canonical, 0)
-    assert int(index) == 1232 and ast.literal_eval(labels) == parents
-    assert len(excluded) == 1546 and canonical not in excluded
-    excluded.add(canonical)
-    print(receipt, end='', flush=True)
-    print(f'11 faces: {len(excluded)} / {len(trees(11))} after angular source certificates.', flush=True)
+    assert len(excluded) == 1546
+    for index, filename in [(1232, 'replay.py'), (1336, 'replay_1336.py')]:
+        receipt = subprocess.check_output([sys.executable, '-I', '-B',
+            str(ROOT / 'eleven-angular-sources' / filename)], text=True)
+        rows = [line for line in receipt.splitlines() if line.startswith('whole-tree exclusion ')]
+        assert len(rows) == 1
+        label, values = rows[0].removeprefix('whole-tree exclusion ').split(': ', 1)
+        canonical = trees(11)[index]
+        parents = []
+        def visit(node, parent):
+            for child in node:
+                parents.append(parent)
+                visit(child, len(parents))
+        visit(canonical, 0)
+        assert int(label) == index and ast.literal_eval(values) == parents
+        assert canonical not in excluded
+        excluded.add(canonical)
+        print(receipt, end='', flush=True)
+        print(f'11 faces: {len(excluded)} / {len(trees(11))} after angular source certificates.', flush=True)
 
 def main():
     if not __debug__:raise RuntimeError('Use Python with assertions enabled.')
