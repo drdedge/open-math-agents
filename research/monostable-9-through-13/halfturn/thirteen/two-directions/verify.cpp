@@ -15,7 +15,12 @@ I dl(I a,I b){return floorq(a*Q,b);}
 struct Box{array<int,7> l{},h{720,720,720,720,720,720,720};I d=347000,D=481000;};
 I cp[8][721];
 #include "../unequal-fork/tangent.inc"
-constexpr int S=32; int group_count=2; array<int,6> masks{};
+#ifdef FINE_HEIGHT_SLICES
+constexpr int S=64;
+#else
+constexpr int S=32;
+#endif
+int group_count=2; array<int,6> masks{};
 I test(Box &B,int mesh){
  int preL[8]={},preH[8]={};for(int j=1;j<=5;j++){preL[j]=B.l[j];preH[j]=B.h[j];}preL[6]=B.l[6];preH[6]=B.h[6];preL[7]=preH[7]=720;
  I global=tangent(preL,preH,0,7);if(global<B.d)return 9*Q;B.D=min(B.D,global);

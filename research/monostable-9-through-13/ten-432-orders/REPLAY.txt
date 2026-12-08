@@ -1,0 +1,6 @@
+Earlier Gram certificates leave 17 four-label prefixes.
+9832 excluded by the physical mass and edge inequalities.
+9834 excluded by the physical mass and edge inequalities.
+9837 excluded by the physical mass and edge inequalities.
+9842 excluded by the physical mass and edge inequalities.
+13 remaining four-label prefixes: 4893 4897 4983 4987 8493 8497 8943 8947 9438 9483 9487 9843 9847

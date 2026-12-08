@@ -1,0 +1,22 @@
+76981 verified with sources 03
+78651 verified with sources 0
+78654 verified with sources 0
+786912 verified with sources 03
+79681 verified with sources 03
+798612 verified with sources 03
+8765 verified with sources 03
+876912 verified with sources 03
+8967 verified with sources 03
+897612 verified with sources 03
+7698 10 to 6
+7865 20 to 6
+7869 10 to 9
+7896 30 to 30
+7968 10 to 6
+7986 30 to 27
+8765 20 to 0
+8769 10 to 9
+8796 30 to 30
+8967 10 to 0
+8976 30 to 27
+Tree 114: 60 newly excluded canonical full orders; 150 remain.

@@ -1,0 +1,14 @@
+1 > 6 8987912 < 9000000
+1 > 7 7430725 < 9000000
+2 > 7 8852104 < 9000000
+5 > 3 8028672 < 9000000
+6 > 3 8963732 < 9000000
+60 full root projection orders satisfy the angular comparisons.
+The fourth and fifth root projections have labels 3 and 7, in either order.
+4893765210 and its sibling exchange excluded by a Gram certificate.
+4897365210 and its sibling exchange excluded by a Gram certificate.
+8493765210 and its sibling exchange excluded by a Gram certificate.
+8497365210 and its sibling exchange excluded by a Gram certificate.
+8943765210 and its sibling exchange excluded by a Gram certificate.
+8947365210 and its sibling exchange excluded by the physical mass model.
+48 full orders remain, or 24 up to sibling exchange: 4893726150 4893726510 4893762150 4893762510 4897326150 4897326510 4897362150 4897362510 8493726150 8493726510 8493762150 8493762510 8497326150 8497326510 8497362150 8497362510 8943726150 8943726510 8943762150 8943762510 8947326150 8947326510 8947362150 8947362510

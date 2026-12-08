@@ -1,0 +1,6 @@
+593: X02 <= 12 X00 / 25 excluded by 21 integer PD blocks.
+Tilted opposite-source upper bound: 18928277991089294064800477738436466708537978565531/56970650858940910080000000000000000000000000000000 < 1/3.
+whole-tree exclusion 593: [0, 0, 2, 3, 4, 2, 6, 7, 8, 9]
+1716: outside label 0 excluded as a tilted support by 61 integer PD blocks.
+1716: outside label 1 excluded as a tilted support by 21 integer PD blocks.
+whole-tree exclusion 1716: [0, 1, 2, 3, 4, 2, 6, 7, 8, 9]

@@ -1,6 +1,8 @@
 """Verify additional unconditioned source certificates and their downward consequences."""
+import ast
 from pathlib import Path
 import re
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
@@ -30,10 +32,16 @@ def extend(proved, trees, augment, model_for_face_count):
     for n, directory, required in [
         (11, 'eleven-multiple-sources', {1234, 1375, 1385, 1392, 1398, 1792}),
         (12, 'twelve-multiple-sources', {213, 252, 3026, 3027, 3032, 3033, 3034, 3035, 3139, 3195, 3440, 3457}),
+        (12, 'twelve-branch-sources', {
+            2970, 2971, 3009, 3010, 3015, 3061, 3113, 3114, 3119, 3130, 3131,
+            3136, 3137, 3138, 3175, 3176, 3177, 3185, 3186, 3193, 3194, 3431,
+            3432, 3437, 3439, 3454, 3456,
+        }),
     ]:
         model = model_for_face_count(n)
         proofs = sorted((ROOT / directory).glob('cert-*.json.gz'))
         indices = set()
+        earlier = seeds[n].copy()
         for proof in proofs:
             # A filename contains --1 for the unconditioned root projection.
             match = re.fullmatch(r'cert-(\d+)--1-(\d+(?:_\d+)*)\.json\.gz', proof.name)
@@ -48,7 +56,7 @@ def extend(proved, trees, augment, model_for_face_count):
             assert model.replay(proof) == parent_array(tree)
             seeds[n].add(tree)
         assert indices == required
-        added = [i for i, t in enumerate(trees(n)) if t in seeds[n] - proved[n]]
+        added = [i for i, t in enumerate(trees(n)) if t in seeds[n] - proved[n] - earlier]
         print(f'{n} faces: additional direct original-model exclusions {added}', flush=True)
 
     for n in (12, 11, 10):
@@ -62,7 +70,27 @@ def extend(proved, trees, augment, model_for_face_count):
         proved[n].update(seeds[n])
         print(f'{n} faces: {len(proved[n])} / {len(trees(n))} after additional source certificates and transfers.', flush=True)
 
-    assert {n: len(proved[n]) for n in baseline} == {10: 673, 11: 1554, 12: 3159, 13: 5735}
+    assert {n: len(proved[n]) for n in baseline} == {10: 673, 11: 1554, 12: 3186, 13: 5735}
+
+    # Check the geometric tail proofs separately from ordinary lifted-source duals.
+    output = subprocess.check_output(
+        [sys.executable, '-IB', str(ROOT / 'eleven-pivot-tail/replay.py')], text=True)
+    pivot_shapes = set()
+    for line in output.splitlines():
+        match = re.fullmatch(r'whole-tree exclusion (\d+): (\[.*\])', line)
+        if match:
+            tree = trees(11)[int(match[1])]
+            assert ast.literal_eval(match[2]) == parent_array(tree)
+            assert tree not in pivot_shapes and tree not in proved[11]
+            pivot_shapes.add(tree)
+    assert pivot_shapes == {trees(11)[i] for i in (593, 1716)}
+    proved[11].update(pivot_shapes)
+    print(output, end='')
+    smaller = {s for tree in pivot_shapes for s in leaf_deletions(tree)}
+    smaller.update(t for t in trees(10) if augment(t) & pivot_shapes)
+    assert smaller <= proved[10]
+    print('11 faces: 1556 / 1842 after tilted tail exclusions; all ten-face reductions already excluded.', flush=True)
+
 
 
 if __name__ == '__main__':

@@ -1,0 +1,6 @@
+2 or more changes with absolute cosine <= 160000/1000000: d <= 348991/1000000.
+3 or more changes with absolute cosine <= 755000/1000000: d <= 348382/1000000.
+4 or more changes with absolute cosine <= 860000/1000000: d <= 346654/1000000.
+5 or more changes with absolute cosine <= 907000/1000000: d <= 347222/1000000.
+Equal spacing exceeds the closest-pair bound for each of 3, 4, 5 and 6 directions.
+Third and fourth orbit directions with absolute cosine <= 735000/1000000: d <= 348230/1000000.

@@ -1,0 +1,4 @@
+groups 1 2 24 36 349000..481000 nodes 8597 leaves 4299 unresolved 0 worst 1000012
+groups 1 4 24 34 349000..481000 nodes 1553 leaves 777 unresolved 0 worst 1000119
+3 directions: 46 previously covered; 47 of 90 now covered.
+4 directions: 4 previously covered; 6 of 65 now covered.
