@@ -14,6 +14,7 @@ sys.path[:0] = [str(ALL_SOURCE), str(GRAM)]
 from box_lift import intervals
 from optimized import tighten
 from primal_all import valid
+from rules import shape_rows
 from verify_cap import forms, pairs
 from verify_space import check as check_spatial
 from verify_space import cross, dot, sub
@@ -42,8 +43,10 @@ def verify_branch(label, root_minimizer, parents):
     name = f"{label}-{root_minimizer}.gz"
     common, sources = read_gzip(HERE / "primals" / name)
     valid(common, sources, parents)
+    shape = shape_rows(parents, root_minimizer)
+    all_rows = dict.fromkeys(tuple(row) for row in [*forms(parents, root_minimizer), *shape])
     rows = [[v * (1 + (a != b)) for v, (a,b) in zip(row,pairs)]
-            for row in forms(parents, root_minimizer)]
+            for row in all_rows]
     bounds = tighten(parents, root_minimizer, intervals(parents, root_minimizer),
                      read_gzip(HERE / "ranges" / name))
     margin = Fraction(2)
@@ -55,7 +58,7 @@ def verify_branch(label, root_minimizer, parents):
             value = Fraction(block[t], block[0])
             margin = min(margin, value - lower, upper - value)
     assert margin > 0
-    print(f"{label}-{root_minimizer} verified 181 strict blocks, "
+    print(f"{label}-{root_minimizer} verified 181 strict blocks, {len(shape)} branch shape rows, "
           f"minimum normalized interval slack {float(margin):.9g}")
 
 
