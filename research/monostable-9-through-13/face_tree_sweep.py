@@ -155,6 +155,10 @@ def main():
         proved[10].add(tree_from_parents(data['parents']))
     print(f'10 faces: {len(proved[10])} / {len(trees(10))} after the all-source classification.', flush=True)
 
+    frozen = json.loads((ROOT / 'ten-physical-roots/remaining-ten.json').read_text())
+    assert len(frozen) == 49
+    assert {tree_from_parents(row) for row in frozen} == set(trees(10)) - proved[10]
+
     # These normal witnesses certify the weaker all-source classification.
     # Compare them before adding physical facet-moment exclusions.
     for f in (ROOT / 'ten-gram-supports/planar-data').glob('*.json'):
@@ -183,6 +187,23 @@ def main():
     assert tree_112 in trees(10) and tree_112 not in proved[10]
     proved[10].add(tree_112)
     print(f'10 faces: {len(proved[10])} / {len(trees(10))} after physical facet-moment certificates.', flush=True)
+
+    extension = subprocess.check_output([sys.executable, '-I', '-B',
+                                         str(ROOT / 'ten-quadratic-edge/replay.py')], text=True)
+    print(extension, end='', flush=True)
+    new_physical = set()
+    for line in extension.splitlines():
+        if not line.startswith('physical extension tree '):
+            continue
+        label, parent_text = line.removeprefix('physical extension tree ').split(': ', 1)
+        parents = ast.literal_eval(parent_text)
+        assert parents == canonical_targets[label]
+        tree = tree_from_parents(parents)
+        assert tree in trees(10) and tree not in proved[10] and tree not in new_physical
+        new_physical.add(tree)
+    assert new_physical
+    proved[10].update(new_physical)
+    print(f'10 faces: {len(proved[10])} / {len(trees(10))} after additional physical tree certificates.', flush=True)
 
     if '--save-ten' in sys.argv:
         def parents(tree):
