@@ -2,6 +2,7 @@
 from fractions import Fraction as F
 from pathlib import Path
 import runpy
+import json
 
 here = Path(__file__).resolve().parent
 root = here.parent
@@ -29,6 +30,9 @@ def main():
                     depths.count(4) == 1 and depths.count(5) >= 3):
                 qualified.append(i)
         assert len(qualified) == expected
+        if n in (11,12):
+            later = json.loads((root/'capped-anchor-tilt/new-indices.json').read_text())[str(n)]
+            assert not set(qualified).intersection(later)
         print(n, 'faces:', len(qualified), 'qualifying shapes')
     print('2,050 inclination boxes and the exterior source-mass bounds verified.')
 
