@@ -47,3 +47,13 @@ For any convex three-dimensional polytope with centered polar normalization s_j(
         ≤ 2(4−2√3) A_F ‖π_F a_G‖ (mean_F s_i).
 
 This is the polygon inequality on F with f=s_i/mean_F s_i. If mean_F s_i=0, nonnegativity forces s_i to vanish throughout F, so both sides vanish. With f identically 1 one likewise obtains |e| mean_F s_G ≤ (2/3) A_F ‖π_F a_G‖.
+
+## Normalized polar vectors within a physical facet
+
+For a facet F with area centroid c_F and outer normal a_F, project orthogonally to its tangent plane with π_F. Write mᵢ=1−aᵢ·c_F and pᵢ=π_F(aᵢ)/mᵢ for i≠F. The polygon F−c_F has edge normals pⱼ at its neighboring facets j and unit right sides. For a source k≠F the normalized slack on F is f(x)=sₖ(x)/mₖ. Put τⱼ equal to the area fraction of the triangle from c_F to the edge shared with j and γⱼ=τⱼ f(midpoint of that edge). Then
+
+    Σ γⱼ = 1,       Σ γⱼ pⱼ = −pₖ/2,       0 ≤ γⱼ ≤ 4−2√3.
+
+A neighboring source edge has weight zero. The sum of the weights follows by integrating affine f on the edge triangles: on each triangle the mean is (1+2f(midpoint))/3, and the polygon mean is one. For the vector identity integrate the planar gradient of f on F. Its boundary flux is the sum of edge length times f(midpoint) times the unit conormal. Dividing by twice the polygon area gives the stated sum. Thus one obtains a capped source representation on each facet even for a source k that does not share an edge with F. Taking f=1 gives Στⱼpⱼ=0 and τⱼ≤1/3.
+
+For the storage conventions of the [edge-moment verifier](../ten-edge-covariance/README.md), H_F=A_F/(V|a_F|) and W_Fj=length(F∩j)/(V|a_F×aⱼ|). Consequently τⱼ=W_Fj mⱼ/(2H_F) and the edge weights are rational for rational input. The [facet source replay](../ten-edge-covariance/facet_sources.py) checks every vector identity and every sharp scalar inequality on fifteen exact ten-face controls.
