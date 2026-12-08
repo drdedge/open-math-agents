@@ -4,5 +4,5 @@ additional eleven-face all-source lifted seeds [1602, 1641, 1661, 1663, 1696, 16
 11 faces, all-source feasible 285 among open shapes 285 of 285
 open eleven-face indices outside this witness census []
 additional twelve-face direct seed 2503
-12 faces, all-source feasible 1216 among open shapes 1216 of 1394
-13 faces, all-source feasible 4547 among open shapes 4547 of 5796
+12 faces, all-source feasible 1216 among open shapes 1216 of 1328
+13 faces, all-source feasible 4547 among open shapes 4547 of 5319

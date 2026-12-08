@@ -1245,3 +1245,11 @@ whole-tree exclusion 1657: [0, 1, 2, 2, 4, 5, 5, 7, 7, 9]
 11 faces: 1557 / 1842 excluded after root-column sibling reductions and reductions.
 12 faces: 3372 / 4766 excluded after root-column sibling reductions and reductions.
 13 faces: 6690 / 12486 excluded after root-column sibling reductions and reductions.
+10 faces: 0 new capped tilt exclusions.
+11 faces: 0 new capped tilt exclusions.
+12 faces: 66 new capped tilt exclusions.
+13 faces: 477 new capped tilt exclusions.
+10 faces: 673 / 719 excluded after capped tilts and reductions.
+11 faces: 1557 / 1842 excluded after capped tilts and reductions.
+12 faces: 3438 / 4766 excluded after capped tilts and reductions.
+13 faces: 7167 / 12486 excluded after capped tilts and reductions.

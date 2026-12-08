@@ -1,1 +1,3 @@
 {"pairs": 91, "masks": 8867, "hull": 5197, "cone_shallow": 3660, "cone_deep": 8, "nested": 2, "open": 0, "certified": 8867}
+Independent isolated reclassification matched all 91 per-control ledgers and both supplemental families.
+SHA-256 over sorted ledger names, NUL, contents, followed by supplement.json: c0ef4448b292f14e5c346d521f51bbfc9cbc44218167d0804ce65a593c5520bd

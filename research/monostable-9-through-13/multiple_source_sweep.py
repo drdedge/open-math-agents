@@ -127,23 +127,30 @@ def extend(proved, trees, augment, model_for_face_count):
     for folder, stage in [('anchored-projection-families','anchored projection'),
                           ('thirteen-pivot-root-leaves','root-leaf compression'),
                           ('pivot-sibling-compression','sibling variance compression'),
-                          ('thirteen-sibling-gram','root-column sibling reduction')]:
+                          ('thirteen-sibling-gram','root-column sibling reduction'),
+                          ('capped-anchor-tilt','capped tilt')]:
         output = subprocess.check_output([sys.executable, '-IBS', '-c', program,
                                          str(ROOT / folder)], text=True)
         index_sets = json.loads(output.splitlines()[-1])
         certified = {}
+        expected_additions = (json.loads((ROOT/folder/'new-indices.json').read_text())
+                              if folder == 'capped-anchor-tilt' else None)
         for n in range(10,14):
             indices = index_sets[str(n)]
             assert indices == sorted(set(indices))
             assert all(type(i) is int and 0 <= i < len(trees(n)) for i in indices)
             certified[n] = {trees(n)[i] for i in indices}
             added = certified[n] - proved[n]
+            if expected_additions is not None:
+                assert [i for i in indices if trees(n)[i] in added] == expected_additions[str(n)]
             proved[n].update(certified[n])
             print(f'{n} faces: {len(added)} new {stage} exclusions.')
         for n in (12,11,10):
             inherited = {s for t in certified[n+1] for s in leaf_deletions(t)}
             inherited.update(t for t in trees(n) if augment(t) & certified[n+1])
             new = inherited - proved[n]
+            if expected_additions is not None:
+                assert not new
             if new:
                 indices = [i for i,t in enumerate(trees(n)) if t in new]
                 print(f'{n} faces: new reductions from {stage} {indices}.')
@@ -152,6 +159,7 @@ def extend(proved, trees, augment, model_for_face_count):
         for n in range(10,14):
             print(f'{n} faces: {len(proved[n])} / {len(trees(n))} excluded after {stage}s and reductions.',flush=True)
 
+    assert {n:len(proved[n]) for n in range(10,14)} == {10:673,11:1557,12:3438,13:7167}
 
 
 if __name__ == '__main__':

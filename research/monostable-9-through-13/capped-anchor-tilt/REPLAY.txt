@@ -1,0 +1,4 @@
+10 faces: 563 canonical trees satisfy the capped-tilt criterion.
+11 faces: 1238 canonical trees satisfy the capped-tilt criterion.
+12 faces: 2666 canonical trees satisfy the capped-tilt criterion.
+13 faces: 5620 canonical trees satisfy the capped-tilt criterion.
