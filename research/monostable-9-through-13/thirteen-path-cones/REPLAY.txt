@@ -1,0 +1,2 @@
+(7, 9, 17) 15 generator subsets, 111 physical supports, 2664 strict projection checks
+(7, 14, 17) 15 generator subsets, 111 physical supports, 3774 strict projection checks

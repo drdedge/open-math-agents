@@ -2,12 +2,16 @@
 from itertools import combinations,product
 from math import lcm
 from pathlib import Path
+import importlib.util
 import json
-import sys
 if not __debug__:
     raise RuntimeError("Run with assertions enabled.")
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"thirteen-oblique-cuts"))
-from replay import N,dot,cross,sub,det,geom
+geometry_file = Path(__file__).resolve().parents[1] / "thirteen-oblique-cuts/replay.py"
+spec = importlib.util.spec_from_file_location("oblique_vertex_geometry", geometry_file)
+geometry = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(geometry)
+N, dot, cross = geometry.N, geometry.dot, geometry.cross
+sub, det, geom = geometry.sub, geometry.det, geometry.geom
 
 def volume(A,B,C,D):
     return det(sub(B,A),sub(C,A),sub(D,A))
