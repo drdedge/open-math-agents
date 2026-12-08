@@ -125,7 +125,9 @@ def extend(proved, trees, augment, model_for_face_count):
         print(f'{n} faces: {len(proved[n])} / {len(trees(n))} excluded after subtree projections and reductions.', flush=True)
 
     for folder, stage in [('anchored-projection-families','anchored projection'),
-                          ('thirteen-pivot-root-leaves','root-leaf compression')]:
+                          ('thirteen-pivot-root-leaves','root-leaf compression'),
+                          ('pivot-sibling-compression','sibling variance compression'),
+                          ('thirteen-sibling-gram','root-column sibling reduction')]:
         output = subprocess.check_output([sys.executable, '-IBS', '-c', program,
                                          str(ROOT / folder)], text=True)
         index_sets = json.loads(output.splitlines()[-1])

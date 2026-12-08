@@ -1229,3 +1229,19 @@ whole-tree exclusion 1657: [0, 1, 2, 2, 4, 5, 5, 7, 7, 9]
 11 faces: 1557 / 1842 excluded after root-leaf compressions and reductions.
 12 faces: 3361 / 4766 excluded after root-leaf compressions and reductions.
 13 faces: 6623 / 12486 excluded after root-leaf compressions and reductions.
+10 faces: 0 new sibling variance compression exclusions.
+11 faces: 0 new sibling variance compression exclusions.
+12 faces: 11 new sibling variance compression exclusions.
+13 faces: 26 new sibling variance compression exclusions.
+10 faces: 673 / 719 excluded after sibling variance compressions and reductions.
+11 faces: 1557 / 1842 excluded after sibling variance compressions and reductions.
+12 faces: 3372 / 4766 excluded after sibling variance compressions and reductions.
+13 faces: 6649 / 12486 excluded after sibling variance compressions and reductions.
+10 faces: 0 new root-column sibling reduction exclusions.
+11 faces: 0 new root-column sibling reduction exclusions.
+12 faces: 0 new root-column sibling reduction exclusions.
+13 faces: 41 new root-column sibling reduction exclusions.
+10 faces: 673 / 719 excluded after root-column sibling reductions and reductions.
+11 faces: 1557 / 1842 excluded after root-column sibling reductions and reductions.
+12 faces: 3372 / 4766 excluded after root-column sibling reductions and reductions.
+13 faces: 6690 / 12486 excluded after root-column sibling reductions and reductions.

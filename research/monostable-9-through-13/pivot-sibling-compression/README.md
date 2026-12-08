@@ -1,0 +1,19 @@
+# Preserving the squared norms of compressed sibling leaves
+
+Eleven new twelve-face conditional root certificates and a sibling-compression rule give 26 thirteen-face exclusions beyond the preceding [root-leaf transfers](../thirteen-pivot-root-leaves/README.md). Each twelve-face dual uses a single root source and has 23 positive-definite integer blocks. All conclusions concern whole shortest-blocker trees. The projected pivot contradiction uses actual capped scalar representations. [Six-degree tail estimate](../pivot-tail-families/README.md)
+
+## Two representatives with the original second moment
+
+Consider a group of leaves at one parent. The root source assigns them weights of total m. For m>0 let b be their weighted mean and V their weighted mean squared norm, using weights divided by m. Then V≥|b|². Adjoin a direction v orthogonal to every current normal with |v|²=V−|b|². Replace all leaves in the group by b+v and b−v, each with root-source coefficient m/2. They preserve the vector sum contributing to the root equation. Both have squared norm V, and both have the same scalar product with every outside normal as b. When m=0 one can duplicate an arbitrary original group member with zero weight.
+
+The edge inequality at a new leaf and every comparison of that leaf with a shallower competitor equal the weighted means of the original rows. This includes the rows |aᵢ|²−aᵢ·aⱼ≥0, where simply substituting b could decrease the squared norm. Each ancestor projection row for the leaf is affine in the leaf, and comparisons made by outside vertices are affine in each replacement. The new leaves are siblings, so neither is an ancestor, parent or shallower comparator of the other. Extra zero-weight duplicates can supply any required number of leaves above two. Variance zero gives coincident representatives and causes no change in the argument.
+
+If the mass bound m≤20/27 is unavailable, use three perpendicular-to-the-old-span vectors of squared norm V−|b|² forming a centered equilateral triangle in two new dimensions. Add b to each and give it weight m/3≤1/3<10/27. Each new dot product with an outside normal and each new squared norm again has the required value. The ambient dimension can grow at every compression, so the destination projection certificates must be valid in unrestricted Gram dimension. A proof that presupposes a three-dimensional six-label root support cannot serve as the destination here.
+
+## The pivot branch
+
+Normalize the root to unit length. All target trees have depth at most six, so every label has opposite-root projection bounded above by 49/100. Each leaf at depth at most three has bound 1/4. If such a sibling group had mass at least 20/27, the total projected root representation would be at most (20·1/4+7·49/100)/27 < 1/3. Thus two representatives suffice for these shallow groups. Three suffice at every depth.
+
+The eleven new duals exclude 48X₀₀−100X₀ₚ≥0 at their root child p, exactly as in the previous conditional projections. A nonroot sibling group is compressed only within the pivot branch, leaving r and p unchanged. Exterior root leaves can first be compressed to a single mean by the existing root-leaf result. The verifier seeds the set of pivot branches with rooted subtrees of the 40 exact templates. Any such subtree can be padded with zero leaves to the corresponding template while preserving the root source. It then adds larger pivot branches whenever one of their allowed sibling compressions is already certified. Every target reduction therefore preserves r·p and proves r·p>12/25. Apply the tilted-tail contradiction on the original normals using their original pivot source.
+
+Run `python -IBS replay.py` for exact canonical checks and verification of the duals. The final two lines list the direct indices. Eleven of the thirteen-face trees also follow by exterior root-leaf transfer from the new twelve-face templates. [Replay transcript](REPLAY.txt)

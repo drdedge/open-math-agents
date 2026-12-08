@@ -1,0 +1,9 @@
+# Forty-three thirteen-face exclusions from a single sibling compression
+
+Each listed thirteen-face tree reduces directly to an existing root-only Gram dual on eleven or twelve labels. The 43 reductions use 42 distinct dual certificates. Two cases, 3365 and 4010, overlap the [conditional pivot projection transfers](../pivot-sibling-compression/README.md), leaving 41 additional thirteen-face exclusions at this checkpoint.
+
+The root-column model needs only the capped representation of −r/3. The [variance-preserving sibling construction](../pivot-sibling-compression/README.md) replaces a group of leaf siblings by two or three normals in a larger Euclidean space. Each reproduces the weighted group mean in every dot product with old outside labels, and the weighted group mean squared norm on its diagonal. Their equal root coefficients sum to the original group mass, their orthogonal components cancel, and each full shortest-tree comparison survives. Extra copies can remain with zero coefficient. All destination duals apply in arbitrary Gram dimension.
+
+For a group at depth d let G be an outward bound on its normalized opposite-root projection and A the greatest such bound on any label. The verifier uses U(d)=cos(π/(d+1))^(d+1) with rational outward rounding. If group mass m≥20/27, the root projection is at most (20G+7·max(A,G))/27. When that bound is strictly below 1/3 the group mass is less than 20/27 and two representatives suffice. Otherwise three fit the cap unconditionally. The verifier selects a group and a retained count according to these bounds and compares the resulting canonical tree to the certificate's actual parent array.
+
+Run `python -IBS replay.py` to verify every reduction and integer dual. Each entry in [the reduction table](reductions.json) gives the target's thirteen-face index and the destination's face count and canonical index. [Replay transcript](REPLAY.txt)
