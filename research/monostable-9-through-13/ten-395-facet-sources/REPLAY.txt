@@ -1,0 +1,13 @@
+For prefix 8937, mean_8(s0) > 147/125.
+Minimum pair and triple overlaps in the altered flow: 380/597 454/995
+Pair (0,8): maximum negative projection of a dominated common row is 65/199 < 1/3.
+Ten-face prism: all global subset-mass, row-covariance and facet vertex bounds pass; planar source 8 on facet 0 forces atom 21/38.
+Minimum pair and triple overlaps in the altered flow: 25/42 44/105
+Verified 45 pair and 120 triple dominated barycentric rows for the second prism.
+Ten-face prism: all global subset-mass, row-covariance and facet vertex bounds pass; planar source 8 on facet 0 forces atom 21/38.
+Prefix 8793: mu_08 > 21/100.
+Prefix 8796: mu_08 > 3/10.
+Prefix 8796: mean_8(s0) > 6/5.
+Prefix 8937: mu_08 > 1/5.
+Prefix 8973: mu_08 > 3/50.
+Prefix 8976: mu_08 > 19/100.

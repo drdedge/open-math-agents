@@ -1,0 +1,11 @@
+Tree 349: every depth-five leaf has root projection < -49/200.
+Tree 349: first and second trunk ancestor horizontal projections exceed 8/25 and 13/25.
+Tree 395: first and second trunk ancestor horizontal projections exceed 4/25 and 12/25.
+The three leaf cones contain more than one third of the volume.
+Excluded weak prefix 765
+Excluded weak prefix 7685
+Excluded weak prefix 7865
+The only possible bottom-four weak orders are 7689, 7869 and 7896.
+Verified 69 Gram duals; 51 full weak orders pass the rank test.
+The strict sign of z5 and positive heights of 1, 3 and 4 leave 42 orders.
+42 full weak root-projection orders remain.
