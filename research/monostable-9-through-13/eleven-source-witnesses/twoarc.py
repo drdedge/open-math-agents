@@ -10,14 +10,17 @@ def seq(t):
     for k in range(10):
         x,y=pts[-1];pts.append((c*x-s*y,s*x+c*y))
     return pts
-def labels(tree,arm,r=0,limit=5):
+def labels(tree,arm,r=0,limit=5,flat=()):
     dep=[0];branch=[0]
     for i,p in enumerate(tree,1):
         dep.append(dep[p]+1);branch.append(i if dep[i]==r+1 else branch[p])
     assert type(r)is int and r>=0 and dep[arm]==r+1
-    return [min(limit,max(0,d-r)) if b==arm else -min(limit,max(0,d-r)) for d,b in zip(dep,branch)]
+    assert all(type(f)is int and f>r for f in flat) and len(set(flat))==len(flat)
+    assert type(limit)is int and 0<limit<=10
+    eff=lambda d:min(limit,max(0,d-r-sum(f<=d for f in flat)))
+    return [eff(d) if b==arm else -eff(d) for d,b in zip(dep,branch)]
 def pts(tree,z):
-    a,b=F(z['t']),F(z['u']);nodes=labels(tree,z['arm'],z.get('r',0),z.get('limit',5))
+    a,b=F(z['t']),F(z['u']);nodes=labels(tree,z['arm'],z.get('r',0),z.get('limit',5),z.get('flat',()))
     return [seq(a)[k] if k>=0 else seq(-b)[-k] for k in nodes]
 def det(a,b):return a[0]*b[1]-a[1]*b[0]
 def bary(a,b,c):

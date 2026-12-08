@@ -113,6 +113,14 @@ def main():
     for n in folders:
         print(f'{n} faces: {len(edge_closed.intersection(trees(n)))} trees excluded using parent edges and a root column.', flush=True)
     closed = root_leaf_reduction.close(single_root_seeds | edge_closed, candidates, projection)
+    spec = importlib.util.spec_from_file_location('twelve_two', ROOT / 'twelve-two-centroid/replay.py')
+    twelve_two = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(twelve_two)
+    for parents in twelve_two.replay().values():
+        tree = tree_from_parents(parents)
+        proved[12].add(tree)
+        capped_seeds.add(tree)
+    print(f'12 faces: {len(proved[12])} / {len(trees(12))} after two-source exclusions.', flush=True)
     with_zero_leaves = root_leaf_reduction.zero_leaf_closure(capped_seeds | closed)
     for n in folders:
         proved[n].update(set(trees(n)) & with_zero_leaves)
@@ -139,6 +147,13 @@ def main():
         assert tree in trees(10)
         proved[10].add(tree)
     print(f'10 faces: {len(proved[10])} / {len(trees(10))} after support-conditioned certificates.', flush=True)
+
+    hierarchy = ROOT / 'ten-all-source'
+    subprocess.run([sys.executable, '-B', 'verify_hierarchy.py'], cwd=hierarchy, check=True)
+    for certificate in hierarchy.glob('cert-*.json.gz'):
+        data = json.loads(gzip.decompress(certificate.read_bytes()))
+        proved[10].add(tree_from_parents(data['parents']))
+    print(f'10 faces: {len(proved[10])} / {len(trees(10))} after the all-source classification.', flush=True)
 
     # A weak strict normal witness for all sources cannot be among our
     # exclusions. Cross-check identities using parent arrays, not shape indices.

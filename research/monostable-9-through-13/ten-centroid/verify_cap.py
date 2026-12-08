@@ -75,8 +75,8 @@ def model_for_face_count(N):
             prev=cur
         return True
     def replay(path):
-        kind,ix,root,ls=re.fullmatch(r'(cert|mass|walk|pair|strong)-(\d+)-(-?\d+)-(\d+)\.json\.gz',path.name).groups()
-        labels=[int(x) for x in ls]
+        kind,ix,root,ls=re.fullmatch(r'(cert|mass|walk|pair|strong)-(\d+)-(-?\d+)-(\d+(?:_\d+)*)\.json\.gz',path.name).groups()
+        labels = list(map(int, ls.split('_'))) if '_' in ls else [int(x) for x in ls]
         proof=json.loads(gzip.decompress(path.read_bytes()))
         tree=proof['parents'];assert len(tree)==N-1 and all(type(p) is int and 0<=p<i for i,p in enumerate(tree,1))
         assert root=='-1' and all(0<=i<N for i in labels)

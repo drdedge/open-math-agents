@@ -1,0 +1,1 @@
+All 49 remaining trees pass the single-root capped test: 40 depth constructions, 9 strict planar configurations.

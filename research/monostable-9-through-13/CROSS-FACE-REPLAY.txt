@@ -58,21 +58,85 @@ verified 108 -1 0 21 positive definite blocks
 verified 109 -1 04 41 positive definite blocks
 verified 110 -1 0 21 positive definite blocks
 verified 111 -1 04 41 positive definite blocks
+verified 1169 -1 05 41 positive definite blocks
 verified 1181 -1 0 21 positive definite blocks
+verified 1208 -1 04 41 positive definite blocks
+verified 1214 -1 04 41 positive definite blocks
+verified 1225 -1 04 41 positive definite blocks
+verified 1231 -1 04 41 positive definite blocks
+verified 1233 -1 04 41 positive definite blocks
 verified 1254 -1 0 21 positive definite blocks
+verified 1260 -1 05 41 positive definite blocks
+verified 1263 -1 05 41 positive definite blocks
 verified 1274 -1 0 21 positive definite blocks
 verified 1293 -1 0 21 positive definite blocks
+verified 1312 -1 03 41 positive definite blocks
+verified 1318 -1 03 41 positive definite blocks
+verified 1329 -1 03 41 positive definite blocks
+verified 1335 -1 03 41 positive definite blocks
+verified 1337 -1 03 41 positive definite blocks
+verified 1338 -1 03 41 positive definite blocks
+verified 1347 -1 03 41 positive definite blocks
+verified 1350 -1 03 41 positive definite blocks
+verified 1351 -1 03 41 positive definite blocks
+verified 1356 -1 03 41 positive definite blocks
+verified 1360 -1 03 41 positive definite blocks
+verified 1368 -1 03 41 positive definite blocks
+verified 1374 -1 03 41 positive definite blocks
+verified 1376 -1 03 41 positive definite blocks
+verified 1377 -1 03 41 positive definite blocks
+verified 1384 -1 03 41 positive definite blocks
+verified 1388 -1 03 41 positive definite blocks
+verified 1391 -1 03 41 positive definite blocks
+verified 1393 -1 03 41 positive definite blocks
+verified 1394 -1 03 41 positive definite blocks
 verified 140 -1 0 21 positive definite blocks
+verified 1400 -1 03 41 positive definite blocks
 verified 141 -1 0 21 positive definite blocks
 verified 1419 -1 0 21 positive definite blocks
 verified 1436 -1 0 21 positive definite blocks
+verified 1442 -1 04 41 positive definite blocks
+verified 1445 -1 04 41 positive definite blocks
+verified 1452 -1 04 41 positive definite blocks
+verified 1459 -1 04 41 positive definite blocks
+verified 1462 -1 04 41 positive definite blocks
+verified 1466 -1 04 41 positive definite blocks
+verified 1468 -1 04 41 positive definite blocks
 verified 1487 -1 0 21 positive definite blocks
+verified 1493 -1 05 41 positive definite blocks
 verified 1528 -1 0 21 positive definite blocks
 verified 1544 -1 0 21 positive definite blocks
 verified 1545 -1 0 21 positive definite blocks
 verified 1550 -1 0 21 positive definite blocks
 verified 1551 -1 0 21 positive definite blocks
 verified 1553 -1 0 21 positive definite blocks
+verified 1580 -1 02 41 positive definite blocks
+verified 1609 -1 02 41 positive definite blocks
+verified 1612 -1 02 41 positive definite blocks
+verified 1613 -1 02 41 positive definite blocks
+verified 1618 -1 02 41 positive definite blocks
+verified 1622 -1 02 41 positive definite blocks
+verified 1650 -1 02 41 positive definite blocks
+verified 1675 -1 02 41 positive definite blocks
+verified 1682 -1 02 41 positive definite blocks
+verified 1685 -1 02 41 positive definite blocks
+verified 1686 -1 02 41 positive definite blocks
+verified 1689 -1 02 41 positive definite blocks
+verified 1691 -1 02 41 positive definite blocks
+verified 1692 -1 02 41 positive definite blocks
+verified 1694 -1 02 41 positive definite blocks
+verified 1695 -1 02 41 positive definite blocks
+verified 1702 -1 02 41 positive definite blocks
+verified 1705 -1 02 41 positive definite blocks
+verified 1706 -1 02 41 positive definite blocks
+verified 1711 -1 02 41 positive definite blocks
+verified 1714 -1 02 41 positive definite blocks
+verified 1715 -1 02 41 positive definite blocks
+verified 1720 -1 02 41 positive definite blocks
+verified 1723 -1 02 41 positive definite blocks
+verified 1725 -1 02 41 positive definite blocks
+verified 1754 -1 02 41 positive definite blocks
+verified 1791 -1 02 41 positive definite blocks
 verified 189 -1 0 21 positive definite blocks
 verified 190 -1 0 21 positive definite blocks
 verified 206 -1 0 21 positive definite blocks
@@ -215,7 +279,7 @@ verified 967 -1 0 21 positive definite blocks
 verified 984 -1 0 21 positive definite blocks
 verified 988 -1 0 21 positive definite blocks
 verified 990 -1 0 21 positive definite blocks
-11 faces: 1428 / 1842 after capped centroid certificates.
+11 faces: 1492 / 1842 after capped centroid certificates.
 verified 1015 -1 0 23 positive definite blocks
 verified 1016 -1 0 23 positive definite blocks
 verified 102 -1 0 23 positive definite blocks
@@ -632,11 +696,36 @@ verified 140 -1 0 25 positive definite blocks
 verified 141 -1 0 25 positive definite blocks
 verified 189 -1 0 25 positive definite blocks
 verified 190 -1 0 25 positive definite blocks
+verified 206 -1 0 25 positive definite blocks
+verified 207 -1 0 25 positive definite blocks
+verified 212 -1 0 25 positive definite blocks
+verified 214 -1 0 25 positive definite blocks
+verified 228 -1 0 25 positive definite blocks
+verified 229 -1 0 25 positive definite blocks
+verified 237 -1 0 25 positive definite blocks
+verified 245 -1 0 25 positive definite blocks
+verified 246 -1 0 25 positive definite blocks
+verified 251 -1 0 25 positive definite blocks
+verified 253 -1 0 25 positive definite blocks
+verified 261 -1 0 25 positive definite blocks
+verified 265 -1 0 25 positive definite blocks
+verified 268 -1 0 25 positive definite blocks
+verified 270 -1 0 25 positive definite blocks
+verified 322 -1 0 25 positive definite blocks
+verified 323 -1 0 25 positive definite blocks
+verified 339 -1 0 25 positive definite blocks
+verified 340 -1 0 25 positive definite blocks
+verified 343 -1 0 25 positive definite blocks
+verified 345 -1 0 25 positive definite blocks
+verified 346 -1 0 25 positive definite blocks
+verified 348 -1 0 25 positive definite blocks
+verified 373 -1 0 25 positive definite blocks
+verified 374 -1 0 25 positive definite blocks
 verified 46 -1 0 25 positive definite blocks
 verified 47 -1 0 25 positive definite blocks
 verified 85 -1 0 25 positive definite blocks
 verified 86 -1 0 25 positive definite blocks
-13 faces: 5389 / 12486 after capped centroid certificates.
+13 faces: 5414 / 12486 after capped centroid certificates.
 verified 46 -1 0 15 positive definite blocks
 verified 47 -1 0 15 positive definite blocks
 verified 193 -1 0 17 positive definite blocks
@@ -651,12 +740,106 @@ total 253
 11 faces: 844 trees excluded using parent edges and a root column.
 12 faces: 1603 trees excluded using parent edges and a root column.
 13 faces: 3047 trees excluded using parent edges and a root column.
-10 faces: 633 / 719 after root leaf and support reductions.
-11 faces: 1428 / 1842 after root leaf and support reductions.
-12 faces: 3054 / 4766 after root leaf and support reductions.
+verified 111 -1 05 45 positive definite blocks
+verified 1167 -1 02 45 positive definite blocks
+verified 1206 -1 02 45 positive definite blocks
+verified 1223 -1 02 45 positive definite blocks
+verified 1227 -1 02 45 positive definite blocks
+verified 1229 -1 02 45 positive definite blocks
+verified 1262 -1 02 45 positive definite blocks
+verified 1310 -1 02 45 positive definite blocks
+verified 1327 -1 02 45 positive definite blocks
+verified 1331 -1 02 45 positive definite blocks
+verified 1333 -1 02 45 positive definite blocks
+verified 1349 -1 02 45 positive definite blocks
+verified 1359 -1 02 45 positive definite blocks
+verified 1366 -1 02 45 positive definite blocks
+verified 1370 -1 02 45 positive definite blocks
+verified 1372 -1 02 45 positive definite blocks
+verified 1381 -1 02 45 positive definite blocks
+verified 1382 -1 02 45 positive definite blocks
+verified 1386 -1 02 45 positive definite blocks
+verified 1389 -1 02 45 positive definite blocks
+verified 1444 -1 02 45 positive definite blocks
+verified 1461 -1 02 45 positive definite blocks
+verified 1465 -1 02 45 positive definite blocks
+verified 1467 -1 02 45 positive definite blocks
+verified 1495 -1 02 45 positive definite blocks
+verified 1516 -1 02 45 positive definite blocks
+verified 1572 -1 02 45 positive definite blocks
+verified 1589 -1 02 45 positive definite blocks
+verified 1593 -1 02 45 positive definite blocks
+verified 1595 -1 02 45 positive definite blocks
+verified 1611 -1 02 45 positive definite blocks
+verified 1621 -1 02 45 positive definite blocks
+verified 1628 -1 02 45 positive definite blocks
+verified 1632 -1 02 45 positive definite blocks
+verified 1634 -1 02 45 positive definite blocks
+verified 1643 -1 02 45 positive definite blocks
+verified 1644 -1 02 45 positive definite blocks
+verified 1648 -1 02 45 positive definite blocks
+verified 1651 -1 02 45 positive definite blocks
+verified 1684 -1 02 45 positive definite blocks
+verified 1688 -1 02 45 positive definite blocks
+verified 1690 -1 02 45 positive definite blocks
+verified 1704 -1 02 45 positive definite blocks
+verified 1710 -1 02 45 positive definite blocks
+verified 1712 -1 0_2 45 positive definite blocks
+verified 1713 -1 02 45 positive definite blocks
+verified 1722 -1 02 45 positive definite blocks
+verified 1724 -1 02 45 positive definite blocks
+verified 1732 -1 02 45 positive definite blocks
+verified 1736 -1 02 45 positive definite blocks
+verified 1738 -1 02 45 positive definite blocks
+verified 1747 -1 02 45 positive definite blocks
+verified 1748 -1 02 45 positive definite blocks
+verified 1752 -1 02 45 positive definite blocks
+verified 1755 -1 02 45 positive definite blocks
+verified 1775 -1 02 45 positive definite blocks
+verified 1777 -1 02 45 positive definite blocks
+verified 1786 -1 02 45 positive definite blocks
+verified 1794 -1 02 45 positive definite blocks
+verified 215 -1 04 45 positive definite blocks
+verified 254 -1 04 45 positive definite blocks
+verified 271 -1 04 45 positive definite blocks
+verified 275 -1 04 45 positive definite blocks
+verified 277 -1 04 45 positive definite blocks
+verified 3978 -1 0_1 45 positive definite blocks
+verified 477 -1 03 45 positive definite blocks
+verified 516 -1 03 45 positive definite blocks
+verified 533 -1 03 45 positive definite blocks
+verified 537 -1 03 45 positive definite blocks
+verified 539 -1 03 45 positive definite blocks
+verified 572 -1 03 45 positive definite blocks
+verified 620 -1 03 45 positive definite blocks
+verified 637 -1 03 45 positive definite blocks
+verified 641 -1 03 45 positive definite blocks
+verified 643 -1 03 45 positive definite blocks
+verified 659 -1 03 45 positive definite blocks
+verified 669 -1 03 45 positive definite blocks
+verified 676 -1 03 45 positive definite blocks
+verified 680 -1 03 45 positive definite blocks
+verified 682 -1 03 45 positive definite blocks
+verified 691 -1 03 45 positive definite blocks
+verified 692 -1 03 45 positive definite blocks
+verified 696 -1 03 45 positive definite blocks
+verified 699 -1 03 45 positive definite blocks
+12 faces: 3138 / 4766 after two-source exclusions.
+10 faces: 649 / 719 after root leaf and support reductions.
+11 faces: 1492 / 1842 after root leaf and support reductions.
+12 faces: 3138 / 4766 after root leaf and support reductions.
 13 faces: 5734 / 12486 after root leaf and support reductions.
-12 faces: 3054 / 4766 after capped centroid padding.
-11 faces: 1428 / 1842 after capped centroid padding.
-10 faces: 633 / 719 after capped centroid padding.
-10 faces: 653 / 719 after support-conditioned certificates.
-Cross-checked 97 simultaneous eleven-source witnesses.
+12 faces: 3138 / 4766 after capped centroid padding.
+11 faces: 1492 / 1842 after capped centroid padding.
+10 faces: 649 / 719 after capped centroid padding.
+10 faces: 665 / 719 after support-conditioned certificates.
+verified 480 -1 0123456789 181 positive definite blocks
+verified 519 -1 0123456789 181 positive definite blocks
+verified 536 -1 0123456789 181 positive definite blocks
+verified 542 -1 0123456789 181 positive definite blocks
+verified 574 -1 0123456789 181 positive definite blocks
+Strict planar realizations: 42 [112, 113, 114, 142, 216, 217, 218, 255, 256, 257, 272, 273, 274, 276, 278, 279, 280, 281, 282, 283, 284, 285, 324, 341, 347, 349, 350, 351, 352, 375, 395, 396, 431, 432, 706, 707, 712, 713, 715, 716, 717, 718]
+Explicit positive definite block primals: 14 [142, 256, 276, 281, 282, 396, 431, 545, 546, 547, 575, 651, 690, 714]
+Feasible: 49 excluded: 5 unclassified: 0 []
+10 faces: 670 / 719 after the all-source classification.
+Cross-checked 104 simultaneous eleven-source witnesses.

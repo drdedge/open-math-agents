@@ -8,7 +8,7 @@ from fractions import Fraction as F
 def check():
     ts=json.loads((R/'targets.json').read_text());data=json.loads((R/'twoarc-witnesses.json').read_text())
     source=json.loads((R/'twoarc-sources.json').read_text());full=[]
-    for file in ['all-arc-extra.json','collapsed-arc-extra.json','long-arc-full.json']:
+    for file in ['all-arc-extra.json','collapsed-arc-extra.json','long-arc-full.json','template-full.json']:
         q=R/file
         if not q.exists():continue
         for k,record in json.loads(q.read_text()).items():

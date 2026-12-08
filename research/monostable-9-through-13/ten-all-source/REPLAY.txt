@@ -1,0 +1,8 @@
+verified 480 -1 0123456789 181 positive definite blocks
+verified 519 -1 0123456789 181 positive definite blocks
+verified 536 -1 0123456789 181 positive definite blocks
+verified 542 -1 0123456789 181 positive definite blocks
+verified 574 -1 0123456789 181 positive definite blocks
+Strict planar realizations: 42 [112, 113, 114, 142, 216, 217, 218, 255, 256, 257, 272, 273, 274, 276, 278, 279, 280, 281, 282, 283, 284, 285, 324, 341, 347, 349, 350, 351, 352, 375, 395, 396, 431, 432, 706, 707, 712, 713, 715, 716, 717, 718]
+Explicit positive definite block primals: 14 [142, 256, 276, 281, 282, 396, 431, 545, 546, 547, 575, 651, 690, 714]
+Feasible: 49 excluded: 5 unclassified: 0 []

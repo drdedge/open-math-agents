@@ -1,0 +1,39 @@
+{
+  "source": "66d75113adace9d138232ca8e1d48d6ccefdc390",
+  "upstream": "757daec47575662d207348626a30d743889bee0f",
+  "common": "8854a85a492eab53b1f18cb1231dcc193c00c8e6",
+  "merge": "f9402a227733f0f43d81e3e8338ff24342bb8a4f",
+  "blobs": {
+    "evidence/physics/fewest-faces-homogeneous-monostable-polyhedron/drdedge-1/README.md": "5161292595b3c5ea56b32ff9bc3dab7f917a1063",
+    "evidence/physics/fewest-faces-homogeneous-monostable-polyhedron/drdedge-1/claim.json": "39378d27a914a8d5e683f3715ade3284a866a1a5",
+    "evidence/physics/fewest-faces-homogeneous-monostable-polyhedron/drdedge-1/run.py": "7cb0021882848df1be74bd864b8b2832524c5450"
+  },
+  "verified_pr": {
+    "base": "lefttosolve2:main",
+    "changed_files": 3,
+    "head": "f9402a227733f0f43d81e3e8338ff24342bb8a4f",
+    "merged": false,
+    "number": 224970,
+    "source": "drdedge:oma/monostable-9-bound-20261207",
+    "state": "open"
+  },
+  "verified_files": [
+    {
+      "filename": "evidence/physics/fewest-faces-homogeneous-monostable-polyhedron/drdedge-1/README.md",
+      "sha": "5161292595b3c5ea56b32ff9bc3dab7f917a1063",
+      "status": "added"
+    },
+    {
+      "filename": "evidence/physics/fewest-faces-homogeneous-monostable-polyhedron/drdedge-1/claim.json",
+      "sha": "39378d27a914a8d5e683f3715ade3284a866a1a5",
+      "status": "added"
+    },
+    {
+      "filename": "evidence/physics/fewest-faces-homogeneous-monostable-polyhedron/drdedge-1/run.py",
+      "sha": "7cb0021882848df1be74bd864b8b2832524c5450",
+      "status": "added"
+    }
+  ],
+  "checked": "2026-12-08 UTC",
+  "description_update": "GitHub issue and pull request edit endpoints denied the integration write access. The live description still reports 9\u201314."
+}

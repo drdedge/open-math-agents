@@ -1,0 +1,2 @@
+Verified rank-three eleven-facet prism, all caps, stationarity, all source means, and every facet vertex bound.
+All walks of length at least two agree by MN=NM=N²=0. Off-diagonal (0,4) residual: 336817/478886940000

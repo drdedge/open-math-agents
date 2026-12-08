@@ -1,0 +1,15 @@
+# All-source capped Gram feasibility for the 54 ten-face targets
+
+Run `python -B verify_hierarchy.py` using standard Python. The two JSON manifests identify the precise parent tuples. Every tree is tested in the weak capped Gram relaxation with all ten source columns and no root-minimizer disjunction.
+
+The common Gram matrix X and each source h's nine blocks B_hk (k distinct from h) must be positive semidefinite. The complementary blocks 10X−27B_hk must also be positive semidefinite. Every blocker, shortest-path order and ancestor-angle inequality from verify_cap.forms(tree,−1) holds on each of these 181 matrices. For each h the blocks sum to X and satisfy the ten stationarity equations
+
+    X_ah + 3 ∑_{k≠h} (B_hk)_ak = 0.
+
+The explicit integer primals prove these equalities entry by entry and verify all 181 matrices are positive definite by integer elimination. Homogeneity allows division by X00 if normalization is desired. The floating-point search rounded X onto multiples of three, rounded the B_hk and absorbed all sum and stationarity residuals into two symmetric blocks. The verifier reads only the integer data.
+
+For a planar realization, write X_ak = a_a·a_k. For every source h the verified projection inequalities place −a_h/3 strictly inside the hull of sums ∑μ_k a_k, where μ_k≥0, ∑μ_k=1, μ_k≤10/27 and μ_h=0. The minimizing projection loads the first two available points with 10/27 and the third with 7/27. In two dimensions the gap is linear on each projection-order cone. Checking both normal directions of each pair difference proves the gap everywhere. Taking B_hk=μ_k X then satisfies all block and stationarity conditions at once. The verified blocker-path inequalities imply the ancestor-angle rows by the cosine-product bound.
+
+These are results about the weak relaxation. The block primals allow independent positive matrices and need not factor into scalar multiples of a single three-dimensional Gram matrix. A fixed minimizing-label branch additionally requires its order inequalities on every lifted block. A uniform body must also satisfy the shared facet moment identities and centroid condition.
+
+Strict feasibility also follows for every planar case. The planar_strict module reconstructs exact rational capped weights strictly between 0 and 10/27. It first reserves a tiny uniform fraction of mass, then triangulates the polygon of extreme capped projections to place the residual target with rational barycentric coefficients. The verifier checks these weights against the original vector equations and verifies strictly positive blocker and angle margins. Thus all 181 scalar-weighted matrices have strictly positive values on every Gram inequality. Add a sufficiently small common positive rational multiple of any explicitly verified strictly positive-definite block primal from this package, block by block. The sum/stationarity equalities and definitions of complementary blocks are identical for all trees. The positive scalar inequality margins persist, and every matrix becomes positive definite. This gives an interior block witness for each planar case as well.

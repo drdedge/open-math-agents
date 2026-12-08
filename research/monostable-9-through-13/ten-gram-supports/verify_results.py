@@ -29,6 +29,15 @@ for f in sorted((root/'lift-data').glob('*.gz')):
             b,t=divmod(x,D);mats[b][t]-=w*v*(1+(pairs[t][0]==pairs[t][1]))
     assert all(definite(m)for m in mats)
     have[k].add(j)
+from foot_block import verify as verify_foot
+for f in sorted((root/'foot-block-data').glob('*.gz')):
+    prefix, k, j, ls = f.stem.split('-')
+    assert prefix == 'moment'
+    q = get(f)
+    assert int(k) == q['ix'] and q['o'] == [int(j)]
+    assert q['ls'] == list(map(int, ls))
+    assert verify_foot(q)
+    have[int(k)].add(int(j))
 for f in sorted((root/'tight-data').glob('*.gz')):
     k=int(f.stem);p=tuple(trees[str(k)])
     for j,(labels,q) in get(f).items():

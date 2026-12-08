@@ -1,0 +1,1 @@
+Fixed planar projections excluded by number of source columns Counter({12: 149, 1: 17})
