@@ -1,0 +1,1 @@
+[{"size": 7, "pairs": 45, "masks": 4122, "stages": [0, 1082, 3002, 14, 24], "upper_bound_candidates": []}]

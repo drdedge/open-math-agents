@@ -164,8 +164,9 @@ def main():
         print('verified',i,j,size,len(saved['rows']),sorted(Counter(r[2] for r in saved['rows']).items()))
         return
     if not args.resume_dir:
-        # The default action is a complete replay of the immutable seven-pair batch.
-        pairs = [(0,i) for i in range(1,7)] + [(9,10)]
+        manifest = json.loads((HERE/'manifest.json').read_text())
+        pairs = [tuple(p) for p in manifest['pairs']]
+        assert len(pairs)==45 and pairs==sorted(set(pairs))
         with ProcessPoolExecutor(max_workers=args.workers) as pool:
             jobs = {pool.submit(classify,p,7,True):p for p in pairs}
             for job in as_completed(jobs):

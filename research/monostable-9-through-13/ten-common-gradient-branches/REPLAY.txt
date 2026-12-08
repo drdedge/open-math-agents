@@ -1,0 +1,13 @@
+tree 706: excluded root-minimum support 4, third source 7
+tree 707: excluded root-minimum support 4, third source 7
+tree 712: excluded root-minimum support 4, third source 7
+tree 713: excluded root-minimum support 4, third source 7
+tree 715: excluded root-minimum support 4, third source 6
+tree 716: excluded root-minimum support 4, third source 6
+tree 717: excluded root-minimum support 4, third source 6
+tree 718: excluded root-minimum support 4, third source 6
+tree 718: excluded root-minimum support 8, third source 6
+tree 718: excluded root-minimum support 9, third source 6
+tree 706: previous physical model alone also excludes support 4
+tree 718: previous physical model alone also excludes support 8
+tree 718: previous physical model alone also excludes support 9

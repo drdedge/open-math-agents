@@ -16,6 +16,31 @@ from five_cone import dot, prep, sandwich
 from all_patterns import patterns
 
 
+def verify_pair(arg):
+    ledger, reference=arg
+    data=json.loads(ledger.read_text())
+    pair=tuple(data['pair'])
+    assert data['size']==7 and ledger.resolve()==path(pair,7)
+    rows=data['rows']
+    counts=Counter(row[2] for row in rows)
+    assert len(rows)==reference[pair]
+    assert (counts[1],len(rows))==EXPECTED[pair,7]
+    ns,faces,adj,_,raw,vertices,_=prep(pair,1024,7)
+    points,weight,moment=sandwich.base.geom(ns,[dot(n,n) for n in ns])
+    masks=sorted(m for m in patterns(list(points),faces) if m.bit_count()==7)
+    assert [r[0] for r in rows]==masks
+    for mask,crossings,stage,nodes,cells in rows:
+        group=tuple(i for i in range(20) if mask>>i&1)
+        assert crossings==sum(j not in group for i in group for j in adj[i])
+        generators=[r for r,(pos,neg) in raw.items() if not(pos & ~mask or neg & mask)]
+        plane=tuple(map(sum,zip(*generators)))
+        signs=[dot(plane,v) for v in vertices]
+        assert all(signs) and all((g>0)==bool(mask>>i&1) for i,g in enumerate(signs))
+        verify_moments(points,faces,adj,group,signs,weight,moment)
+    assert not data['unresolved_samples'] and not counts[0]
+    return pair, len(rows), counts
+
+
 def main():
     if not __debug__:
         raise RuntimeError('Assertions must be enabled.')
@@ -29,38 +54,37 @@ def main():
             pair,counts=map(ast.literal_eval,match.groups())
             reference[pair]=dict(counts).get(7,0)
     assert len(reference)==91
-    fixed = [(0,i) for i in range(1,7)] + [(9,10)]
-    ledgers = args.ledgers or [path(p,7) for p in fixed]
-    totals = Counter()
-    overlap = 0
-    for ledger in sorted(ledgers):
-        data=json.loads(ledger.read_text())
-        pair=tuple(data['pair'])
-        assert data['size']==7 and ledger.resolve()==path(pair,7)
-        rows=data['rows']
-        counts=Counter(row[2] for row in rows)
-        assert len(rows)==reference[pair]
-        assert (counts[1],len(rows))==EXPECTED[pair,7]
-        ns,faces,adj,_,raw,vertices,_=prep(pair,1024,7)
-        points,weight,moment=sandwich.base.geom(ns,[dot(n,n) for n in ns])
-        masks=sorted(m for m in patterns(list(points),faces) if m.bit_count()==7)
-        assert [r[0] for r in rows]==masks
-        for mask,crossings,stage,nodes,cells in rows:
-            group=tuple(i for i in range(20) if mask>>i&1)
-            assert crossings==sum(j not in group for i in group for j in adj[i])
-            generators=[r for r,(pos,neg) in raw.items() if not(pos & ~mask or neg & mask)]
-            plane=tuple(map(sum,zip(*generators)))
-            signs=[dot(plane,v) for v in vertices]
-            assert all(signs) and all((g>0)==bool(mask>>i&1) for i,g in enumerate(signs))
-            verify_moments(points,faces,adj,group,signs,weight,moment)
-        totals.update(counts)
-        overlap += counts[1] if pair!=(9,10) else len(rows)
-        print(pair,len(rows),[counts[k] for k in range(5)],'cap and retained moments agree',flush=True)
+    manifest=json.loads((HERE/'manifest.json').read_text())
+    fixed=[tuple(p) for p in manifest['pairs']]
+    assert len(fixed)==45 and fixed==sorted(set(fixed))
+    assert {path(p,7) for p in fixed}==set((HERE/'ledgers/size-7').glob('*.json'))
+    ledgers=args.ledgers or [path(p,7) for p in fixed]
+    totals=Counter()
+    overlap=0
+    prior={(0,i) for i in range(1,7)}|{(9,10)}
+    initial=Counter()
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(max_workers=2) as pool:
+        for pair,n,counts in pool.map(verify_pair,[(p,reference) for p in sorted(ledgers)]):
+            totals.update(counts)
+            overlap+=n if pair in prior else counts[1]
+            if pair in prior:initial.update(counts)
+            print(pair,n,[counts[k] for k in range(5)],'cap and retained moments agree',flush=True)
 
     if not args.ledgers:
-        assert [totals[k] for k in range(5)] == [0,204,413,3,10]
-        assert sum(totals.values()) == 630 and overlap == 276
-        print('630 certified, 276 already covered, 354 additional, total 38360.')
+        assert [initial[k] for k in range(5)]==[0,204,413,3,10]
+        assert [totals[k] for k in range(5)]==manifest['stages']==[0,1082,3002,14,24]
+        n=sum(totals.values())
+        assert n==manifest['masks']==4122
+        assert overlap==manifest['overlap_with_38383']==1508
+        assert n-overlap==manifest['additional_to_38383']==2614
+        ten=json.loads((RESEARCH/'thirteen-ten-cut-00-02/ledger.json').read_text())
+        assert all(r[0].bit_count()==10 for r in ten)
+        ten_additions=sum(r[2]==2 for r in ten)
+        previous=38006+354+ten_additions
+        assert ten_additions==23 and previous==38383
+        assert previous+n-overlap==manifest['total']==40997
+        print('4122 certified across 45 controls; 1508 overlap with 38383; 2614 additional; total 40997.')
 
 
 if __name__=='__main__':

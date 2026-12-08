@@ -67,6 +67,31 @@ def main():
         covered[size] += len(rows)-counts[1]-counts[0]
         open_on_pair += counts[0]
 
+    # The seven-vertex batch includes (9,10), whose full ledger is already counted.
+    fixed = ROOT/'thirteen-seven-all-controls'
+    manifest = json.loads((fixed/'manifest.json').read_text())
+    pairs = [tuple(pair) for pair in manifest['pairs']]
+    assert len(pairs) == len(set(pairs)) and (9,10) in pairs
+    for i,j in pairs:
+        rec = json.loads((fixed/'ledgers/size-7'/f'{i:02}-{j:02}.json').read_text())
+        rows = rec['rows']
+        assert rec['pair'] == [i,j] and rec['size'] == 7
+        masks = [r[0] for r in rows]
+        assert masks == sorted(set(masks)) and all(m.bit_count()==7 for m in masks)
+        counts = Counter(r[2] for r in rows)
+        assert set(counts) <= {1,2,3,4}
+        prefix = f'({i}, {j}) '
+        hits, all_masks = split_counts(next(line[len(prefix):] for line in lines if line.startswith(prefix)))
+        assert (counts[1],len(rows)) == (hits.get(7,0),all_masks[7])
+        if (i,j) != (9,10):
+            covered[7] += len(rows)-counts[1]
+    cuts = load_rows(ROOT/'thirteen-ten-cut-00-02/ledger.json',10)
+    hits, all_masks = split_counts(next(line[7:] for line in lines if line.startswith('(0, 2) ')))
+    stages = Counter(r[2] for r in cuts)
+    assert len(cuts)==all_masks[10]==24 and stages=={1:1,2:23} and hits[10]==1
+    covered[10] += stages[2]
+    assert sum(covered.values()) == manifest['total']
+
     print('Deletion (9,10):',sum(pair_total.values())-open_on_pair,'of',sum(pair_total.values()))
     print('By removal size:', [(k,covered[k],total[k]) for k in sorted(total)])
     print('Combined:',sum(covered.values()),'of',sum(total.values()))
