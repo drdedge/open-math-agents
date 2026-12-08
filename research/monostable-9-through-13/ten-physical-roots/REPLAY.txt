@@ -1,0 +1,10 @@
+112: physical exclusions [6, 9]; whole tree False; in 49 True
+142: physical exclusions [7]; whole tree False; in 49 True
+216: physical exclusions [6, 9]; whole tree False; in 49 True
+480: physical exclusions [6, 7, 8, 9]; whole tree True; in 49 False
+216: independent earlier lifts verified for both 6 and 9
+112: prior ranked leaves 70 by first label {6: 10, 7: 18, 8: 24, 9: 18}
+112: physical certificates cover 28 of 70 previously open ranked leaves; 42 remain
+142: prior ranked leaves 5 by first label {8: 3, 9: 2}
+431: exact feasible physical Gram relaxation at support 4, sources 0,1,2
+28 fixed normal controls excluded ({'affine': 11, 'foot': 17}); no extra tree exclusions

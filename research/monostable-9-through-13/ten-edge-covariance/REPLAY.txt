@@ -1,0 +1,16 @@
+Ten-face prism: three times outgoing axial second moment 542/3781 is less than stationary axial second moment 3620/11343
+ten-affine-controls 324 24 edges; true tensor verified, perturbed tensor rejected.
+ten-affine-controls 341 24 edges; true tensor verified, perturbed tensor rejected.
+ten-affine-controls 707 24 edges; true tensor verified, perturbed tensor rejected.
+ten-affine-controls 712 24 edges; true tensor verified, perturbed tensor rejected.
+ten-affine-controls 713 24 edges; true tensor verified, perturbed tensor rejected.
+ten-affine-controls 715 24 edges; true tensor verified, perturbed tensor rejected.
+ten-affine-controls 716 24 edges; true tensor verified, perturbed tensor rejected.
+ten-affine-controls 717 24 edges; true tensor verified, perturbed tensor rejected.
+ten-affine-controls 718 24 edges; true tensor verified, perturbed tensor rejected.
+ten-affine-seven 545 24 edges; true tensor verified, perturbed tensor rejected.
+ten-affine-seven 546 24 edges; true tensor verified, perturbed tensor rejected.
+ten-affine-seven 547 24 edges; true tensor verified, perturbed tensor rejected.
+ten-conditioned 545 24 edges; true tensor verified, perturbed tensor rejected.
+ten-conditioned 546 24 edges; true tensor verified, perturbed tensor rejected.
+ten-conditioned 547 24 edges; true tensor verified, perturbed tensor rejected.
