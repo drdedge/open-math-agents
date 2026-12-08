@@ -1,0 +1,2 @@
+roots 13 distinct leaves 1475 leaves lacking a strict term 0
+Euclidean strictly stable facets [8, 12]. Minimum two under all nonsingular affine images.

@@ -1,0 +1,3 @@
+Deletion (0,2): 24 ten-vertex chambers, 1 retained-hull and 23 direct/cap cone certificates.
+Independent retained and removed moments match for all 24. Cone nodes 669 from 81 initial cells.
+Uniform chamber and affine representative share mask 62138: [62138, 12, 2, 36, 12]
