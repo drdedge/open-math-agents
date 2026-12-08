@@ -1,10 +1,10 @@
 # Physical facet masses on the 49 remaining ten-face trees
 
-Run `python -IB replay.py` from this directory with standard Python 3. No solver is needed. The 49 parent arrays are copied from the research checkpoint. Numbering is the canonical numbering in ten-gram-supports/targets.json. REPLAY.txt records the result.
+Run `python -IB replay.py` from this directory with standard Python 3. No solver is needed. Ranked physical and edge constraints together leave eight of the earlier 70 bottom-four orders on tree 112. All 49 checkpoint trees still have unresolved orders. The 49 parent arrays are copied from the research checkpoint. Numbering is the canonical numbering in ten-gram-supports/targets.json. REPLAY.txt records the result.
 
 | Tree | Excluded negative root supports | Relation to earlier results |
 |---|---|---|
-| 112 | 6, 9 | The earlier ranked calculation leaves 70 bottom-four projection orders. These two exclusions close 10 and 18 of them respectively. The remaining 42 orders start at 7 or 8. |
+| 112 | 6, 9 | The earlier ranked calculation leaves 70 bottom-four projection orders. These two exclusions close 10 and 18 of them respectively. This leaves 42 before the ranked edge constraints below. |
 | 142 | 7 | The five previously unresolved four-label orders all begin with 8 or 9, so this exclusion overlaps the earlier ranked replay. |
 | 216 | 6, 9 | Independent earlier lifted certificates cover both supports. |
 
@@ -29,3 +29,9 @@ For tree 431, negative root support 4, an integer Gram matrix and rationally sca
 The 28 fixed normal fixtures all correspond to shapes in the 49. Seventeen contradictions use the two root rays, the planar projections of the divergence equations and the physical mass caps. They also rule out extensions of those fixed projected normals when the projection plane contains the root normal. Eleven more use affine dependence of the displayed normals, and apply to the full specified normal vectors. The files in ten-physical-mass/strict contain the input coordinates. No fixed-vector exclusion rules out other coordinates of the corresponding tree.
 
 The master replay also verifies the original ranked duals for 112 and 142, and the two earlier interval-lift duals for 216. All decisions in the counts therefore replay without a numerical search.
+
+## Ranked edge constraints on tree 112
+
+The earlier 42 residual orders are further reduced to 8. The 26 non-overlapping prefixes in prefixes.json cover 34 of them. The full replay checks each integral dual and reevaluates the earlier ranked and support certificates. Tree 142 still has five unresolved ranked orders.
+
+For a lower prefix S of axial projections xᵢ=a₀·aᵢ, let D equal the sum over i in S of (Hᵢ−3μₕᵢ)xᵢ−Hᵢxₕ, with normalized cone fractions H. The facetwise edge identity in derivations/edge-identity.md expresses D as the sum of nonnegative outward fluxes. Applying the identity to the complementary slack 4−sₕ gives the upper bound D≤−8Σᵢ∈S Hᵢxᵢ. The trace of the edge tensor also gives 3Σ μₕᵢXᵢᵢ≥Σ HᵢXᵢᵢ. Both families hold directly in the physical Gram blocks. The certificates impose the ranked projection comparisons and select the source labels specified in their filenames. Individual row contributions need not be essential to a certificate.

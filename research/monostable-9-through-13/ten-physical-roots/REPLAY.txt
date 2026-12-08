@@ -8,3 +8,30 @@
 142: prior ranked leaves 5 by first label {8: 3, 9: 2}
 431: exact feasible physical Gram relaxation at support 4, sources 0,1,2
 28 fixed normal controls excluded ({'affine': 11, 'foot': 17}); no extra tree exclusions
+Verified tree 112 prefix 76
+Verified tree 112 prefix 79
+Verified tree 112 prefix 7861
+Verified tree 112 prefix 7862
+Verified tree 112 prefix 7865
+Verified tree 112 prefix 7891
+Verified tree 112 prefix 7892
+Verified tree 112 prefix 7895
+Verified tree 112 prefix 8671
+Verified tree 112 prefix 8672
+Verified tree 112 prefix 8675
+Verified tree 112 prefix 8691
+Verified tree 112 prefix 8692
+Verified tree 112 prefix 8695
+Verified tree 112 prefix 8761
+Verified tree 112 prefix 8762
+Verified tree 112 prefix 8765
+Verified tree 112 prefix 8791
+Verified tree 112 prefix 8792
+Verified tree 112 prefix 8795
+Verified tree 112 prefix 8961
+Verified tree 112 prefix 8962
+Verified tree 112 prefix 8965
+Verified tree 112 prefix 8971
+Verified tree 112 prefix 8972
+Verified tree 112 prefix 8975
+Prior 42, now covered 34 remaining 8 ['7869', '7896', '8679', '8697', '8769', '8796', '8967', '8976']

@@ -50,3 +50,5 @@ duals=get(m/'control-duals.gz')
 for idx,(mode,dual) in duals.items():assert trees[int(idx)]in live and control_replay(int(idx),mode,dual)
 count=Counter(mode for mode,_ in duals.values());assert count=={'foot':17,'affine':11}
 print(f'{len(duals)} fixed normal controls excluded ({dict(count)}); no extra tree exclusions',flush=True)
+
+subprocess.run([sys.executable,"-IB",str(root/"replay_edge.py")],check=True)
