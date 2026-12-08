@@ -49,10 +49,15 @@ def main():
     assert stages == {0:2,1:5197,2:3660,3:8} and sum(stages.values()) == total[5]
     covered[5] = total[5]
 
-    # At size six the plane-cone ledger covers the whole pair, including its old hull hits.
-    six = load_rows(ROOT/'thirteen-six-cut-affine/six-cut-chambers.json',6)
-    assert len(six) == pair_total[6] and all(row[1] in (1,2) for row in six)
-    covered[6] += len(six)-pair_hull[6]
+    # Size-six stages are disjoint and include all masks in the earlier pilot.
+    six_stages = Counter()
+    for i,j in combinations(range(14),2):
+        rows = load_rows(ROOT/'thirteen-six-all-controls/ledgers'/f'{i:02}-{j:02}.json',6)
+        assert all(row[1] == 8 for row in rows)
+        six_stages.update(row[2] for row in rows)
+    assert six_stages == {1:3448,2:5563,3:15,4:10}
+    assert sum(six_stages.values()) == total[6]
+    covered[6] = total[6]
     open_on_pair = 0
     for size in range(7,11):
         rows = load_rows(ROOT/'thirteen-large-cuts-09-10'/f'size-{size}.json', size)
