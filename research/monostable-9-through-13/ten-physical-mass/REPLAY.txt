@@ -1,0 +1,12 @@
+all ten independent capped sources and tree rows verified 349
+349 all ten individual section-mass models feasible, shared pair [0, 1] excluded with gap 0.01024217350882051
+349 10 physical source(s), rational exclusion, normalized gap 0.02374314526566901
+all ten independent capped sources and tree rows verified 395
+395 1 physical source(s), rational exclusion, normalized gap 0.0013690458947230636
+395 10 physical source(s), rational exclusion, normalized gap 0.010508645595280988
+all ten independent capped sources and tree rows verified 431
+431 1 physical source(s), rational exclusion, normalized gap 3.730045912847111e-05
+431 10 physical source(s), rational exclusion, normalized gap 0.008089446506154835
+all ten independent capped sources and tree rows verified 432
+432 1 physical source(s), rational exclusion, normalized gap 0.0005544475651136432
+432 10 physical source(s), rational exclusion, normalized gap 0.003979222523147021

@@ -1,0 +1,9 @@
+# Exact limits of the capped polar Gram relaxation
+
+Run both checkers with stock Python. Each file records a canonical tree and integer vectors A_i. Every child satisfies the strict blocker inequality and the prescribed shortest-tree comparisons. In addition, for every h, the point −A_h/3 is in the relative interior of the weighted hull of the other nine vectors with barycentric weights at most 10/27.
+
+To verify this last assertion, fix a projection u and order the other nine projections f_k = u·A_k increasingly. The minimum of the capped simplex is (10f_1+10f_2+7f_3)/27. On any cone of constant projection order the gap between −f_h/3 and that minimum is linear. The cones are pointed because the vector differences span the ambient space. The extreme rays lie perpendicular to a single pair difference in two dimensions, and to two independent pair differences in three dimensions. The checkers test the strict gap on both signs of every candidate ray.
+
+The three-dimensional checker also verifies full affine dimension and that every A_i is exposed. It enumerates every plane through three noncollinear points supporting the hull and intersects the vertex sets of the supporting planes through each A_i. The intersection must consist of i alone. Strict capped inclusion implies the origin is interior to the full-dimensional hull, so its polar is a bounded body with all ten facets. Its designated interior point satisfies the strict blocker tree. These tests do not impose the uniform-density centroid equation.
+
+In the lifted capped Gram model all source blocks can therefore be realized as the scalar barycentric masses times the common Gram matrix. Exact interval subdivision, all-source projection orderings and rank-three/exposed-normal restrictions cannot exclude a tree with a three-dimensional witness. A stronger condition using the actual moments of the uniform body is needed for those trees.

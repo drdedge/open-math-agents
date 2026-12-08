@@ -1,0 +1,56 @@
+112 exactly obstructed individual sources [0, 3] other individual sources exactly feasible
+113 exactly obstructed individual sources [2, 3] other individual sources exactly feasible
+114 exactly obstructed individual sources [3] other individual sources exactly feasible
+216 exactly obstructed individual sources [] other individual sources exactly feasible
+217 exactly obstructed individual sources [2] other individual sources exactly feasible
+255 exactly obstructed individual sources [0, 2] other individual sources exactly feasible
+257 exactly obstructed individual sources [2] other individual sources exactly feasible
+272 exactly obstructed individual sources [0, 2] other individual sources exactly feasible
+278 exactly obstructed individual sources [] other individual sources exactly feasible
+279 exactly obstructed individual sources [] other individual sources exactly feasible
+283 exactly obstructed individual sources [] other individual sources exactly feasible
+285 exactly obstructed individual sources [] other individual sources exactly feasible
+324 exactly obstructed individual sources [0] other individual sources exactly feasible
+341 exactly obstructed individual sources [0] other individual sources exactly feasible
+347 exactly obstructed individual sources [] other individual sources exactly feasible
+349 exactly obstructed individual sources [3] other individual sources exactly feasible
+350 exactly obstructed individual sources [] other individual sources exactly feasible
+375 exactly obstructed individual sources [0] other individual sources exactly feasible
+395 exactly obstructed individual sources [0] other individual sources exactly feasible
+432 exactly obstructed individual sources [] other individual sources exactly feasible
+706 exactly obstructed individual sources [0, 2] other individual sources exactly feasible
+707 exactly obstructed individual sources [0, 2] other individual sources exactly feasible
+712 exactly obstructed individual sources [0, 2] other individual sources exactly feasible
+713 exactly obstructed individual sources [0] other individual sources exactly feasible
+715 exactly obstructed individual sources [0, 2] other individual sources exactly feasible
+716 exactly obstructed individual sources [0] other individual sources exactly feasible
+717 exactly obstructed individual sources [2] other individual sources exactly feasible
+718 exactly obstructed individual sources [2] other individual sources exactly feasible
+112 sources 0,1,2,3,4,5,6,7,8,9 Gram row pair 0 4 radius 1/2000 normalized exact gap 0.015120911734791857
+113 sources 0,1,2,3,4,5,6,7,8,9 Gram row pair 0 4 radius 1/1000 normalized exact gap 0.012480585521116316
+114 sources 0,1,2,3,4,5,6,7,8,9 Gram row pair 0 5 radius 1/500 normalized exact gap 0.007312257329408619
+216 sources 0,1,2,3,4,5,6,7,8,9 Gram row pair 0 4 radius 1/500 normalized exact gap 0.0024778132538568697
+217 sources 0,1,2,3,4,5,6,7,8,9 Gram row pair 0 4 radius 1/500 normalized exact gap 0.005086798807681763
+255 sources 0,1,2,3,4,5,6,7,8,9 Gram row pair 0 3 radius 1/1000 normalized exact gap 0.01099537208079821
+257 sources 0,1,2,3,4,5,6,7,8,9 Gram row pair 0 4 radius 1/1000 normalized exact gap 0.0008691384596985496
+272 sources 0,1,2,3,4,5,6,7,8,9 Gram row pair 0 3 radius 1/10000 normalized exact gap 0.01811635560318917
+278 sources 0,1,2,3,4,5,6,7,8,9 Gram row pair 0 3 radius 1/500 normalized exact gap 1.6013484245816474e-05
+279 sources 0,1,2,3,4,5,6,7,8,9 Gram row pair 0 3 radius 1/500 normalized exact gap 0.012732717235539832
+283 sources 0,1,2,3,4,5,6,7,8,9 Gram row pair 0 4 radius 1/1000 normalized exact gap 0.01636281670167064
+285 sources 0,1,2,3,4,5,6,7,8,9 Gram row pair 0 4 radius 1/500 normalized exact gap 0.012211745266202279
+324 sources 0,1,2,3,4,5,6,7,8,9 Gram row pair 0 6 radius 1/1000 normalized exact gap 0.0012473368276946844
+341 sources 0,1,2,3,4,5,6,7,8,9 Gram row pair 0 6 radius 1/1000 normalized exact gap 0.009148915772790454
+347 sources 0,1,2,3,4,5,6,7,8,9 Gram row pair 0 5 radius 1/500 normalized exact gap 0.006493327084073341
+349 sources 0,1,2,3,4,5,6,7,8,9 Gram row pair 0 4 radius 1/2000 normalized exact gap 0.0035946739386551927
+350 sources 0,1,2,3,4,5,6,7,8,9 Gram row pair 0 5 radius 1/500 normalized exact gap 0.007151701192690467
+375 sources 0,1,2,3,4,5,6,7,8,9 Gram row pair 0 6 radius 1/500 normalized exact gap 0.004034386411317111
+395 sources 0,1,2,3,4,5,6,7,8,9 Gram row pair 0 6 radius 1/1000 normalized exact gap 0.0033561035240536607
+432 sources 0,1,2,3,4,5,6,7,8,9 Gram row pair 0 3 radius 1/1000 normalized exact gap 0.0024492417482756723
+706 sources 0,1,2,3,4,5,6,7,8,9 Gram row pair 0 2 radius 1/5000 normalized exact gap 0.01015045220359056
+707 sources 0,1,2,3,4,5,6,7,8,9 Gram row pair 0 2 radius 1/1000 normalized exact gap 0.011582502475008378
+712 sources 0,1,2,3,4,5,6,7,8,9 Gram row pair 0 2 radius 1/20000 normalized exact gap 0.024440856832887485
+713 sources 0,1,2,3,4,5,6,7,8,9 Gram row pair 0 2 radius 1/500 normalized exact gap 0.013964826462159784
+715 sources 0,1,2,3,4,5,6,7,8,9 Gram row pair 0 2 radius 1/500 normalized exact gap 0.00492783048981047
+716 sources 0,1,2,3,4,5,6,7,8,9 Gram row pair 0 2 radius 1/1000 normalized exact gap 0.008998212617725258
+717 sources 0,1,2,3,4,5,6,7,8,9 Gram row pair 0 2 radius 1/500 normalized exact gap 0.0029582765902308643
+718 sources 0,1,2,3,4,5,6,7,8,9 Gram row pair 0 3 radius 1/500 normalized exact gap 0.003999785539478497

@@ -72,6 +72,7 @@ def main():
         return canonical(0)
 
     single_root_seeds = set()
+    capped_seeds = set()
     for n, folder in folders.items():
         rooted = set(trees(n))
         model = ten_centroid.model_for_face_count(n)
@@ -79,6 +80,7 @@ def main():
             tree = tree_from_parents(model.replay(certificate))
             assert tree in rooted
             proved[n].add(tree)
+            capped_seeds.add(tree)
             if certificate.name.endswith("--1-0.json.gz"):
                 single_root_seeds.add(tree)
         print(f'{n} faces: {len(proved[n])} / {len(rooted)} after capped centroid certificates.', flush=True)
@@ -98,10 +100,23 @@ def main():
             tree = tree_from_parents(parents)
             assert tree in trees(n)
             single_root_seeds.add(tree)
-    closed = root_leaf_reduction.close(single_root_seeds, {n: trees(n) for n in range(8,14)})
+    candidates = {n: trees(n) for n in range(1, 14)}
+    spec = importlib.util.spec_from_file_location('edge_nine', ROOT / 'edge-only-nine/check.py')
+    edge_nine = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(edge_nine)
+    catalog = edge_nine.catalog()
+    edge_seeds = {tree_from_parents(catalog[i]) for i in edge_nine.verify_all()}
+    assert edge_seeds <= set(trees(9))
+    for n in range(4, 14):
+        edge_seeds.update(t for t in trees(n) if angular(t, tilt))
+    edge_closed = root_leaf_reduction.close(edge_seeds, candidates, projection, edge_only=True)
     for n in folders:
-        proved[n].update(set(trees(n)) & closed)
-        print(f'{n} faces: {len(proved[n])} / {len(trees(n))} after reduction of repeated leaves.', flush=True)
+        print(f'{n} faces: {len(edge_closed.intersection(trees(n)))} trees excluded using parent edges and a root column.', flush=True)
+    closed = root_leaf_reduction.close(single_root_seeds | edge_closed, candidates, projection)
+    with_zero_leaves = root_leaf_reduction.zero_leaf_closure(capped_seeds | closed)
+    for n in folders:
+        proved[n].update(set(trees(n)) & with_zero_leaves)
+        print(f'{n} faces: {len(proved[n])} / {len(trees(n))} after root leaf and support reductions.', flush=True)
 
     # These exclusions only use weak path comparisons and capped first moments.
     # Copying a normal introduces one new possible coefficient, set to zero.
@@ -124,5 +139,30 @@ def main():
         assert tree in trees(10)
         proved[10].add(tree)
     print(f'10 faces: {len(proved[10])} / {len(trees(10))} after support-conditioned certificates.', flush=True)
+
+    # A weak strict normal witness for all sources cannot be among our
+    # exclusions. Cross-check identities using parent arrays, not shape indices.
+    for f in (ROOT / 'ten-gram-supports/planar-data').glob('*.json'):
+        parents, _ = json.loads(f.read_bytes())
+        assert tree_from_parents(parents) not in proved[10], f.name
+    witness_ids = subprocess.check_output([sys.executable, '-I', '-B',
+        str(ROOT / 'eleven-source-witnesses/full_sources.py')], text=True)
+    feasible_eleven = ast.literal_eval(witness_ids.split(':', 1)[1].strip().split(' ', 1)[1])
+    table = json.loads((ROOT / 'eleven-source-witnesses/targets.json').read_text())
+    assert all(tree_from_parents(table[str(i)]) not in proved[11] for i in feasible_eleven)
+    print(f'Cross-checked {len(feasible_eleven)} simultaneous eleven-source witnesses.', flush=True)
+
+    if '--save-ten' in sys.argv:
+        def parents(tree):
+            row = []
+            def visit(t, parent):
+                for child in t:
+                    row.append(parent)
+                    visit(child, len(row))
+            visit(tree, 0)
+            assert tree_from_parents(row) == tree
+            return row
+        remaining = [parents(t) for t in trees(10) if t not in proved[10]]
+        (ROOT / 'remaining-ten.json').write_text(json.dumps(remaining, separators=(',', ':')) + '\n')
 
 if __name__=='__main__':main()
