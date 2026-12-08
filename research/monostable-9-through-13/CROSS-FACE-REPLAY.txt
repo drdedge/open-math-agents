@@ -1131,3 +1131,9 @@ whole-tree survivors after quadratic and mixed tests: 46
 717 ten basis products verified on every facet and coordinate
 718 ten basis products verified on every facet and coordinate
 10 faces: 673 / 719 after additional physical tree certificates.
+whole-tree exclusion 1232: [0, 1, 1, 1, 4, 5, 6, 6, 8, 9]
+Sources 0, 1, 2, 4, 5; positive-definite integer blocks: 102
+Conditional exclusion 517, minimizing label 7 positive-definite integer blocks 42
+Conditional exclusion 517, minimizing label 10 positive-definite integer blocks 42
+Remaining possible minimizing labels for 517: 8, 9.
+11 faces: 1547 / 1842 after angular source certificates.

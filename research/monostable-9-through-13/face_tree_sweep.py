@@ -26,6 +26,27 @@ def angular(tree,tilt):
         return True
     return max(depths)==5 and depths.count(4)==depths.count(5)==1 and 3*tilt<1
 
+def verify_eleven_extension(excluded):
+    import subprocess
+
+    receipt = subprocess.check_output([sys.executable, '-I', '-B',
+        str(ROOT / 'eleven-angular-sources/replay.py')], text=True)
+    rows = [line for line in receipt.splitlines() if line.startswith('whole-tree exclusion ')]
+    assert len(rows) == 1
+    index, labels = rows[0].removeprefix('whole-tree exclusion ').split(': ', 1)
+    canonical = trees(11)[int(index)]
+    parents = []
+    def visit(node, parent):
+        for child in node:
+            parents.append(parent)
+            visit(child, len(parents))
+    visit(canonical, 0)
+    assert int(index) == 1232 and ast.literal_eval(labels) == parents
+    assert len(excluded) == 1546 and canonical not in excluded
+    excluded.add(canonical)
+    print(receipt, end='', flush=True)
+    print(f'11 faces: {len(excluded)} / {len(trees(11))} after angular source certificates.', flush=True)
+
 def main():
     if not __debug__:raise RuntimeError('Use Python with assertions enabled.')
     os.chdir(ROOT/'eleven-face')
@@ -206,6 +227,8 @@ def main():
     print(f'10 faces: {len(proved[10])} / {len(trees(10))} after additional physical tree certificates.', flush=True)
 
     assert len(proved[10]) == 673 and len(trees(10)) - len(proved[10]) == 46
+
+    verify_eleven_extension(proved[11])
 
     if '--save-ten' in sys.argv:
         def parents(tree):
