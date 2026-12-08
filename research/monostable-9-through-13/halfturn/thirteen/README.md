@@ -12,4 +12,6 @@ The capped centroid representation requires two depth-four orbits or a height of
 
 Among the other six trees, 1122, 7642 and 7699 each consist of a path of length five plus one extra orbit of depth at most three. A lowest component at depth five in any of these would violate the section comparison even after accounting for the extra strip. This excludes those three shapes completely. The argument permits arbitrary relative horizontal directions and includes any number of shallow extra orbits. [Proof](../upper-band/README.md) · [Shallow-orbit replay](../upper-band/REPLAY.txt)
 
+For the six-link path, direct integration over the allowed support planes also proves d<48191/100000 for the magnitude d of its most negative axial component. [Endpoint exclusion](endpoint/README.md)
+
 From this directory run `python -IB depth_four.py` and `python -IB ../upper-band/replay.py`. The three remaining shapes are necessary candidates. Feasibility at the physical volume centroid remains open.
