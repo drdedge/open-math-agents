@@ -1,0 +1,7 @@
+# Four-vertex cutting-plane interval certificates
+
+Run `python -IB replay.py` to enumerate the 91 controls, recompute the sandwich classifications, and compare every depth-12 result against `depth12.json`. Each row gives the original deleted plane pair, the four-vertex mask, the proof flag and the evaluated box count. The replay uses an in-memory database and exact integer or rational arithmetic.
+
+For each mask, cone from one removed vertex over all cap faces not incident to it to triangulate the removed piece. The signed volume of each tetrahedron is affine in each independently moving tip. Corner determinants bound its possible absolute volume. The bounds on a linear functional of the removed first moment follow by averaging that functional at the four vertices and multiplying by the enclosed volume. The code subtracts these bounds from the exact original moments and checks strict side clearances for original facet projections, including the cut line in each affected face. Cell boundaries are included. For a retained-vertex contact the triangulation and moment formulas extend by continuity from parallel cuts, subject to a thirteen-facet result. A successful test proves at least two strict stable facets in the entire physical four-vertex family. A failed test leaves the family undecided.
+
+The first sandwich miss of each control also has its cap volume and all three first moments checked against a separate direct integration of the retained solid at the census plane.
