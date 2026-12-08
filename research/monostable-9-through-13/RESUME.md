@@ -14,6 +14,8 @@ At twelve faces, 182 exact common-mass witnesses include every remaining tree of
 
 For the upper endpoint, exact volume-centroid integration ruled out monostability for every invertible affine image of nine ten-face controls and every independent pair of support-plane translations from the three bistable thirteen-face Reshetov deletions. The latter calculation covers all 234 plane pairs, 5,212 chambers and 10,415 parameter triangles. A different rational thirteen-face control from seed 341 still has two stable facets. [Affine proof](ten-affine-controls/README.md) · [Two-plane proof](thirteen-two-offset/README.md) · [Thirteen-face control](thirteen-polar-seeds/bistable.json)
 
+An independent affine certificate now covers neighborhoods of the three bistable thirteen-face Reshetov deletions (original labels 1, 9 and 10). In each neighborhood every nondegenerate affine image has at least two stable facets and the untransformed metric attains two. For the separate 7.20–7.21 ppm facet-removal control, both stable facets persist throughout an explicitly larger box in its original Euclidean metric. [Affine neighborhoods of deletions](thirteen-affine-neighborhoods/README.md) · [Thirty-nine independent perturbations](thirteen-facet-collapse/README.md)
+
 Run these commands from this directory with ordinary Python 3 and assertions enabled.
 
 | Faces | Exact replay | What the computation covers |
