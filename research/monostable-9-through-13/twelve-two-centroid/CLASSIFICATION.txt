@@ -1,3 +1,4 @@
+verified 109 -1 05 45 positive definite blocks
 verified 111 -1 05 45 positive definite blocks
 verified 1167 -1 02 45 positive definite blocks
 verified 1206 -1 02 45 positive definite blocks
@@ -62,6 +63,9 @@ verified 254 -1 04 45 positive definite blocks
 verified 271 -1 04 45 positive definite blocks
 verified 275 -1 04 45 positive definite blocks
 verified 277 -1 04 45 positive definite blocks
+verified 3192 -1 04 45 positive definite blocks
+verified 3401 -1 03 45 positive definite blocks
+verified 3414 -1 03 45 positive definite blocks
 verified 3978 -1 0_1 45 positive definite blocks
 verified 477 -1 03 45 positive definite blocks
 verified 516 -1 03 45 positive definite blocks
@@ -86,3 +90,4 @@ verified 1712 -1 0_2 91 positive definite blocks
 verified 3978 -1 0_1 91 positive definite blocks
 Disjoint additional dual exclusions by height: Counter({5: 84})
 Full common cone-mass witnesses by target height: Counter({5: 130, 4: 36})
+Additional taller two-source exclusions: [109, 3192, 3401, 3414]
