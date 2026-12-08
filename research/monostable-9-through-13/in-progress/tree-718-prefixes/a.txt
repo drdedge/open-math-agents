@@ -1,0 +1,15 @@
+start 70
+PrimalInfeasible 5.93 finish 70 True
+start 71
+PrimalInfeasible 4.88 finish 71 True
+start 72
+PrimalInfeasible 10.09 finish 72 True
+start 73
+PrimalInfeasible 11.02 finish 73 True
+start 74
+Solved 10.58 finish 74 False
+start 75
+AlmostSolved 9.58 finish 75 False
+start 76
+Solved 6.28 finish 76 False
+start 78

@@ -1,0 +1,6 @@
+start 718,7,6 5005 26458 265
+AlmostSolved 70.7 finish 718,7,6 no exact exclusion
+start 718,6,6 5005 27151 272
+AlmostSolved 56.14 finish 718,6,6 no exact exclusion
+start 718,5,6 5005 26458 265
+AlmostSolved 54.28 finish 718,5,6 no exact exclusion

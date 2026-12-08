@@ -1,0 +1,1 @@
+(0, 2) 76 [0, 23, 53, 0, 0] cap and retained volumes and moments verified

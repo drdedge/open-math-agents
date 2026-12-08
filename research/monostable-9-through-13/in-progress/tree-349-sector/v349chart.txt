@@ -1,0 +1,8 @@
+AlmostSolved 14.23 7689254310 616 665 False
+Solved 6.32 7689254310 665 715 False
+AlmostSolved 9.1 7689254310 715 765 False
+NumericalError 10.0 7689254310 765 821 True
+AlmostSolved 6.19 7689514230 616 665 False
+AlmostSolved 5.59 7689514230 665 715 False
+AlmostSolved 5.25 7689514230 715 765 False
+AlmostSolved 4.44 7689514230 765 821 False

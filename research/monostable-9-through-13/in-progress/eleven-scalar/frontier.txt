@@ -1,0 +1,5 @@
+10 faces with exact scalar capped witnesses 45
+11 faces with exact scalar capped witnesses 257
+12 faces with exact scalar capped witnesses 1129
+13 faces with exact scalar capped witnesses 4307
+missing11 [1265, 1447, 1464, 1470, 1498, 1602, 1603, 1641, 1642, 1661, 1663, 1666, 1696, 1697, 1698, 1745, 1746, 1761, 1765, 1767, 1770, 1783, 1793, 1804, 1806, 1816, 1820, 1821]

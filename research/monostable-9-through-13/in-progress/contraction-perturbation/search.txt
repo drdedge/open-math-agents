@@ -1,0 +1,14 @@
+gaps [-2.78859913e-09  4.91565886e-01  4.60619187e-02  2.69028127e+00
+  2.26194306e-01  7.46026591e-01 -3.17808951e-03  1.07006626e-10
+  1.68764944e-05  6.00938066e-01  3.92303199e+00  2.06399370e+00
+  1.65924263e+00] blockers [7 7 7 6 6 6 8 0 6 8 7 0 6] face areas [0.10522681 0.02542537 0.02796065 0.04158043 0.01348665 0.04716777
+ 0.04459353 0.21160945 0.06146232 0.11662951 0.05024609 0.15266537
+ 0.10194605]
+Traceback (most recent call last):
+  File "/workspace/scratch/lts-physics/contraction-affine-orbits/local-facet/deformation.py", line 125, in <module>
+    if __name__=='__main__':search()
+                            ^^^^^^^^
+  File "/workspace/scratch/lts-physics/contraction-affine-orbits/local-facet/deformation.py", line 106, in search
+    sig=np.maximum(sig,sig[0]*[0,0,[.001,.01,.05,.15][k%4]])
+                       ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+TypeError: can't multiply sequence by non-int of type 'numpy.float64'

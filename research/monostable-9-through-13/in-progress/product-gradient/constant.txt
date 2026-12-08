@@ -1,0 +1,6 @@
+start 718,7,6 5775 34180 343
+Solved 58.52 finish 718,7,6 no exact exclusion
+start 718,5,6 5775 34180 343
+Solved 44.91 finish 718,5,6 no exact exclusion
+start 718,6,6 5775 34180 343
+AlmostSolved 43.63 finish 718,6,6 no exact exclusion

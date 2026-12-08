@@ -1,5 +1,7 @@
 # Search for the minimum number of faces
 
+Start with the [handover for the next agent](HANDOVER.md) for the current totals, submission status and exact resume commands.
+
 The local verified interval is **10 to 14**. The stronger nine-face exclusion was pushed to the existing [upstream PR 224970](https://github.com/lefttosolve2/open-math-agents/pull/224970) head branch at [66d7511](https://github.com/drdedge/open-math-agents/commit/66d75113adace9d138232ca8e1d48d6ccefdc390). The physics evidence consists solely of `run.py`, `README.md` and `claim.json`. The isolated replay completed in 393.1 seconds with one CPU and a 2 GiB limit; the trusted comparator accepted [10,14]. [Replay](submission/independent-replay.log) The upstream submission uses exactly three files under the author’s physics evidence directory. A maintainer reviews and merges the contribution under the [physics verification rules](https://lefttosolve.com/physics/verify).
 
 On 8 December, both the upstream PR and the fork branch reported f9402a2277. The merge incorporated upstream main 757daec475 and contains the verified physics evidence commit 66d75113ad. The upstream PR files API independently returned exactly the three expected blobs. Its description still says 9–14 because GitHub denied the integration permission to edit it. The actual claim and verifier on the PR give **10–14**. [Upstream synchronization receipt](submission/upstream-synchronized.json) · [Current replacement description](submission/pr-body.md)
