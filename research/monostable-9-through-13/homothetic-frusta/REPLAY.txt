@@ -1,0 +1,4 @@
+Polynomial strictly positive on [0,1]: 6 dyadic intervals, greatest depth 5
+Twenty-sided caps with scale ratio at least 2/5 satisfy the cosine obstruction.
+12 facets, both caps unstable, strictly stable lateral labels [2, 7]
+13 facets, both caps unstable, strictly stable lateral labels [2, 7]

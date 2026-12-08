@@ -1,0 +1,2 @@
+cap ratio 0, 21 facets, unique stable facet 10, minimum absolute slack 95551/312500000
+cap ratio 1/100, 22 facets, unique stable facet 10, minimum absolute slack 95551/312500000
