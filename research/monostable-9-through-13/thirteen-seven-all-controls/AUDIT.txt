@@ -1,0 +1,8 @@
+(0, 1) 96 [0, 42, 50, 0, 4] cap and retained moments agree
+(0, 2) 95 [0, 37, 56, 0, 2] cap and retained moments agree
+(0, 3) 96 [0, 31, 60, 1, 4] cap and retained moments agree
+(0, 4) 68 [0, 17, 51, 0, 0] cap and retained moments agree
+(0, 5) 88 [0, 19, 69, 0, 0] cap and retained moments agree
+(0, 6) 89 [0, 32, 57, 0, 0] cap and retained moments agree
+(9, 10) 98 [0, 26, 70, 2, 0] cap and retained moments agree
+630 certified, 276 already covered, 354 additional, total 38360.
