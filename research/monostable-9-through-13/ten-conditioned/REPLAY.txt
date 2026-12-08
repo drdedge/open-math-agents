@@ -1,0 +1,10 @@
+545-7 verified 181 strict blocks, minimum normalized interval slack 0.000104941894
+546-7 verified 181 strict blocks, minimum normalized interval slack 0.00054848784
+547-7 verified 181 strict blocks, minimum normalized interval slack 0.000482753339
+575-7 verified 181 strict blocks, minimum normalized interval slack 2.8665945e-05
+651-6 verified 181 strict blocks, minimum normalized interval slack 0.000197355466
+690-6 verified 181 strict blocks, minimum normalized interval slack 0.000203356214
+714-5 verified 181 strict blocks, minimum normalized interval slack 0.000492257116
+545 verified three-dimensional exposed control, strict cap 37/100, exact threshold 241020510628369853917476/652450792589190652659455
+546 verified three-dimensional exposed control, strict cap 319/1000, exact threshold 7374524590344720624146719/23125977807612411394903561
+547 verified three-dimensional exposed control, strict cap 153/500, exact threshold 21676979205525621916350067/71060638771733315500523709

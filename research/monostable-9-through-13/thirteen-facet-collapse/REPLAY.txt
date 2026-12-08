@@ -1,0 +1,1 @@
+{'root': 10, 'faces14': 14, 'faces13': 13, 'stable13': [2, 9], 'cap_fraction_bin': 720, 'support_excess_bin': 1297517, 'min_margin14_bin': 127, 'bin_width': '1e-8', 'retained_stable_on_centroid_segment': [2, 9], 'parent_stable_on_centroid_segment': [10]}

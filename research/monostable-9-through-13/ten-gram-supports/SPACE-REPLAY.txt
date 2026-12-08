@@ -1,5 +1,8 @@
 324 rank three, all exposed, capped sources verified
 341 rank three, all exposed, capped sources verified
+545 rank three, all exposed, capped sources verified
+546 rank three, all exposed, capped sources verified
+547 rank three, all exposed, capped sources verified
 707 rank three, all exposed, capped sources verified
 712 rank three, all exposed, capped sources verified
 713 rank three, all exposed, capped sources verified

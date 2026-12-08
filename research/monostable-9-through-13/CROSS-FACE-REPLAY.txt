@@ -68,6 +68,7 @@ verified 1233 -1 04 41 positive definite blocks
 verified 1254 -1 0 21 positive definite blocks
 verified 1260 -1 05 41 positive definite blocks
 verified 1263 -1 05 41 positive definite blocks
+verified 1264 -1 01 41 positive definite blocks
 verified 1274 -1 0 21 positive definite blocks
 verified 1293 -1 0 21 positive definite blocks
 verified 1312 -1 03 41 positive definite blocks
@@ -97,16 +98,25 @@ verified 1419 -1 0 21 positive definite blocks
 verified 1436 -1 0 21 positive definite blocks
 verified 1442 -1 04 41 positive definite blocks
 verified 1445 -1 04 41 positive definite blocks
+verified 1446 -1 01 41 positive definite blocks
 verified 1452 -1 04 41 positive definite blocks
 verified 1459 -1 04 41 positive definite blocks
 verified 1462 -1 04 41 positive definite blocks
+verified 1463 -1 01 41 positive definite blocks
 verified 1466 -1 04 41 positive definite blocks
 verified 1468 -1 04 41 positive definite blocks
+verified 1469 -1 01 41 positive definite blocks
+verified 1471 -1 01 41 positive definite blocks
 verified 1487 -1 0 21 positive definite blocks
 verified 1493 -1 05 41 positive definite blocks
+verified 1496 -1 01 41 positive definite blocks
+verified 1497 -1 01 41 positive definite blocks
+verified 1514 -1 01 41 positive definite blocks
+verified 1517 -1 01 41 positive definite blocks
 verified 1528 -1 0 21 positive definite blocks
 verified 1544 -1 0 21 positive definite blocks
 verified 1545 -1 0 21 positive definite blocks
+verified 1546 -1 01 41 positive definite blocks
 verified 1550 -1 0 21 positive definite blocks
 verified 1551 -1 0 21 positive definite blocks
 verified 1553 -1 0 21 positive definite blocks
@@ -135,6 +145,7 @@ verified 1715 -1 02 41 positive definite blocks
 verified 1720 -1 02 41 positive definite blocks
 verified 1723 -1 02 41 positive definite blocks
 verified 1725 -1 02 41 positive definite blocks
+verified 1726 -1 01 41 positive definite blocks
 verified 1754 -1 02 41 positive definite blocks
 verified 1791 -1 02 41 positive definite blocks
 verified 189 -1 0 21 positive definite blocks
@@ -190,11 +201,16 @@ verified 499 -1 0 21 positive definite blocks
 verified 507 -1 0 21 positive definite blocks
 verified 508 -1 0 21 positive definite blocks
 verified 513 -1 0 21 positive definite blocks
+verified 514 -1 02 41 positive definite blocks
 verified 515 -1 0 21 positive definite blocks
+verified 515 -1 012 61 positive definite blocks
 verified 516 -1 02 41 positive definite blocks
 verified 523 -1 0 21 positive definite blocks
+verified 524 -1 012 61 positive definite blocks
+verified 524 -1 02 41 positive definite blocks
 verified 527 -1 0 21 positive definite blocks
 verified 530 -1 0 21 positive definite blocks
+verified 531 -1 02 41 positive definite blocks
 verified 532 -1 0 21 positive definite blocks
 verified 533 -1 02 41 positive definite blocks
 verified 537 -1 02 41 positive definite blocks
@@ -202,6 +218,7 @@ verified 539 -1 02 41 positive definite blocks
 verified 563 -1 0 21 positive definite blocks
 verified 564 -1 0 21 positive definite blocks
 verified 569 -1 0 21 positive definite blocks
+verified 570 -1 02 41 positive definite blocks
 verified 571 -1 0 21 positive definite blocks
 verified 572 -1 02 41 positive definite blocks
 verified 583 -1 0 21 positive definite blocks
@@ -215,22 +232,28 @@ verified 603 -1 0 21 positive definite blocks
 verified 611 -1 0 21 positive definite blocks
 verified 612 -1 0 21 positive definite blocks
 verified 617 -1 0 21 positive definite blocks
+verified 618 -1 02 41 positive definite blocks
 verified 619 -1 0 21 positive definite blocks
 verified 620 -1 02 41 positive definite blocks
 verified 627 -1 0 21 positive definite blocks
+verified 628 -1 02 41 positive definite blocks
 verified 631 -1 0 21 positive definite blocks
 verified 634 -1 0 21 positive definite blocks
+verified 635 -1 02 41 positive definite blocks
 verified 636 -1 0 21 positive definite blocks
 verified 637 -1 02 41 positive definite blocks
 verified 641 -1 02 41 positive definite blocks
 verified 643 -1 02 41 positive definite blocks
 verified 656 -1 0 21 positive definite blocks
+verified 657 -1 02 41 positive definite blocks
 verified 658 -1 0 21 positive definite blocks
 verified 659 -1 02 41 positive definite blocks
 verified 665 -1 0 21 positive definite blocks
+verified 666 -1 02 41 positive definite blocks
 verified 668 -1 0 21 positive definite blocks
 verified 669 -1 02 41 positive definite blocks
 verified 673 -1 0 21 positive definite blocks
+verified 674 -1 02 41 positive definite blocks
 verified 675 -1 0 21 positive definite blocks
 verified 676 -1 02 41 positive definite blocks
 verified 680 -1 02 41 positive definite blocks
@@ -279,7 +302,7 @@ verified 967 -1 0 21 positive definite blocks
 verified 984 -1 0 21 positive definite blocks
 verified 988 -1 0 21 positive definite blocks
 verified 990 -1 0 21 positive definite blocks
-11 faces: 1492 / 1842 after capped centroid certificates.
+11 faces: 1513 / 1842 after capped centroid certificates.
 verified 1015 -1 0 23 positive definite blocks
 verified 1016 -1 0 23 positive definite blocks
 verified 102 -1 0 23 positive definite blocks
@@ -535,6 +558,7 @@ verified 268 -1 0 23 positive definite blocks
 verified 2682 -1 0 23 positive definite blocks
 verified 2686 -1 0 23 positive definite blocks
 verified 2688 -1 0 23 positive definite blocks
+verified 269 -1 04 45 positive definite blocks
 verified 270 -1 0 23 positive definite blocks
 verified 2761 -1 0 23 positive definite blocks
 verified 2762 -1 0 23 positive definite blocks
@@ -546,6 +570,7 @@ verified 2982 -1 0 23 positive definite blocks
 verified 3055 -1 0 23 positive definite blocks
 verified 3075 -1 0 23 positive definite blocks
 verified 3094 -1 0 23 positive definite blocks
+verified 3152 -1 04 45 positive definite blocks
 verified 322 -1 0 23 positive definite blocks
 verified 3220 -1 0 23 positive definite blocks
 verified 323 -1 0 23 positive definite blocks
@@ -620,6 +645,7 @@ verified 515 -1 0 23 positive definite blocks
 verified 523 -1 0 23 positive definite blocks
 verified 527 -1 0 23 positive definite blocks
 verified 530 -1 0 23 positive definite blocks
+verified 531 -1 03 45 positive definite blocks
 verified 532 -1 0 23 positive definite blocks
 verified 563 -1 0 23 positive definite blocks
 verified 564 -1 0 23 positive definite blocks
@@ -640,12 +666,14 @@ verified 619 -1 0 23 positive definite blocks
 verified 627 -1 0 23 positive definite blocks
 verified 631 -1 0 23 positive definite blocks
 verified 634 -1 0 23 positive definite blocks
+verified 635 -1 03 45 positive definite blocks
 verified 636 -1 0 23 positive definite blocks
 verified 656 -1 0 23 positive definite blocks
 verified 658 -1 0 23 positive definite blocks
 verified 665 -1 0 23 positive definite blocks
 verified 668 -1 0 23 positive definite blocks
 verified 673 -1 0 23 positive definite blocks
+verified 674 -1 03 45 positive definite blocks
 verified 675 -1 0 23 positive definite blocks
 verified 744 -1 0 23 positive definite blocks
 verified 745 -1 0 23 positive definite blocks
@@ -687,7 +715,7 @@ verified 967 -1 0 23 positive definite blocks
 verified 984 -1 0 23 positive definite blocks
 verified 988 -1 0 23 positive definite blocks
 verified 990 -1 0 23 positive definite blocks
-12 faces: 3054 / 4766 after capped centroid certificates.
+12 faces: 3059 / 4766 after capped centroid certificates.
 verified 102 -1 0 25 positive definite blocks
 verified 103 -1 0 25 positive definite blocks
 verified 108 -1 0 25 positive definite blocks
@@ -824,15 +852,15 @@ verified 691 -1 03 45 positive definite blocks
 verified 692 -1 03 45 positive definite blocks
 verified 696 -1 03 45 positive definite blocks
 verified 699 -1 03 45 positive definite blocks
-12 faces: 3138 / 4766 after two-source exclusions.
-10 faces: 649 / 719 after root leaf and support reductions.
-11 faces: 1492 / 1842 after root leaf and support reductions.
-12 faces: 3138 / 4766 after root leaf and support reductions.
+12 faces: 3143 / 4766 after two-source exclusions.
+10 faces: 651 / 719 after root leaf and support reductions.
+11 faces: 1513 / 1842 after root leaf and support reductions.
+12 faces: 3143 / 4766 after root leaf and support reductions.
 13 faces: 5734 / 12486 after root leaf and support reductions.
-12 faces: 3138 / 4766 after capped centroid padding.
-11 faces: 1492 / 1842 after capped centroid padding.
-10 faces: 649 / 719 after capped centroid padding.
-10 faces: 665 / 719 after support-conditioned certificates.
+12 faces: 3143 / 4766 after capped centroid padding.
+11 faces: 1513 / 1842 after capped centroid padding.
+10 faces: 651 / 719 after capped centroid padding.
+10 faces: 666 / 719 after support-conditioned certificates.
 verified 480 -1 0123456789 181 positive definite blocks
 verified 519 -1 0123456789 181 positive definite blocks
 verified 536 -1 0123456789 181 positive definite blocks
