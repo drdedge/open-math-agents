@@ -1,2 +1,3 @@
+481000..481500: 328 angular leaves, 724060 slope nodes, 364490 strict slope leaves
 481500..481750: 42 angular leaves, 50752 slope nodes, 25691 strict slope leaves
 481750..481913: 10 angular leaves, 13616 slope nodes, 6883 strict slope leaves

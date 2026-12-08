@@ -61,4 +61,3 @@ def primitive(row):
     nums=[int(x*den) for x in row]
     g=reduce(math.gcd,nums,0)
     return [n//g for n in nums] if g else nums
-

@@ -84,7 +84,7 @@ def inclination_rows(index, bounds, lower_depth, upper_depth, energy_limit):
     return a,b,prefix,suffix,cosine,sine_low,sine_high
 
 
-def radii(lower_depth, upper_depth, bounds):
+def radii(lower_depth, upper_depth, bounds, need_widths=True):
     _,cosine_high = cosine_table()
     delta = MAX_DEPTH*SCALE/lower_depth-1
     cotangent = trig(Fraction(180,7))[1]/trig(90-Fraction(180,7))[0]
@@ -100,6 +100,8 @@ def radii(lower_depth, upper_depth, bounds):
     ref_a,ref_b,_,_,_,ref_sine,_ = rows[2]
     assert min(ref_sine)>0
     angles = [(int(min(row[0])),int(max(row[1]))) for row in rows]
+    if not need_widths:
+        return None,angles
     positive,negative = [],[]
     k = np.arange(HEIGHTS)[:,None]
     for i,(a,b,prefix,suffix,cosine,sine_low,sine_high) in enumerate(rows,1):
