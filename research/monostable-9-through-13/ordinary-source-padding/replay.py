@@ -58,6 +58,8 @@ def main():
         raise RuntimeError("Enable assertions.")
     ten = seeds(10, "ten-all-source", "verify_hierarchy.py", "v['block'] | v['planar']")
     eleven = seeds(11, "eleven-source-witnesses", "full_sources.py", "v['check']()")
+    additional_ids = verified_ids("eleven-all-source-completion", "replay.py", "v['verify_all']()")
+    lifted_eleven = {trees(11)[i] for i in additional_ids}
     twelve = twelve_seed()
     assert (len(ten), len(eleven)) == (49,104)
     spec = importlib.util.spec_from_file_location("padding", ROOT / "ten-face/padding/replay.py")
@@ -79,6 +81,9 @@ def main():
                 assert len(additional) == 4
                 print("additional eleven-face direct seeds", additional)
                 feasible |= eleven
+                assert len(lifted_eleven) == 16 and feasible.isdisjoint(lifted_eleven)
+                feasible |= lifted_eleven
+                print("additional eleven-face all-source lifted seeds", sorted(additional_ids))
             if n == 12:
                 assert twelve not in feasible
                 feasible.add(twelve)
@@ -89,14 +94,14 @@ def main():
               "among open shapes", len(intersection), "of", len(current[n]))
         if n == 11:
             outside = [i for i,t in enumerate(trees(n)) if t in current[n]-feasible]
-            assert len(current[n]) == 285 and len(outside) == 16 and not {593,1657,1716}.intersection(outside)
+            assert len(current[n]) == 285 and not outside
             print("open eleven-face indices outside this witness census", outside)
         if n == 10:
             assert current[n] <= feasible
             assert {i for i,t in enumerate(trees(n)) if t in feasible-current[n]} == {112,113,324}
         else:
             assert feasible <= current[n]
-    assert totals == [49,269,1161,4386]
+    assert totals == [49,285,1216,4547]
 
 
 if __name__ == "__main__":
