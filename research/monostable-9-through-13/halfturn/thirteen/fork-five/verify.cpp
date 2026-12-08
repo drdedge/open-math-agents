@@ -15,8 +15,6 @@ I ml(I a,I b){return floorq(a*b,Q);}
 I dh(I a,I b){return ceilq(a*Q,b);}
 I dl(I a,I b){return floorq(a*Q,b);}
 struct Box{array<int,5> l{},h{720,720,720,720,720};I d=333333,D=421875;};
-struct Ring{int a,b;I U,V,c,sh,sl,hor;};
-I cp[7][721];
 I tm[T],tl[T],tu[T],sm[N],wl[N],wr[N];
 #include "tangent.inc"
 void quad(I D){
@@ -32,32 +30,23 @@ void quad(I D){
 }
 I test(Box &B,int mesh){
  int preL[7]={},preH[7]={};for(int j=1;j<=4;j++){preL[j]=B.l[j];preH[j]=B.h[j];}preH[5]=720;preL[6]=preH[6]=720;
- I global=tangent(preL,preH,0,6);if(global<B.d)return 9*Q;B.D=min(B.D,global);
+ I global=tight(preL,preH,0,6);if(global<B.d)return 9*Q;B.D=min(B.D,global);
  I R[N+1],W[T];fill(R,R+N+1,1000*Q);fill(W,W+T,10000000000LL);
- quad(B.D);I parentU=0;int pmin=720,pmax=0;
- for(int i=1;i<=5;i++){
+ quad(B.D);I ebase=0,parentU=0;int pmin=720,pmax=0;
+ for(int i=1;i<=4;i++){
     I wi[T]={};bool any=false;int first=720,last=0;I dm=0;
-    for(int a=(i<=4?B.l[i]:0);a<(i<=4?B.h[i]:720);a+=mesh){
-        int b=min(a+mesh,i<=4?B.h[i]:720);
-        // Upper products by dynamic programming over all intermediate angle anchors.
+    for(int a=B.l[i];a<B.h[i];a+=mesh){
+        int b=min(a+mesh,B.h[i]);
+        // Upper products on the full path and its prefix and suffix.
         int L[7]={},H[7]={};
         for(int z=1;z<=4;z++){L[z]=B.l[z];H[z]=B.h[z];}
         H[5]=720;L[6]=H[6]=720;L[i]=a;H[i]=b;
-        I f[7]={Q},rev[7]={};rev[6]=Q;
-        for(int j=1;j<=i;j++){
-          f[j]=Q;for(int k=0;k<j;k++){int h=max({0,L[j]-H[k],L[k]-H[j]});
-           f[j]=min(f[j],mh(f[k],cp[j-k][h]));}
-        }
-        for(int j=5;j>=i;j--){
-          rev[j]=Q;for(int k=j+1;k<=6;k++){int h=max({0,L[j]-H[k],L[k]-H[j]});rev[j]=min(rev[j],mh(rev[k],cp[k-j][h]));}
-        }
-        I U=f[i],V=rev[i];if(mh(U,V)<B.d)continue;
-        if(tangent(L,H,0,6)<B.d)continue;
-        U=min(U,tangent(L,H,0,i));V=min(V,tangent(L,H,i,6));if(mh(U,V)<B.d)continue;
+        if(tight(L,H,0,6)<B.d)continue;
+        I U=tight(L,H,0,i),V=tight(L,H,6,i);if(mh(U,V)<B.d)continue;
         any=true;first=min(first,a);last=max(last,b);dm=max(dm,mh(U,V));
         I c=lo[b],sh=hi[max({0,360-b,a-360})],sl=min(lo[abs(360-a)],lo[abs(360-b)]),hor=mh(U,sh);
         if(i==4){parentU=max(parentU,U);pmin=min(pmin,a);pmax=max(pmax,b);}
-        if(i==5)continue; // All terminal children are included by the common cap below.
+        ebase=max(ebase,mh(U,max(0LL,-c)));
         I ir=dl(Q,U),ei=min(Q,dh(mh(U,max(0LL,-c)),B.d));
         for(int j=0;j<=N;j++){I s=j*(Q/N);I step=floorq(c*s,c<0?B.d:B.D);
           R[j]=min(R[j],max(dl(max(0LL,ir+step),sh),dl(Q-mh(ei,s),hor)));}
@@ -66,34 +55,56 @@ I test(Box &B,int mesh){
            wi[k]=max(wi[k],v);}
     }
     if(!any)return 9*Q;
-    if(i<5){B.l[i]=first;B.h[i]=last;}
+    B.l[i]=first;B.h[i]=last;
     B.D=min(B.D,dm);
-    if(i<5)for(int k=0;k<T;k++)W[k]=min(W[k],wi[k]);
+    for(int k=0;k<T;k++)W[k]=min(W[k],wi[k]);
  }
+ const I cap=Q;
+ struct Terminal {I ir,ei,hor,sh,c,cos_hi,emax;};
+ vector<Terminal> terminals;
  for(int a=0;a<720;a+=mesh){
-    int b=min(a+mesh,720);int angle=max({0,a-pmax,pmin-b});
+    int b=min(a+mesh,720),angle=max({0,a-pmax,pmin-b});
     if(angle>=360)continue;
     I U=mh(parentU,hi[angle]),sh=hi[max({0,360-b,a-360})],hor=mh(U,sh),c=lo[b];
     if(U<=0||hor<=0)continue;
-    I ir=dl(Q,U),ei=min(Q,dh(mh(U,max(0LL,-c)),B.d));
-    for(int j=0;j<=N;j++){I s=j*(Q/N);I step=floorq(c*s,c<0?B.d:B.D);
-      R[j]=min(R[j],max(dl(max(0LL,ir+step),sh),dl(Q-mh(ei,s),hor)));}
+    I emax=mh(U,max(0LL,-c));
+    terminals.push_back({dl(Q,U),min(cap,dh(emax,B.d)),hor,sh,c,hi[a],emax});
  }
- I ans=0;
- for(int j=0;j<N-1;j++){
-    I left=j*(Q/N),right=(j+1)*(Q/N);if(!R[j]||!R[j+1])continue;
-    I inv=mh(wl[j],dh(Q,R[j]))+mh(wr[j],dh(Q,R[j+1]));
-    I eg=mh(wl[j],dh(Q,Q-left))+mh(wr[j],dh(Q,Q-right));
-    I den=0;
-    for(int k=0;k<T;k++){
-       I g=mh(Q+mh(B.D,tu[k]),eg);
-       I z=W[k]>1000*Q?g:mh(W[k],inv);I f=g;
-       if(z<g){I diff=g-z;f-=floorq(diff*diff,g);}
-       den+=mh(tm[k],f);
+ auto conditional=[&](I fmin,I fmax){
+    I r[N+1];copy(R,R+N+1,r);
+    I low=ml(fmin,B.d);
+    for(auto v:terminals){
+       if(v.emax<low)continue;
+       bool primary=v.emax>=B.d;
+       I upper=primary?cap:fmax,ei=min(v.ei,upper);
+       // From a negative component bound, horizontal magnitude also does not exceed upper*d*sin(theta)/(-cos(theta)).
+       I hor=v.hor;
+       if(v.cos_hi<0)hor=min(hor,dh(mh(mh(upper,B.D),v.sh),-v.cos_hi));
+       for(int j=0;j<=N;j++){
+         I x=j*(Q/N),step=floorq(v.c*x,v.c<0?B.d:B.D);
+         r[j]=min(r[j],max(dl(max(0LL,v.ir+step),v.sh),dl(Q-mh(ei,x),hor)));
+       }
     }
-    ans+=dl(sm[j],den);
- }
- return dl(ans,mh(B.D,B.D));
+    I e=min(B.D,max(ebase,mh(fmax,B.D))),ed=min(Q,max(fmax,dh(ebase,B.d))),ans=0;
+    for(int j=0;j<N;j++){
+     I l=j*(Q/N),h=(j+1)*(Q/N);if(!r[j]||!r[j+1]||Q==mh(ed,h))continue;
+     I inv=mh(wl[j],dh(Q,r[j]))+mh(wr[j],dh(Q,r[j+1]));
+     I eg=mh(wl[j],dh(Q,Q-mh(ed,l)))+mh(wr[j],dh(Q,Q-mh(ed,h)));
+     I den=0;
+     for(int k=0;k<T;k++){
+       I g=mh(Q+mh(e,tu[k]),eg),z=W[k]>1000*Q?g:mh(W[k],inv),f=g;
+       if(z<g){I diff=g-z;f-=(I)((__int128)diff*diff/g);}
+       den+=mh(tm[k],f);
+     }
+     ans+=dl(sm[j],den);
+    }
+    return dl(ans,mh(B.D,B.D));
+ };
+ I all=conditional(0,Q);
+ if(all>Q)return all;
+ I best=9*Q;int limits[]={0,850000,970000,1000000};
+ for(int k=0;k<3;k++){I c=conditional(limits[k],limits[k+1]);if(c<=Q)return c;best=min(best,c);}
+ return best;
 }
 I nodes=0,leaves=0,fail=0,worst=9*Q;
 void visit(Box B,int level){
@@ -111,11 +122,13 @@ void visit(Box B,int level){
 }
 int main(int argc,char**argv){
  for(int k=0;k<=720;k++)cin>>lo[k]>>hi[k];assert(cin&&Q%N==0);
- for(int a=0;a<350;a++){tanlo[a]=dl(lo[360-a],hi[a]);tanhi[a]=dh(hi[360-a],lo[a]);}
- for(int len=1;len<=6;len++)for(int dx=0;dx<=720;dx++){I v=Q;int a=dx/len;
- if(a>=360){cp[len][dx]=0;continue;}
- for(int j=0;j<len;j++)v=mh(v,hi[a]);
- cp[len][dx]=v;}
+ for(int dx=0;dx<=720;dx++)for(int n=1;n<=6;n++){
+   int a=dx/n,rem=dx%n;
+   if(a>=360){pc[dx][n]=0;continue;}
+   I c=hi[a]-floorq(lo[360-a]*4363*rem,Q*n);
+   I z=Q;for(int k=0;k<n;k++)z=mh(z,c);
+   pc[dx][n]=z;
+ }
  Box B;if(argc>1)maxlevel=atoi(argv[1]);if(argc>2)B.d=atoi(argv[2]);if(argc>3)B.D=atoi(argv[3]);
- visit(B,0);cout<<B.d<<".."<<B.D<<" nodes "<<nodes<<" leaves "<<leaves<<" unresolved "<<fail<<" worst "<<worst<<endl;assert(fail==0);
+ visit(B,0);assert(!fail);cout<<B.d<<".."<<B.D<<" nodes "<<nodes<<" leaves "<<leaves<<" unresolved "<<fail<<" worst "<<worst<<endl;
 }

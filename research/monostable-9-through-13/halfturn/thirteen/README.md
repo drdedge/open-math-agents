@@ -1,19 +1,14 @@
 # Thirteen faces with half-turn symmetry
 
-A thirteen-face monostable solid with a half-turn would have one axial facet and six paired orbits. Its quotient blocker tree can take 48 shapes. Only the three trees below remain after the exact checks. Label 0 denotes the root, and the kth entry of each array gives the parent of orbit k, starting at k=1.
+Of the 48 quotient blocker trees on six paired face orbits and one axial face, **only the single chain remains**. It has full tree index 7719 and parent array (0,1,2,3,4,5). Its sixth orbit must have strictly the most negative axial polar component. Normalize the stable root to z=1 and write this component as −d. The exact calculations require **0.345<d<0.48190**. Existence in that range remains open.
 
-| Full tree index | Parent array of the six paired orbits | Remaining position of a lowest polar normal |
-|---|---|---|
-| 7714 | (0,1,2,3,3,5) | Depth five on the longer arm |
-| 7717 | (0,1,2,3,4,4) | At least one of the two depth-five tips |
-| 7719 | (0,1,2,3,4,5) | Depth five or six on the single chain |
+| Reduction | Exact reason |
+|---|---|
+| 48 possible trees to 11 | The capped centroid representation requires either two depth-four orbits or a path of length at least five. [Centroid cap](../README.md) |
+| 11 to 6 | Horizontal first moments exclude a lowest axial component at depth four in all eleven trees. This eliminates all five trees of maximum depth four. [Enumeration and proof](DEPTH-FOUR.md) |
+| 6 to 3 | Trees 1122, 7642 and 7699 have a five-orbit path plus an extra orbit of depth at most three. Including the extra negative-height strip still gives an impossible centroid. [Shallow orbits](../upper-band/README.md) |
+| 3 to 2 | Tree 7714 has a depth-four off-path child of the third normal on the five-orbit path. Bounds on its length and inclination exclude the remaining axial minimum at depth five. [Unequal arms](unequal-fork/README.md) |
+| 2 to 1 | Tree 7717 has two depth-five children of the same fourth normal. The common blocker and the moment calculation exclude the full range of the lowest component. [Two-tip fork](fork-five/README.md) |
+| One possible position on the chain | A minimum at depth five is impossible even with the extra sixth strip, including ties. The two-section test gives the depth-six lower endpoint, and direct polyhedron integration gives the upper endpoint. [Chain proof](six-chain/README.md) · [Upper endpoint](endpoint/README.md) |
 
-The capped centroid representation requires two depth-four orbits or a height of at least five. That leaves eleven trees. In all eleven, a lowest axial component must occur below depth three. Comparing first moments rules out every placement at depth four, including ties. This eliminates all five trees of maximum depth four. [Centroid and cap argument](../README.md) · [Depth-four proof and enumeration](DEPTH-FOUR.md)
-
-Among the other six trees, 1122, 7642 and 7699 each consist of a path of length five plus one extra orbit of depth at most three. A lowest component at depth five in any of these would violate the section comparison even after accounting for the extra strip. This excludes those three shapes completely. The argument permits arbitrary relative horizontal directions and includes any number of shallow extra orbits. [Proof](../upper-band/README.md) · [Shallow-orbit replay](../upper-band/REPLAY.txt)
-
-For the six-link path, direct integration over the allowed support planes also proves d<48191/100000 for the magnitude d of its most negative axial component. [Endpoint exclusion](endpoint/README.md)
-
-For all three candidates a dynamic program applied to the ancestors' strip widths proves d>417/1250. For the two trees of maximum depth five it gives d>169/500. If the single six-orbit chain attains its minimum at depth five, it gives d>167/500. On the fork with two depth-five tips, an additional comparison excludes two intervals near the ends of the possible depth range. [Lower bounds on d](lower/README.md) · [Two-tip fork](fork-five/README.md)
-
-From this directory run `python -IB depth_four.py` and `python -IB ../upper-band/replay.py`. The three remaining shapes are necessary candidates. Feasibility at the physical volume centroid remains open.
+The [independent dynamic program](lower/README.md) also supplies lower bounds on d across all six-orbit trees. Each linked proof includes its exact replay.

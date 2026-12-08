@@ -1,2 +1,7 @@
-333333..350000 nodes 91 leaves 46 unresolved 0 worst 1000908
-420000..421875 nodes 6657 leaves 3329 unresolved 0 worst 1000005
+333333..350000 nodes 81 leaves 41 unresolved 0 worst 1000017
+350000..390000 nodes 11543 leaves 5772 unresolved 0 worst 1000006
+390000..405000 nodes 42123 leaves 21062 unresolved 0 worst 1000006
+405000..410000 nodes 40223 leaves 20112 unresolved 0 worst 1000005
+410000..415000 nodes 40555 leaves 20278 unresolved 0 worst 1000005
+415000..420000 nodes 14849 leaves 7425 unresolved 0 worst 1000005
+420000..421875 nodes 915 leaves 458 unresolved 0 worst 1000045

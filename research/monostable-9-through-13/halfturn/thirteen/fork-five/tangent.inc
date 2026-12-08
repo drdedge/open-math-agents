@@ -1,18 +1,37 @@
-I tanlo[721],tanhi[721];
-I tangent(const int* L,const int* H,int a,int b){
- int q[7]={}; int n=b-a;
- for(int j=a;j<=b;j++)q[j]=max(L[j],min(H[j],(L[a]+(H[b]-L[a])*(j-a)/n)));
- for(int s=0;s<6;s++){
-   for(int j=a;j<=b;j++){int v=j==a?q[j+1]:j==b?q[j-1]:(q[j-1]+q[j+1])/2;q[j]=max(L[j],min(H[j],v));}
+I pc[721][7];
+struct Slope{int n,d;};
+bool slope_lt(Slope x,Slope y){return x.n*y.d<y.n*x.d;}
+I tight(const int*low,const int*high,int start,int stop){
+ int l[7],h[7],dir=start<stop?1:-1,n=abs(stop-start);
+ for(int j=0;j<=n;j++){l[j]=low[start+j*dir];h[j]=high[start+j*dir];}
+ assert(l[0]==h[0]);
+ int pos=0,yp=l[0];I product=Q;Slope previous{0,1};
+ while(pos<n){
+   Slope a{-10000,1},b{10000,1},chosen{0,1};int ia=0,ib=0,next=-1;
+   for(int j=pos+1;j<=n;j++){
+     Slope lower{l[j]-yp,j-pos},upper{h[j]-yp,j-pos};
+     if(slope_lt(b,lower)){chosen=b;next=ib;break;}
+     if(slope_lt(upper,a)){chosen=a;next=ia;break;}
+     if(slope_lt(a,lower)){a=lower;ia=j;}
+     if(slope_lt(upper,b)){b=upper;ib=j;}
+   }
+   if(next<0){
+     if(a.n>0){chosen=a;next=ia;}
+     else if(b.n<0){chosen=b;next=ib;}
+     else{chosen={0,1};next=n;}
+   }
+   assert(next>pos&&next<=n);
+   if(pos){
+      if(slope_lt(previous,chosen))assert(yp==h[pos]);
+      if(slope_lt(chosen,previous))assert(yp==l[pos]);
+   }
+   int dy=chosen.n*(next-pos);assert(dy%chosen.d==0);
+   for(int j=pos+1;j<=next;j++){int y=yp*chosen.d+chosen.n*(j-pos);assert(l[j]*chosen.d<=y&&y<=h[j]*chosen.d);}
+   yp+=dy/chosen.d;int dx=abs(dy/chosen.d),num=next-pos;
+   if(dx>=360*num){for(int j=0;j<=n;j++)for(int z=j+1;z<=n;z++)if(max(l[j]-h[z],l[z]-h[j])>=360*(z-j))return 0;return Q;}
+   product=mh(product,pc[dx][num]);previous=chosen;pos=next;
  }
- I prod=Q,cl[7]={},ch[7]={};
- for(int j=a;j<b;j++){
-    int d=q[j+1]-q[j],k=abs(d);if(k>=350)return Q;
-    prod=mh(prod,hi[k]);I lb=d>=0?tanlo[k]:-tanhi[k],ub=d>=0?tanhi[k]:-tanlo[k];
-    cl[j]+=lb;ch[j]+=ub;cl[j+1]-=ub;ch[j+1]-=lb;
- }
- I corr=0;for(int j=a;j<=b;j++)corr+=max({0LL,cl[j]*(L[j]-q[j]),ch[j]*(H[j]-q[j])});
- I factor=Q+ceilq(corr*4364,1000000LL*n);
- for(int j=0;j<n;j++){prod=mh(prod,factor);if(prod>=Q)return Q;}
- return prod;
+ if(previous.n>0)assert(yp==l[n]);
+ if(previous.n<0)assert(yp==h[n]);
+ return product;
 }
