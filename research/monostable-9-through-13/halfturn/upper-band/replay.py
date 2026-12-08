@@ -12,5 +12,5 @@ table=''.join(f'{a} {b}\n' for a,b in map(bounds,range(721)))
 with TemporaryDirectory() as work:
     exe=Path(work)/'verify'
     subprocess.run(['c++','-O3','-std=c++17','-ftrapv',str(here/'verify.cpp'),'-o',str(exe)],check=True)
-    for mode in ("upper", "full"):
+    for mode in ("upper", "full", "shallow"):
         subprocess.run([str(exe),mode],input=table,text=True,check=True)

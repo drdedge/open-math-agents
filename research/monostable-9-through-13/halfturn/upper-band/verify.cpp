@@ -11,6 +11,7 @@ constexpr int DEG=4, FULL=720;
 I cn[FULL+1],cx[FULL+1];
 bool full_band=false;
 I global_floor=350000;
+bool extra_shallow=false;
 I up(I a,I b){assert(b>0);return a>=0?(a+b-1)/b:a/b;}
 I dn(I a,I b){return -up(-a,b);}
 I mu(I a,I b){return up(a*b,Q);}
@@ -47,6 +48,21 @@ Data build(int a4,int b4,int inc,int a2=0,int b2=720){
  }
  return data;
 }
+// At negative heights the extra side orbits can shrink the inscribed disk.
+constexpr int height_grid=100;
+I shallow_radius[301];
+void make_shallow_radii(){
+ for(int j=0;j<=300;j++){
+  shallow_radius[j]=1000*Q;
+  for(int a=0;a<FULL;a++){
+   I cosine=cx[a/3];
+   I norm=mu(mu(cosine,cosine),cosine);
+   I c=cn[a+1], sine=cx[max({0,360-a-1,a-360})];
+   I numerator=dl(Q,norm)+dn(c*(c<0?j+1:j),height_grid);
+   shallow_radius[j]=min(shallow_radius[j],dl(max(0LL,numerator),sine));
+  }
+ }
+}
 I prove(const Data&dat,I DL,I DH){
  I E=0;
  for(int i=0;i<5;i++){
@@ -54,6 +70,7 @@ I prove(const Data&dat,I DL,I DH){
    for(auto r:dat.row[i])if(mu(r.U,r.V)>=DL){possible=true;if(i<4)E=max(E,r.neg);}
    if(!possible)return 9*Q;
  }
+ if(extra_shallow)E=max(E,Q/4);
  E=min(E,346600LL); // cos(36 degrees)^5 < 0.3466, independently checked below.
  if(!full_band)assert(E<DL);
  I ed=min(Q,du(E,DL));I neg[NS];for(auto &r:neg)r=1000*Q;
@@ -85,6 +102,13 @@ I prove(const Data&dat,I DL,I DH){
    }
    if(!any)return 9*Q;
    if(i<4)for(int k=0;k<NT;k++)W[k]=min(W[k],wi[k]);
+ }
+ if(extra_shallow){
+  for(int j=0;j<NS;j++){
+   int low=j*Q*height_grid/(NS*DH);
+   int high=min(300LL,up((j+1)*Q*height_grid,NS*DL));
+   for(int k=low;k<=high;k++)neg[j]=min(neg[j],shallow_radius[k]);
+  }
  }
  I total=0;
  for(int j=0;j<NS;j++){
@@ -125,11 +149,12 @@ void visit(int a,int b,I d,I e,int level){
  }else{I f=(d+e)/2;visit(a,b,d,f,level+1);visit(a,b,f,e,level+1);}
 }
 int main(int argc,char** argv){
- assert(argc==2);full_band=string(argv[1])=="full";
+ assert(argc==2);extra_shallow=string(argv[1])=="shallow";full_band=extra_shallow || string(argv[1])=="full";
  assert(full_band || string(argv[1])=="upper");if(full_band)global_floor=333333;
  for(int i=0;i<=720;i++)cin>>cn[i]>>cx[i];assert(cin);
  I C=Q;for(int i=0;i<5;i++)C=mu(C,cx[144]);assert(C<=346600);
  I end=cx[65*DEG];for(int i=0;i<5;i++)end=mu(end,cx[23*DEG]);assert(3*end<Q);
+ if(extra_shallow)make_shallow_radii();
  visit(0,720,global_floor,421875,0);
  assert(fails==0 && worst>Q);
  cout<<argv[1]<<" nodes "<<nodes<<" certified "<<leaves<<" unresolved "<<fails<<" worst "<<worst<<endl;

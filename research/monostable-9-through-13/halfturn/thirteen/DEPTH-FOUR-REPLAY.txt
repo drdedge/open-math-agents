@@ -1,0 +1,15 @@
+1120 (0, 0, 2, 3, 4, 4) depth-four minimizers covered
+1122 (0, 0, 2, 3, 4, 5) depth-four minimizers covered
+7629 (0, 1, 1, 3, 4, 4) depth-four minimizers covered
+7642 (0, 1, 1, 3, 4, 5) depth-four minimizers covered
+7692 (0, 1, 2, 2, 4, 4) depth-four minimizers covered
+7699 (0, 1, 2, 2, 4, 5) depth-four minimizers covered
+7705 (0, 1, 2, 3, 2, 5) depth-four minimizers covered
+7710 (0, 1, 2, 3, 3, 3) depth-four minimizers covered
+7714 (0, 1, 2, 3, 3, 5) depth-four minimizers covered
+7717 (0, 1, 2, 3, 4, 4) depth-four minimizers covered
+7719 (0, 1, 2, 3, 4, 5) depth-four minimizers covered
+child mask 24, grandchild level 0: nodes 98753 moments 45762 products 3615 sums 0
+child mask 0, grandchild level 2: nodes 136401 moments 63786 products 4415 sums 0
+child mask 8, grandchild level 3: nodes 470055 moments 196594 products 38434 sums 0
+child mask 16, grandchild level 4: nodes 50895 moments 23530 products 1918 sums 0

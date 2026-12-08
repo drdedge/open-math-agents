@@ -1,0 +1,15 @@
+Drop 0: minimum 2; surviving labels [0, 12]; polar factors (1, 16, 8).
+Drop 1: minimum 2; surviving labels [0, 12]; polar factors (1, 16, 8).
+Drop 2: minimum 2; surviving labels [0, 12]; polar factors (1, 16, 8).
+Drop 3: minimum 2; surviving labels [0, 12]; polar factors (1, 16, 8).
+Drop 4: minimum 2; surviving labels [0, 12]; polar factors (1, 16, 8).
+Drop 5: minimum 2; surviving labels [0, 12]; polar factors (1, 16, 4).
+Drop 6: minimum 2; surviving labels [0, 11]; polar factors (1, 16, 8).
+Drop 7: minimum 2; surviving labels [0, 12]; polar factors (1, 16, 8).
+Drop 8: minimum 2; surviving labels [0, 12]; polar factors (1, 16, 8).
+Drop 9: minimum 2; surviving labels [0, 12]; polar factors (1, 16, 8).
+Drop 10: minimum 2; surviving labels [0, 12]; polar factors (1, 16, 8).
+Drop 11: minimum 2; surviving labels [0, 12]; polar factors (1, 16, 8).
+Drop 12: minimum 2; surviving labels [0, 12]; polar factors (1, 16, 8).
+Drop 13: minimum 2; surviving labels [0, 12]; polar factors (1, 16, 8).
+Verified 14 deletion families, 182 stable-label exclusions and 14 attaining metrics.
