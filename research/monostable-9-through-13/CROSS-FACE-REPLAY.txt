@@ -1213,3 +1213,19 @@ whole-tree exclusion 1657: [0, 1, 2, 2, 4, 5, 5, 7, 7, 9]
 11 faces: 1557 / 1842 excluded after subtree projections and reductions.
 12 faces: 3270 / 4766 excluded after subtree projections and reductions.
 13 faces: 6057 / 12486 excluded after subtree projections and reductions.
+10 faces: 0 new anchored projection exclusions.
+11 faces: 0 new anchored projection exclusions.
+12 faces: 90 new anchored projection exclusions.
+13 faces: 529 new anchored projection exclusions.
+10 faces: 673 / 719 excluded after anchored projections and reductions.
+11 faces: 1557 / 1842 excluded after anchored projections and reductions.
+12 faces: 3360 / 4766 excluded after anchored projections and reductions.
+13 faces: 6586 / 12486 excluded after anchored projections and reductions.
+10 faces: 0 new root-leaf compression exclusions.
+11 faces: 0 new root-leaf compression exclusions.
+12 faces: 1 new root-leaf compression exclusions.
+13 faces: 37 new root-leaf compression exclusions.
+10 faces: 673 / 719 excluded after root-leaf compressions and reductions.
+11 faces: 1557 / 1842 excluded after root-leaf compressions and reductions.
+12 faces: 3361 / 4766 excluded after root-leaf compressions and reductions.
+13 faces: 6623 / 12486 excluded after root-leaf compressions and reductions.

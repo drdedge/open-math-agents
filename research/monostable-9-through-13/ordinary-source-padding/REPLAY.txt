@@ -3,5 +3,5 @@ additional eleven-face direct seeds [1472, 1518, 1554, 1555]
 11 faces, all-source feasible 269 among open shapes 269 of 285
 open eleven-face indices outside this witness census [1602, 1641, 1661, 1663, 1696, 1697, 1745, 1761, 1765, 1767, 1783, 1793, 1804, 1806, 1816, 1820]
 additional twelve-face direct seed 2503
-12 faces, all-source feasible 1161 among open shapes 1161 of 1496
-13 faces, all-source feasible 4386 among open shapes 4386 of 6429
+12 faces, all-source feasible 1161 among open shapes 1161 of 1405
+13 faces, all-source feasible 4386 among open shapes 4386 of 5863

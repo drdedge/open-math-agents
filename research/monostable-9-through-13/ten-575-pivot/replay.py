@@ -82,6 +82,9 @@ def main():
         depth.append(depth[p]+1)
     assert [i for i,d in enumerate(depth) if d>=4 and i!=6] == [7,8,9]
     print('Remaining root minimizers on tree 575: 7, 8, 9.')
+    sys.path.insert(0,str(HERE))
+    from inclination import check
+    check(bound)
 
 
 if __name__ == '__main__':

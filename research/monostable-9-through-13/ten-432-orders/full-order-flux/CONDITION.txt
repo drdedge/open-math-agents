@@ -1,0 +1,8 @@
+4893 covariance condition number exceeds 221/50
+4897 covariance condition number exceeds 23/5
+4983 covariance condition number exceeds 73/20
+4987 covariance condition number exceeds 411/100
+8493 covariance condition number exceeds 503/100
+8497 covariance condition number exceeds 503/100
+8943 covariance condition number exceeds 503/100
+8947 covariance condition number exceeds 503/100

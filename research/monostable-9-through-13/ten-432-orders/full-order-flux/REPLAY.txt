@@ -1,0 +1,22 @@
+4893 4 eligible full orders
+4897 4 eligible full orders
+4983 5 eligible full orders
+4987 4 eligible full orders
+8493 4 eligible full orders
+8497 4 eligible full orders
+8943 4 eligible full orders
+8947 5 eligible full orders
+9438 5 eligible full orders
+9483 9 eligible full orders
+9487 8 eligible full orders
+9843 12 eligible full orders
+9847 24 eligible full orders
+157 integer Gram certificates; 1468 of 1560 full orders excluded; 92 remain.
+984371 physical exclusion verified on 2 full orders
+98472 physical exclusion verified on 5 full orders
+98473651 physical exclusion verified on 1 full orders
+984762 physical exclusion verified on 2 full orders
+82 full orders remain after shared physical moment checks.
+4893726150 has an integer relaxation witness for 3 source rows.
+9847362510 has an integer relaxation witness for 3 source rows.
+4893726150 has an integer relaxation witness for 10 source rows.
