@@ -14,7 +14,7 @@ dot,det,sub = base.dot,base.det,base.sub
 ALL = (1<<20)-1
 
 
-def plane_rays(vertices):
+def plane_rays(vertices, removed_count=4):
     # Integer homogeneous vertex coordinates have positive last component.
     pts=[]
     for v in vertices:
@@ -34,7 +34,7 @@ def plane_rays(vertices):
             values=[dot(k,v) for v in pts]
             pos=sum(1<<i for i,x in enumerate(values) if x>0)
             neg=sum(1<<i for i,x in enumerate(values) if x<0)
-            if pos.bit_count()<=4 and neg.bit_count()<=16:
+            if removed_count is None or (pos.bit_count()<=removed_count and neg.bit_count()<=20-removed_count):
                 rays[k]=(pos,neg)
     return rays
 
