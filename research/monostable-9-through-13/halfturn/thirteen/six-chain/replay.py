@@ -11,7 +11,8 @@ if not __debug__:
 table = ''.join(f'{a} {b}\n' for a,b in map(bounds,range(721)))
 cases = [
     ('depth five', here.parent/'unequal-fork'/'verify.cpp', [(22,333333,395000,5),(32,395000,421875,5)]),
-    ('depth six', here/'verify.cpp', [(27,333333,342000),(32,342000,344000),(32,344000,345000)]),
+    ('depth six', here/'verify.cpp', [(27,333333,342000),(32,342000,344000),(32,344000,345000),
+        (38,345000,345500),(43,345500,346000)]),
 ]
 with TemporaryDirectory() as work:
     exe = Path(work)/'cover'
