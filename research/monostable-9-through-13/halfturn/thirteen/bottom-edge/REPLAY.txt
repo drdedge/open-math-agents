@@ -1,0 +1,3 @@
+orbit 1 boxes 597 gap at least 49934 millionths
+orbit 2 boxes 986 gap at least 49934 millionths
+orbit 3 boxes 1085 gap at least 1061 millionths

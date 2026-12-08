@@ -2,6 +2,8 @@ verified 213 -1 0_4 45 positive definite blocks
 whole-tree exclusion 213 [0, 0, 0, 0, 4, 4, 6, 7, 7, 9, 10]
 verified 252 -1 0_4 45 positive definite blocks
 whole-tree exclusion 252 [0, 0, 0, 0, 4, 5, 5, 7, 7, 9, 10]
+verified 3035 -1 0_1_5 67 positive definite blocks
+whole-tree exclusion 3035 [0, 1, 1, 1, 1, 5, 6, 7, 8, 8, 8]
 verified 3139 -1 0_1_4 67 positive definite blocks
 whole-tree exclusion 3139 [0, 1, 1, 1, 4, 4, 6, 7, 8, 8, 8]
 verified 3195 -1 0_1_4 67 positive definite blocks

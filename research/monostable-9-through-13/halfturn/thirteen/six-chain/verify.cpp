@@ -5,6 +5,7 @@
 #include <iostream>
 #include <vector>
 #include <cmath>
+#include <limits>
 using namespace std;
 using I=long long;constexpr I Q=1000000;constexpr int F=720;
 #ifdef FINE_SLICES
@@ -35,11 +36,29 @@ void quad(I D){
     I w=4*n*k-3*m-2*a*v; wr[j]=ceilq(w*Q,2*v);wl[j]=ceilq((2*v-w)*Q,2*v);
  }
 }
+#ifdef EXPANDED_BOTTOM
+// With u the early positive moment fraction, every negative slab contributes
+// at least max(early[i]*u, late[i]*(1-u)). The minimum of their sum is at a kink.
+I allocation_bound(const array<I,N>& early,const array<I,N>& late){
+    I best=numeric_limits<I>::max();
+    for(int j=0;j<N;j++){
+        I denominator=early[j]+late[j];
+        if(!denominator)continue;
+        I total=0;
+        for(int i=0;i<N;i++)total+=max(early[i]*late[j],late[i]*early[j]);
+        best=min(best,floorq(total,denominator));
+    }
+    return best==numeric_limits<I>::max()?0:best;
+}
+#endif
 I test(Box &B,int mesh){
  int preL[8]={},preH[8]={};for(int j=1;j<=5;j++){preL[j]=B.l[j];preH[j]=B.h[j];}preH[6]=720;preL[7]=preH[7]=720;
  I global=tangent(preL,preH,0,7);if(global<B.d)return 9*Q;B.D=min(B.D,global);
  I R[N+1],W[T];fill(R,R+N+1,1000*Q);fill(W,W+T,10000000000LL);
  quad(B.D);I E=0;
+#ifdef EXPANDED_BOTTOM
+ I bottom_horizontal=0;
+#endif
  for(int i=1;i<=6;i++){
     I wi[T]={};bool any=false;int first=720,last=0;I dm=0;
     for(int a=(i<=5?B.l[i]:0);a<(i<=5?B.h[i]:720);a+=mesh){
@@ -63,6 +82,9 @@ I test(Box &B,int mesh){
         I c=lo[b],sh=hi[max({0,360-b,a-360})],sl=min(lo[abs(360-a)],lo[abs(360-b)]),hor=mh(U,sh);
         if(i<6)E=max(E,mh(U,max(0LL,-c)));
         I ir=dl(Q,U),ei=min(Q,dh(mh(U,max(0LL,-c)),B.d));
+#ifdef EXPANDED_BOTTOM
+        if(i==6){bottom_horizontal=max(bottom_horizontal,hor);continue;}
+#endif
         for(int j=0;j<=N;j++){I s=j*(Q/N);I step=floorq(c*s,c<0?B.d:B.D);
           R[j]=min(R[j],max(dl(max(0LL,ir+step),sh),dl(Q-mh(ei,s),hor)));}
         if(i<6)for(int k=0;k<T;k++){
@@ -75,20 +97,41 @@ I test(Box &B,int mesh){
     if(i<6)for(int k=0;k<T;k++)W[k]=min(W[k],wi[k]);
  }
  E=min(E,421875LL);I ratio=min(Q,dh(E,B.d));
+#ifdef EXPANDED_BOTTOM
+ assert(bottom_horizontal>0);
+ for(int j=0;j<=N;j++){
+    I s=j*(Q/N);
+    R[j]=min(R[j],dl(Q-mh(ratio,s),bottom_horizontal));
+ }
+ array<I,N> early{},late{};
+#endif
  I ans=0;
  for(int j=0;j<N-1;j++){
     I left=j*(Q/N),right=(j+1)*(Q/N);if(!R[j]||!R[j+1])continue;
     I inv=mh(wl[j],dh(Q,R[j]))+mh(wr[j],dh(Q,R[j+1]));
     I eg=mh(wl[j],dh(Q,Q-mh(ratio,left)))+mh(wr[j],dh(Q,Q-mh(ratio,right)));
     I den=0;
+#ifdef EXPANDED_BOTTOM
+    I early_mass=0;
+#endif
     for(int k=0;k<T;k++){
        I g=mh(Q+mh(E,tu[k]),eg);
        I z=W[k]>1000*Q?g:mh(W[k],inv);I f=g;
        if(z<g){I diff=g-z;f-=floorq(diff*diff,g);}
        den+=mh(tm[k],f);
+#ifdef EXPANDED_BOTTOM
+       if(k+1==T/2)early_mass=den;
+#endif
     }
     ans+=dl(sm[j],den);
+#ifdef EXPANDED_BOTTOM
+    early[j]=dl(sm[j],early_mass);
+    late[j]=dl(sm[j],den-early_mass);
+#endif
  }
+#ifdef EXPANDED_BOTTOM
+ if(ans<=mh(B.D,B.D))ans=max(ans,allocation_bound(early,late));
+#endif
  return dl(ans,mh(B.D,B.D));
 }
 I nodes=0,leaves=0,fail=0,worst=9*Q;

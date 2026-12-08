@@ -14,6 +14,8 @@ cases = [
     ('depth six', [], here/'verify.cpp', [(27,333333,342000),(32,342000,344000),(32,344000,345000),
         (38,345000,345500),(43,345500,346000),(40,346000,346500)]),
     ('depth six, refined slices', ['-DFINE_SLICES'], here/'verify.cpp', [(43,346500,347000)]),
+    ('depth six, allocated positive moment', ['-DFINE_SLICES','-DEXPANDED_BOTTOM'], here/'verify.cpp',
+        [(43,347000,347500),(45,347500,347750),(44,347750,348000),(47,348000,348500),(47,348500,349000)]),
 ]
 with TemporaryDirectory() as work:
     exe = Path(work)/'cover'

@@ -4,6 +4,6 @@ Each certificate excludes an entire rooted shortest-blocker tree for every Gram 
 
 Run `python -IBS replay.py` from this directory. The standard-library replay rebuilds the 4,766 rooted-tree enumeration and checks the parent array stored in each certificate. For every dual it uses fraction-free integer pivots to establish strict positive definiteness of every matrix. Each line beginning with `whole-tree exclusion` gives the canonical index and parent array.
 
-The archive covers six trees. Trees 213 and 252 use sources {0,4}, and tree 3440 uses {0,3}. Trees 3139 and 3195 use {0,1,4}, and tree 3457 uses {0,1,3}.
+The archive covers seven trees. Trees 213 and 252 use sources {0,4}, and tree 3440 uses {0,3}. Tree 3035 uses sources {0,1,5}. Trees 3139 and 3195 use {0,1,4}, and tree 3457 uses {0,1,3}.
 
 The triples on trees 3139 and 3195 are inclusion-minimal. For each tree, every pair within {0,1,4} admits a strictly positive-definite rational lifted primal, checked against all tree inequalities. Each pair can have its own common Gram matrix. The three-source dual excludes a common solution for all three labels.

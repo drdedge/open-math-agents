@@ -47,3 +47,8 @@ For the conditional results only, the checker adjoins b_k≥b_j for every k and 
 ## Tree 1336
 
 A second unconditional angular certificate excludes tree 1336, with canonical parent array [0,1,1,3,3,5,6,6,8,9]. It uses the identical angular weight and projection lemmas with sources 0, 1, 2, 3 and 5. All 102 integer dual blocks are positive definite. Run `python -IBS replay_1336.py` for the separate canonical-label and certificate replay. Adding 1232 and 1336 to the 1,546-tree checkpoint gives at least 1,548 of 1,842 eleven-face trees excluded.
+
+Tree 1336 also fails in the original capped model with only sources 0, 1 and 3. The three weighted families share X and each requires twenty positive and complementary Gram blocks, for 61 positive-definite integer dual blocks in total. The all-pair classification provides feasible witnesses for every smaller source choice, so the original-model threshold for 1336 is exactly three. Check this additional proof separately with
+
+    sha256sum -c ORIG-1336.sha256
+    python -IBS ../eleven-source-witnesses/verify_cap.py cert-1336--1-0_1_3.json.gz

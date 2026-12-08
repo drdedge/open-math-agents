@@ -49,7 +49,7 @@ def main():
         check_dual(path)
         result[k] = tree
         print('whole-tree exclusion', k, tree)
-    assert set(result) == {213, 252, 3139, 3195, 3440, 3457}
+    assert set(result) == {213, 252, 3035, 3139, 3195, 3440, 3457}
     observed = {}
     for path in sorted(HERE.glob('primal-*.gz')):
         _, index, code = path.stem.split('-')

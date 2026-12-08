@@ -33,3 +33,5 @@ The neighborhood replay also checks strict signs of all seven maximal minors in 
 The mixed second-moment replay in [mixed](mixed/README.md) leaves 35 of the 61 complete orders from the first-order physical replay. Across the original 600 orders, 565 are now excluded. The [supported-ray replay](support/README.md) restricts the possible facets hit by the ray in direction −a₈ for prefixes 8796 and 9876.
 
 The subsequent [supported-ray covariance replay](ray-covariance/README.md) excludes all 12 remaining orders under prefix 8973. Tree 142 has 23 unresolved complete orders, 12 under 8976 and 11 under 9876. Across the original 600, 577 are excluded.
+
+The supplementary [remaining-order replay](remaining-orders/README.md) leaves 17 complete root orders, nine under 8976 and eight under 9876.

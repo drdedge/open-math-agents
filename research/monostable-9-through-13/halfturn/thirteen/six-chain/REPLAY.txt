@@ -10,3 +10,9 @@ depth six
 346000..346500 nodes 22493 leaves 11247 unresolved 0 worst 1000008
 depth six, refined slices
 346500..347000 nodes 10895 leaves 5448 unresolved 0 worst 1000008
+depth six, allocated positive moment
+347000..347500 nodes 2523 leaves 1262 unresolved 0 worst 1000008
+347500..347750 nodes 2613 leaves 1307 unresolved 0 worst 1000008
+347750..348000 nodes 3021 leaves 1511 unresolved 0 worst 1000016
+348000..348500 nodes 4981 leaves 2491 unresolved 0 worst 1000008
+348500..349000 nodes 9161 leaves 4581 unresolved 0 worst 1000008

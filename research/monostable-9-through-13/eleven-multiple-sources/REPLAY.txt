@@ -2,6 +2,10 @@ verified 1234 -1 0_1_4 61 positive definite blocks
 whole-tree exclusion 1234: [0, 1, 1, 1, 4, 5, 6, 7, 7, 7]
 verified 1375 -1 0_1_3 61 positive definite blocks
 whole-tree exclusion 1375: [0, 1, 1, 3, 4, 4, 6, 6, 8, 9]
+verified 1385 -1 0_1_3 61 positive definite blocks
+whole-tree exclusion 1385: [0, 1, 1, 3, 4, 5, 4, 7, 8, 9]
+verified 1392 -1 0_1_3 61 positive definite blocks
+whole-tree exclusion 1392: [0, 1, 1, 3, 4, 5, 5, 5, 8, 9]
 verified 1398 -1 0_1_3 61 positive definite blocks
 whole-tree exclusion 1398: [0, 1, 1, 3, 4, 5, 6, 5, 8, 8]
 verified 1792 -1 0_1_2 61 positive definite blocks

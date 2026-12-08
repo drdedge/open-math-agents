@@ -232,6 +232,16 @@ def main():
 
     verify_eleven_extension(proved[11])
 
+    # Keep the earlier verified census available for replaying a new batch
+    # of weak centroid certificates without repeating the geometry stages.
+    if '--save-frontier' in sys.argv:
+        frontier = {n: [i for i,t in enumerate(trees(n)) if t not in proved[n]]
+                    for n in (10, 11, 12, 13)}
+        (ROOT / 'pre-multiple-source-frontier.json').write_text(
+            json.dumps(frontier, separators=(',', ':')) + '\n')
+    from multiple_source_sweep import extend
+    extend(proved, trees, padding.aug, ten_centroid.model_for_face_count)
+
     if '--save-ten' in sys.argv:
         def parents(tree):
             row = []

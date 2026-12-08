@@ -1,0 +1,3 @@
+Certified 67 positive-definite integer blocks for seed 1232 and one added normal.
+Some retained source among 0, 1, 4 assigns the extra normal weight > 1/500.
+The extra facet has cone-volume fraction > 1/2000.
