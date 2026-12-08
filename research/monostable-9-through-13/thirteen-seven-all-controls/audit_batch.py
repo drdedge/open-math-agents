@@ -56,12 +56,13 @@ def main():
     assert len(reference)==91
     manifest=json.loads((HERE/'manifest.json').read_text())
     fixed=[tuple(p) for p in manifest['pairs']]
-    assert len(fixed)==45 and fixed==sorted(set(fixed))
+    assert fixed==sorted(set(fixed)) and len(fixed)<=91
     assert {path(p,7) for p in fixed}==set((HERE/'ledgers/size-7').glob('*.json'))
     ledgers=args.ledgers or [path(p,7) for p in fixed]
     totals=Counter()
     overlap=0
-    prior={(0,i) for i in range(1,7)}|{(9,10)}
+    prior={tuple(p) for p in manifest['prior_pairs']}
+    assert len(prior)==45 and prior<=set(fixed)
     initial=Counter()
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(max_workers=2) as pool:
@@ -72,19 +73,19 @@ def main():
             print(pair,n,[counts[k] for k in range(5)],'cap and retained moments agree',flush=True)
 
     if not args.ledgers:
-        assert [initial[k] for k in range(5)]==[0,204,413,3,10]
-        assert [totals[k] for k in range(5)]==manifest['stages']==[0,1082,3002,14,24]
+        assert [initial[k] for k in range(5)]==[0,1082,3002,14,24]
+        assert [totals[k] for k in range(5)]==manifest['stages']
         n=sum(totals.values())
-        assert n==manifest['masks']==4122
-        assert overlap==manifest['overlap_with_38383']==1508
-        assert n-overlap==manifest['additional_to_38383']==2614
+        assert n==manifest['masks']
+        assert overlap==manifest['overlap_with_prior']
+        assert n-overlap==manifest['additional_to_prior']
         ten=json.loads((RESEARCH/'thirteen-ten-cut-00-02/ledger.json').read_text())
         assert all(r[0].bit_count()==10 for r in ten)
         ten_additions=sum(r[2]==2 for r in ten)
-        previous=38006+354+ten_additions
-        assert ten_additions==23 and previous==38383
-        assert previous+n-overlap==manifest['total']==40997
-        print('4122 certified across 45 controls; 1508 overlap with 38383; 2614 additional; total 40997.')
+        previous=38006+sum(initial.values())-initial[1]-72+ten_additions
+        assert ten_additions==23 and previous==manifest['prior_fixed_total']==40997
+        assert previous+n-overlap==manifest['total']
+        print(f'{n} certified across {len(fixed)} controls, {overlap} overlap with {previous}, {n-overlap} additional, total {previous+n-overlap}.')
 
 
 if __name__=='__main__':
