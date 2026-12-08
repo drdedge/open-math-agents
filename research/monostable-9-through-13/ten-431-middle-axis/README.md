@@ -8,7 +8,7 @@ Normalize the longest polar normal to |a₀|=1 and write the volume covariance e
 | 8,4,9 | 5.14 | 0.068 | 80.5% |
 | 8,9,4 | 6.61 | 0.059 | 84.8% |
 
-The siblings may be exchanged. These are necessary restrictions. The tree remains open.
+The siblings may be exchanged. These are necessary restrictions. The tree remains open. An exact rank-three family with a stationary capped flow permits unbounded leading eigenvalue under the vertex and facet covariance bounds. [Relaxation and replay](relaxation/README.md)
 
 ## The opposite ray and a midpoint of the path
 

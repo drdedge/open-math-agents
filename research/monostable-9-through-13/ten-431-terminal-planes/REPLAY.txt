@@ -1,0 +1,12 @@
+Root-source wall mass on facets 8 and 9 exceeds 14270/28971
+Covariance squared length of their difference exceeds 5434955848018278976/13846406688142695375
+489: Euclidean squared length < 45/1000; covariance condition number > 1453/100.
+849: Euclidean squared length < 36/1000; covariance condition number > 1817/100.
+894: Euclidean squared length < 28/1000; covariance condition number > 584/25.
+489: normal 3, 52 boxes. Gauge exceeds projected Euclidean bound by a factor greater than sqrt(21/20).
+489: normal 7, 52 boxes. Gauge exceeds projected Euclidean bound by a factor greater than sqrt(21/20).
+849: normal 3, 52 boxes. Gauge exceeds projected Euclidean bound by a factor greater than sqrt(21/20).
+849: normal 7, 52 boxes. Gauge exceeds projected Euclidean bound by a factor greater than sqrt(21/20).
+894: normal 3, 104 boxes. Gauge exceeds projected Euclidean bound by a factor greater than sqrt(21/20).
+894: normal 7, 52 boxes. Gauge exceeds projected Euclidean bound by a factor greater than sqrt(21/20).
+Both terminal parent planes excluded. Third coordinates have magnitude <400.

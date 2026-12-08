@@ -27,7 +27,7 @@ def cyclic(ids,vertices,n):
 
 
 class Hulls:
-    def __init__(self,vertices,faces,normals,weight,moment):
+    def __init__(self,vertices,faces,normals,weight,moment,maximum_removed=4):
         self.v=vertices
         self.ns=normals
         self.weight=weight
@@ -35,9 +35,11 @@ class Hulls:
         self.polygons=[cyclic([i for i,f in enumerate(faces) if j in f],vertices,n)
                        for j,n in enumerate(normals)]
         self.seen={i:[] for i in range(20)}
-        for ray,(pos,neg) in plane_rays(vertices).items():
-            if pos:
+        for ray,(pos,neg) in plane_rays(vertices,removed_count=None).items():
+            if 0 < pos.bit_count() <= maximum_removed:
                 boundary=[i for i in range(20) if (pos|neg)&(1<<i)==0]
+                if len(boundary)>3:
+                    boundary=cyclic(boundary,vertices,ray[:3])
                 for i in range(20):
                     if pos & (1<<i):
                         self.seen[i].append((pos,ray[:3],boundary))
@@ -50,7 +52,8 @@ class Hulls:
                 continue
             ids=[j for j in boundary if mask & (1<<j)==0]
             if len(ids)<3:continue
-            order=cyclic(ids,self.v,n) if len(ids)>3 else ids
+            # A subset of vertices of a convex face inherits its cyclic order.
+            order=ids
             for u,v in zip(order[1:],order[2:]):
                 tet=tuple(sorted((i,order[0],u,v)))
                 cells.append(tet)
@@ -88,6 +91,15 @@ class Hulls:
         return self.volume(tet)*y[0]/4
 
     def check(self,removed):
+        possible={}
+        for j,poly in enumerate(self.polygons):
+            retained=[i for i in poly if i not in removed]
+            if len(retained)<3:continue
+            edges=list(zip(retained,retained[1:]+retained[:1]))
+            if all(self.side(j,a,b)[1]>0 for a,b in edges):
+                possible[j]=edges
+        if len(possible)<2:
+            return []  # The verifier only needs certificates of two stable faces.
         mask=sum(1<<i for i in removed)
         cells=[]
         for i in removed:
@@ -95,10 +107,8 @@ class Hulls:
             mask ^= 1<<i
         assert 0<sum(self.volume(t) for t in cells)<self.weight
         stable=[]
-        for j,poly in enumerate(self.polygons):
-            retained=[i for i in poly if i not in removed]
-            if len(retained)<3:continue
-            for a,b in zip(retained,retained[1:]+retained[:1]):
+        for j,edges in possible.items():
+            for a,b in edges:
                 vals,m=self.side(j,a,b)
                 if m<=0 or m<=sum(self.upper(j,a,b,t) for t in cells):
                     break

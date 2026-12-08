@@ -1,0 +1,7 @@
+431: pivot 6, radius 1/3000, verified positive rational dual gap.
+432: pivot 3, radius 1/300, verified positive rational dual gap.
+8973: pivot 6, radius 1/1000, verified positive rational dual gap.
+8976: pivot 6, radius 1/1000, verified positive rational dual gap.
+9873: pivot 6, radius 1/1000, verified positive rational dual gap.
+9876: pivot 6, radius 1/1000, verified positive rational dual gap.
+All 42 historical normal projections and all nine additional tree-142 controls excluded as central sections at the proposed volume centroid.

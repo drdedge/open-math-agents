@@ -6,8 +6,8 @@ import argparse
 from pathlib import Path
 from affine import F, geom, dot, bil, primitive
 
-def rows_for(ids):
-    ns,hs,adj=geom(ids)
+def rows_for(ids, geometry=None):
+    ns,hs,adj=geom(ids) if geometry is None else geometry
     rows={}
     faces=[]
     for i,n in enumerate(ns):
@@ -128,8 +128,8 @@ class Search:
             children.append(self.prove(used+[key],remaining-{i}))
         return {'face':i,'children':children}
 
-def verify(data):
-    ids=data['ids'];rows,faces,dirs=rows_for(ids)
+def verify(data, geometry=None):
+    ids=data['ids'];rows,faces,dirs=rows_for(ids, geometry)
     checked=set()
     def rec(root,used,node):
         if isinstance(node,list):
